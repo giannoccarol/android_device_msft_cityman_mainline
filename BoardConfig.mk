@@ -63,6 +63,10 @@ BOARD_SYSTEMIMAGE_PARTITION_SIZE := 2684354560
 BOARD_SYSTEMIMAGE_EXTFS_INODE_COUNT := -1
 BOARD_USERDATAIMAGE_PARTITION_SIZE := 59047394304
 
+# No metadata partition in the GPT: /metadata (aconfig flag storage, apexd)
+# is a tmpfs, mounted by init.oneplus2_mainline.rc
+BOARD_ROOT_EXTRA_FOLDERS += metadata
+
 # Platform
 TARGET_BOARD_PLATFORM := msm8994
 

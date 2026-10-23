@@ -7,6 +7,10 @@ import /vendor/etc/init/hw/init.mainline.qcom.rc
 
 # Mount
 on fs
+    # No metadata partition: aconfigd and apexd keep their state in a tmpfs
+    mount tmpfs tmpfs /metadata nosuid nodev noexec mode=0755,uid=0,gid=0
+    restorecon /metadata
+
     # Mount everything that does not require fsck
     mount_all --early
 
