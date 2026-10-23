@@ -1,0 +1,20 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# The OnePlus 2's own partitions; vendor is in system
+/dev/block/by-name/boot     /boot     emmc  defaults  defaults
+/dev/block/by-name/recovery /recovery emmc  defaults  defaults
+/dev/block/by-name/misc     /misc     emmc  defaults  defaults
+
+/dev/block/by-name/system   /system   ext4  ro,barrier=1  wait,first_stage_mount
+
+/dev/block/by-name/cache    /cache    ext4  nosuid,nodev,noatime,noauto_da_alloc  wait,check,formattable
+/dev/block/by-name/persist  /mnt/vendor/persist ext4 nosuid,nodev,noatime,barrier=1 wait,check
+
+/dev/block/by-name/userdata /data     ext4  nosuid,nodev,noatime,noauto_da_alloc,commit=20  wait,check,formattable,fileencryption=adiantum,quota,reservedsize=128M
+
+/dev/block/by-name/modem    /vendor/firmware_mnt vfat ro,context=u:object_r:firmware_mnt_file:s0,shortname=lower,uid=1000,gid=1000,dmask=227,fmask=337 wait
+
+/dev/block/zram0            none      swap  defaults  zramsize=50%

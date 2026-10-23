@@ -1,0 +1,24 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+prebuilt_etc {
+    name: "init.oneplus2_mainline.rc",
+    src: "init.oneplus2_mainline.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init.recovery.oneplus2_mainline.rc",
+    src: "init.recovery.oneplus2_mainline.rc",
+    sub_dir: "init",
+    recovery: true,
+}
+
+prebuilt_etc {
+    name: "ueventd.oneplus2_mainline.rc",
+    src: "ueventd.oneplus2_mainline.rc",
+    vendor: true,
+}

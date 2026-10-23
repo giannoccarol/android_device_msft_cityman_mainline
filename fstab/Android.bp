@@ -1,0 +1,11 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+prebuilt_etc {
+    name: "fstab.oneplus2_mainline",
+    src: "fstab.oneplus2_mainline",
+    vendor: true,
+    ramdisk_available: true,
+}

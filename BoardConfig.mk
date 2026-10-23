@@ -1,0 +1,80 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+DEVICE_PATH := device/oneplus/oneplus2_mainline
+
+# Inherit from mainline/qcom-common
+include device/mainline/qcom-common/BoardConfigMainlineQcomCommon.mk
+
+# Graphics allocator: minigbm for msm only (initial bring-up enables every
+# platform, whose Intel backend does not build for arm64)
+$(call soong_config_set,minigbm_upstream,platform,msm)
+
+# A/B
+AB_OTA_UPDATER := false
+
+# Boot parameters
+BOARD_KERNEL_CMDLINE := \
+    $(MAINLINE_COMMON_ANDROIDBOOT_PARAMS) \
+    $(MAINLINE_COMMON_KERNEL_PARAMS) \
+    $(MAINLINE_QCOM_KERNEL_PARAMS) \
+    $(MAINLINE_QCOM_SOC_ANDROIDBOOT_PARAMS) \
+    androidboot.hardware=oneplus2_mainline \
+    androidboot.verifiedbootstate=orange \
+    console=tty0
+
+# Filesystem
+TARGET_USERIMAGES_USE_EXT4 := true
+TARGET_USERIMAGES_USE_F2FS := true
+
+# Kernel: Android4Lumia950's MSM8994 mainline tree with the OnePlus 2
+TARGET_KERNEL_SOURCE := kernel/oneplus/msm8994-mainline
+TARGET_KERNEL_CONFIG := defconfig
+TARGET_KERNEL_CONFIG_EXT := \
+    kernel/mainline/configs/fragments/android-base-pre/common.config \
+    kernel/mainline/configs/fragments/android-base-pre/arm64.config \
+    kernel/configs/b/android-6.12/android-base.config \
+    kernel/mainline/configs/fragments/android-base-conditional/CONFIG_ARM64-y.config \
+    kernel/mainline/configs/fragments/common.config \
+    kernel/mainline/configs/fragments/y/fbcon.config \
+    kernel/mainline/configs/fragments/n/disable-clang-hardening-features.config \
+    kernel/mainline/configs/fragments/n/faster-build-time.config \
+    $(DEVICE_PATH)/kconfigs/oneplus2.config
+BOARD_KERNEL_APPEND_DTBS := qcom/msm8994-oneplus-oneplus2.dtb
+
+# Kernel modules
+BOARD_VENDOR_KERNEL_MODULES_LOAD := \
+    $(strip $(shell cat $(DEVICE_PATH)/modprobe/modules.load.normal))
+RECOVERY_KERNEL_MODULES := \
+    $(BOARD_VENDOR_KERNEL_MODULES_LOAD)
+TARGET_AUTO_COLLECT_KERNEL_MODULE_DEPS := true
+
+# OTA
+TARGET_OTA_ASSERT_DEVICE := oneplus2,OnePlus2,oneplus2_mainline
+
+# Partitions: the OnePlus 2's own GPT (vendor lives in system)
+BOARD_BOOTIMAGE_PARTITION_SIZE := 67108864
+BOARD_CACHEIMAGE_PARTITION_SIZE := 268435456
+BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_RECOVERYIMAGE_PARTITION_SIZE := 67108864
+BOARD_SYSTEMIMAGE_PARTITION_SIZE := 2684354560
+BOARD_SYSTEMIMAGE_EXTFS_INODE_COUNT := -1
+BOARD_USERDATAIMAGE_PARTITION_SIZE := 59047394304
+
+# Platform
+TARGET_BOARD_PLATFORM := msm8994
+
+# Properties
+TARGET_VENDOR_PROP += $(DEVICE_PATH)/properties/vendor.prop
+
+# Ramdisk
+BOARD_RAMDISK_USE_LZ4 := true
+
+# Recovery
+TARGET_RECOVERY_DENSITY := xxhdpi
+TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/fstab/fstab.oneplus2_mainline
+
+# VINTF
+DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/vintf/manifest.xml
