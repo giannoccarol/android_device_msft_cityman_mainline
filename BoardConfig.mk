@@ -15,11 +15,11 @@ $(call soong_config_set,minigbm_upstream,platform,msm)
 # A/B
 AB_OTA_UPDATER := false
 
-# Boot parameters
+# Boot parameters (no UART console: the phone has none, and printing to it
+# slows the boot down; the emulator adds its own)
 BOARD_KERNEL_CMDLINE := \
     $(MAINLINE_COMMON_ANDROIDBOOT_PARAMS) \
     $(MAINLINE_COMMON_KERNEL_PARAMS) \
-    $(MAINLINE_QCOM_KERNEL_PARAMS) \
     $(MAINLINE_QCOM_SOC_ANDROIDBOOT_PARAMS) \
     androidboot.hardware=oneplus2_mainline \
     androidboot.verifiedbootstate=orange \
