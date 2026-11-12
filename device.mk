@@ -11,6 +11,8 @@ TARGET_INITIAL_BRINGUP := true
 TARGET_GRAPHICS := mesa
 TARGET_GRAPHICS_VULKAN := none
 TARGET_SENSORS_HAL := iio
+# The real battery: the bring-up default is the Cuttlefish fake (85%, on AC)
+TARGET_HEALTH_HAL := default-aidl
 TARGET_SUPPORTS_SUSPEND := false
 include device/mainline/qcom-common/optional/options.mk
 
