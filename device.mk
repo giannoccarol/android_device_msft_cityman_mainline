@@ -14,6 +14,12 @@ TARGET_SENSORS_HAL := iio
 # The real battery: the bring-up default is the Cuttlefish fake (85%, on AC)
 TARGET_HEALTH_HAL := default-aidl
 TARGET_SUPPORTS_SUSPEND := false
+# Audio: tinyhal with a 64-bit HAL service, installed here for arm64 only
+# (the 32-bit libtinycompress does not build against this kernel's arm64
+# UAPI headers), so not mainline/common's tinyhal option
+TARGET_AUDIO_HAL := tinyhal-64
+TARGET_AUDIO_HAL_TYPE := hidl
+TARGET_AUDIO_POLICY := common-handheld-7.0
 include device/mainline/qcom-common/optional/options.mk
 
 # Inherit from mainline/qcom-common
@@ -22,6 +28,26 @@ $(call inherit-product, device/mainline/qcom-common/mainline_qcom-common.mk)
 # AAPT
 PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := xxhdpi
+
+# Audio
+PRODUCT_PACKAGES += \
+    android.hardware.audio.service \
+    android.hardware.audio.effect@7.0-impl:64 \
+    android.hardware.audio@7.1-impl:64 \
+    audio.primary.tinyhal:64 \
+    manifest_mainline_common_audio-hal_tinyhal.xml
+
+$(call soong_config_set,android_hardware_audio,run_64bit,true)
+
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.hardware.audio.primary=tinyhal
+
+PRODUCT_SOONG_NAMESPACES += \
+    external/tinyhal
+
+PRODUCT_COPY_FILES += \
+    frameworks/av/media/libeffects/data/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml \
+    $(DEVICE_PATH)/audio/audio.oneplus2_mainline.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio.oneplus2_mainline.xml
 
 # Boot animation
 TARGET_SCREEN_HEIGHT := 1920
@@ -48,6 +74,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 PRODUCT_PACKAGES += \
     modules.load.normal
+
+# Firmware
+PRODUCT_PACKAGES += \
+    firmware_qcom_msm8994_oneplus_oneplus2_adsp.mbn
 
 $(call soong_config_set,mainline_common_libinit,set_properties_from,devicetree)
 

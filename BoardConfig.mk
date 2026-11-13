@@ -47,8 +47,10 @@ BOARD_KERNEL_APPEND_DTBS := qcom/msm8994-oneplus-oneplus2.dtb
 # Kernel modules
 BOARD_VENDOR_KERNEL_MODULES_LOAD := \
     $(strip $(shell cat $(DEVICE_PATH)/modprobe/modules.load.normal))
+# no audio in recovery (and Lineage's dependency lookup would match qrtr-mhi for qrtr)
 RECOVERY_KERNEL_MODULES := \
-    $(BOARD_VENDOR_KERNEL_MODULES_LOAD)
+    $(filter-out qrtr qrtr-smd qcom_q6v5_pas apr q6core q6afe-dai q6routing q6asm-dai snd-soc-%, \
+        $(BOARD_VENDOR_KERNEL_MODULES_LOAD))
 TARGET_AUTO_COLLECT_KERNEL_MODULE_DEPS := true
 
 # OTA

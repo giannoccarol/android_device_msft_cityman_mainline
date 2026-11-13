@@ -5,3 +5,11 @@
 
 soong_namespace {
 }
+
+// The ADSP firmware, from the modem partition: the kernel looks for it in /vendor/firmware only
+install_symlink {
+    name: "firmware_qcom_msm8994_oneplus_oneplus2_adsp.mbn",
+    vendor: true,
+    installed_location: "firmware/qcom/msm8994/oneplus/oneplus2/adsp.mbn",
+    symlink_target: "/vendor/firmware_mnt/image/adsp.mbn",
+}

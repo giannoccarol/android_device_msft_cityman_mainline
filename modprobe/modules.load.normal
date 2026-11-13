@@ -4,3 +4,13 @@ qcom-wled
 panel-jdi-jd35695
 msm
 qcom-smbchg
+qrtr
+qrtr-smd
+qcom_q6v5_pas
+apr
+q6core
+q6afe-dai
+q6routing
+q6asm-dai
+snd-soc-tfa989x
+snd-soc-msm8994
