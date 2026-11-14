@@ -4,3 +4,6 @@
 #
 
 firmware_directories /vendor/firmware_mnt/image/ /odm/firmware/
+
+# rfkill is a module here: the Bluetooth HAL opens its device node
+/dev/rfkill 0660 bluetooth bluetooth

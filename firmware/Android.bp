@@ -20,3 +20,21 @@ install_symlink {
     installed_location: "firmware/ath10k/QCA6174/hw3.0/board.bin",
     symlink_target: "/vendor/firmware_mnt/image/bdwlan30.bin",
 }
+
+// QCA6174 Bluetooth patch and configuration for ROM 3.2, from linux-firmware
+// (redistributable, see LICENSE.qcom there)
+prebuilt_firmware {
+    name: "firmware_qca_rampatch_00440302.bin",
+    src: "qca/rampatch_00440302.bin",
+    sub_dir: "qca",
+    filename: "rampatch_00440302.bin",
+    vendor: true,
+}
+
+prebuilt_firmware {
+    name: "firmware_qca_nvm_00440302.bin",
+    src: "qca/nvm_00440302.bin",
+    sub_dir: "qca",
+    filename: "nvm_00440302.bin",
+    vendor: true,
+}

@@ -1,2 +1,6 @@
 # ZRAM
 persist.sys.zram_enabled=1
+
+# Bluetooth: the QCA6174 firmware answers the Android vendor commands with
+# mangled opcodes, which the stack treats as fatal
+bluetooth.core.le.vendor_capabilities.enabled=false

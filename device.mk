@@ -66,6 +66,7 @@ PRODUCT_PACKAGES += \
     fstab.oneplus2_mainline.ramdisk \
     init.oneplus2_mainline.rc \
     init.recovery.oneplus2_mainline.rc \
+    oneplus2_set_bdaddr \
     oneplus2_setup_wifi \
     ueventd.oneplus2_mainline.rc \
     use_memfd.rc \
@@ -80,6 +81,8 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     firmware_ath10k_QCA6174_hw3.0_board.bin \
     firmware_ath10k_QCA6174_hw3.0_firmware-6.bin \
+    firmware_qca_nvm_00440302.bin \
+    firmware_qca_rampatch_00440302.bin \
     firmware_qcom_msm8994_oneplus_oneplus2_adsp.mbn
 
 $(call soong_config_set,mainline_common_libinit,set_properties_from,devicetree)
