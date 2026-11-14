@@ -22,3 +22,9 @@ prebuilt_etc {
     src: "ueventd.oneplus2_mainline.rc",
     vendor: true,
 }
+
+sh_binary {
+    name: "oneplus2_setup_wifi",
+    src: "setup_wifi.sh",
+    vendor: true,
+}

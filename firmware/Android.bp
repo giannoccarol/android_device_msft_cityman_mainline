@@ -1,0 +1,22 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// QCA6174 hw3.x Wi-Fi firmware WLAN.RM.4.4.1-00309, from linux-firmware
+// (redistributable, see LICENSE.QualcommAtheros_ath10k there)
+prebuilt_firmware {
+    name: "firmware_ath10k_QCA6174_hw3.0_firmware-6.bin",
+    src: "ath10k/QCA6174/hw3.0/firmware-6.bin",
+    sub_dir: "ath10k/QCA6174/hw3.0",
+    filename: "firmware-6.bin",
+    vendor: true,
+}
+
+// The board file is the calibration data of the phone, on the modem partition
+install_symlink {
+    name: "firmware_ath10k_QCA6174_hw3.0_board.bin",
+    vendor: true,
+    installed_location: "firmware/ath10k/QCA6174/hw3.0/board.bin",
+    symlink_target: "/vendor/firmware_mnt/image/bdwlan30.bin",
+}

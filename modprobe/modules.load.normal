@@ -15,3 +15,5 @@ q6routing
 q6asm-dai
 snd-soc-tfa989x
 snd-soc-msm8994
+phy-qcom-qmp-pcie
+ath10k_pci

@@ -19,7 +19,16 @@ on late-fs
     mount_all --late
 
 
-# Kernel modules: display, backlight, GPU
+# Kernel modules
 on post-fs
     exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor/lib/modules --all=/vendor/etc/modules.load.normal
     trigger start_all_remoteproc
+    start vendor.setup_wifi
+
+# Wi-Fi: the address of the phone, once the driver has created wlan0
+service vendor.setup_wifi /vendor/bin/oneplus2_setup_wifi
+    user root
+    group root wifi
+    seclabel u:r:setup_wifi:s0
+    oneshot
+    disabled
