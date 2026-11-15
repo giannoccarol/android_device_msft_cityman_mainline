@@ -4,6 +4,7 @@ qcom-wled
 panel-jdi-jd35695
 msm
 qcom-smbchg
+rtc-pm8xxx
 qrtr
 qrtr-smd
 qcom_q6v5_pas
