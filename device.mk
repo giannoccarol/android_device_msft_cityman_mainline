@@ -13,7 +13,7 @@ TARGET_GRAPHICS_VULKAN := none
 TARGET_SENSORS_HAL := iio
 # The real battery: the bring-up default is the Cuttlefish fake (85%, on AC)
 TARGET_HEALTH_HAL := default-aidl
-TARGET_SUPPORTS_SUSPEND := false
+TARGET_SUPPORTS_SUSPEND := true
 # Audio: tinyhal with a 64-bit HAL service, installed here for arm64 only
 # (the 32-bit libtinycompress does not build against this kernel's arm64
 # UAPI headers), so not mainline/common's tinyhal option
