@@ -83,7 +83,27 @@ PRODUCT_PACKAGES += \
     firmware_ath10k_QCA6174_hw3.0_firmware-6.bin \
     firmware_qca_nvm_00440302.bin \
     firmware_qca_rampatch_00440302.bin \
-    firmware_qcom_msm8994_oneplus_oneplus2_adsp.mbn
+    firmware_qcom_msm8994_oneplus_oneplus2_adsp.mbn \
+    firmware_qcom_msm8994_oneplus_oneplus2_mba.mbn \
+    firmware_qcom_msm8994_oneplus_oneplus2_modem.mdt \
+    firmware_qcom_msm8994_oneplus_oneplus2_modem.b00 \
+    firmware_qcom_msm8994_oneplus_oneplus2_modem.b01 \
+    firmware_qcom_msm8994_oneplus_oneplus2_modem.b03 \
+    firmware_qcom_msm8994_oneplus_oneplus2_modem.b04 \
+    firmware_qcom_msm8994_oneplus_oneplus2_modem.b05 \
+    firmware_qcom_msm8994_oneplus_oneplus2_modem.b06 \
+    firmware_qcom_msm8994_oneplus_oneplus2_modem.b07 \
+    firmware_qcom_msm8994_oneplus_oneplus2_modem.b08 \
+    firmware_qcom_msm8994_oneplus_oneplus2_modem.b09 \
+    firmware_qcom_msm8994_oneplus_oneplus2_modem.b10 \
+    firmware_qcom_msm8994_oneplus_oneplus2_modem.b11 \
+    firmware_qcom_msm8994_oneplus_oneplus2_modem.b12 \
+    firmware_qcom_msm8994_oneplus_oneplus2_modem.b13 \
+    firmware_qcom_msm8994_oneplus_oneplus2_modem.b14 \
+    firmware_qcom_msm8994_oneplus_oneplus2_modem.b18 \
+    firmware_qcom_msm8994_oneplus_oneplus2_modem.b19 \
+    firmware_qcom_msm8994_oneplus_oneplus2_modem.b20 \
+    firmware_qcom_msm8994_oneplus_oneplus2_modem.b22
 
 $(call soong_config_set,mainline_common_libinit,set_properties_from,devicetree)
 
@@ -94,6 +114,12 @@ DEVICE_PACKAGE_OVERLAYS += \
 # Permissions
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.touchscreen.multitouch.jazzhand.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.touchscreen.multitouch.jazzhand.xml
+
+# Modem: remote EFS storage (mainline/qcom-common installs none for msm8994)
+PRODUCT_PACKAGES += \
+    qrtr-cfg \
+    rmtfs \
+    rmtfs.rc
 
 # Scoped Storage
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)

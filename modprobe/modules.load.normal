@@ -8,6 +8,12 @@ rtc-pm8xxx
 qrtr
 qrtr-smd
 qcom_q6v5_pas
+rmtfs_mem
+rmnet
+ipa-legacy
+qcom_q6v5_mss
+wwan
+rpmsg_wwan_ctrl
 slim-qcom-ngd-ctrl
 apr
 q6core
