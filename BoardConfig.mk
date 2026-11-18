@@ -72,6 +72,9 @@ BOARD_ROOT_EXTRA_FOLDERS += metadata
 # Platform
 TARGET_BOARD_PLATFORM := msm8994
 
+# SELinux
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+
 # Properties
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/properties/vendor.prop
 

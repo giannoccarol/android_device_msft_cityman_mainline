@@ -7,3 +7,7 @@ firmware_directories /vendor/firmware_mnt/image/ /odm/firmware/
 
 # rfkill is a module here: the Bluetooth HAL opens its device node
 /dev/rfkill 0660 bluetooth bluetooth
+
+# QMI and AT ports of the modem (rpmsg_wwan_ctrl): the radio HAL
+/dev/wwan0qmi*            0660 radio radio
+/dev/wwan0at*             0660 radio radio
