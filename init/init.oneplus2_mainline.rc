@@ -41,3 +41,15 @@ service vendor.set_bdaddr /vendor/bin/oneplus2_set_bdaddr
     seclabel u:r:set_bdaddr:s0
     oneshot
     disabled
+
+# Call audio while the radio HAL reports a call that needs it
+service vendor.call_audio /vendor/bin/oneplus2_call_audio
+    user audio
+    group audio
+    disabled
+
+on property:vendor.qmiril.call_audio=1
+    start vendor.call_audio
+
+on property:vendor.qmiril.call_audio=0
+    stop vendor.call_audio

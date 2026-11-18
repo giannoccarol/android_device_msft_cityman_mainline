@@ -121,9 +121,11 @@ PRODUCT_PACKAGES += \
     rmtfs \
     rmtfs.rc
 
-# Telephony: the QMI radio HAL
+# Telephony: the QMI radio HAL, and the call audio on the ADSP
 PRODUCT_PACKAGES += \
-    android.hardware.radio-service.qmi
+    android.hardware.radio-service.qmi \
+    call_audio.conf \
+    oneplus2_call_audio
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.telephony.gsm.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.gsm.xml

@@ -20,6 +20,7 @@ q6core
 q6afe-dai
 q6routing
 q6asm-dai
+q6voice-dai
 snd-soc-tfa989x
 snd-soc-msm8994
 phy-qcom-qmp-pcie
