@@ -113,6 +113,7 @@ DEVICE_PACKAGE_OVERLAYS += \
 
 # Permissions
 PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml \
     frameworks/native/data/etc/android.hardware.touchscreen.multitouch.jazzhand.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.touchscreen.multitouch.jazzhand.xml
 
 # Modem: remote EFS storage (mainline/qcom-common installs none for msm8994)
@@ -120,6 +121,14 @@ PRODUCT_PACKAGES += \
     qrtr-cfg \
     rmtfs \
     rmtfs.rc
+
+# IMS: the AOSP IMS stack (Android 17) as the MMTEL ImsService, with ImsMedia
+# for RTP and call audio
+PRODUCT_PACKAGES += \
+    ImsMediaService \
+    ImsStack \
+    libimsmedia \
+    preinstalled-packages-imsmedia.xml
 
 # Telephony: the QMI radio HAL, and the call audio on the ADSP
 PRODUCT_PACKAGES += \
