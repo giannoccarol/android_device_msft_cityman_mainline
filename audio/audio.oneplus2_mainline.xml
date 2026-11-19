@@ -19,6 +19,8 @@
             <ctl name="CLASS_H_DSM MUX" val="DSM_HPHL_RX1"/>
             <ctl name="MultiMedia2 Mixer SLIMBUS_0_TX" val="1"/>
             <ctl name="AIF1_CAP Mixer SLIM TX7" val="1"/>
+            <ctl name="DEC4 MUX" val="ADC3"/>
+            <ctl name="SLIM TX7 MUX" val="DEC4"/>
             <ctl name="ADC2 Volume" val="13"/>
             <ctl name="ADC3 Volume" val="13"/>
             <ctl name="ADC4 Volume" val="13"/>
@@ -84,14 +86,16 @@
             <ctl name="SLIMBUS_0_RX Audio Mixer MultiMedia1" val="0"/>
         </path>
     </device>
+    <!--
+        Capture always has a microphone on SLIM TX7: the main one from init,
+        until a route picks another. tinyhal skips the input routing it is
+        sent together with an input source while capture is active (as for
+        VoIP calls), so a route that is turned off may never come back.
+    -->
     <device name="mic">
         <path name="on">
             <ctl name="DEC4 MUX" val="ADC3"/>
             <ctl name="SLIM TX7 MUX" val="DEC4"/>
-        </path>
-        <path name="off">
-            <ctl name="SLIM TX7 MUX" val="ZERO"/>
-            <ctl name="DEC4 MUX" val="ZERO"/>
         </path>
     </device>
     <device name="back mic">
@@ -99,19 +103,11 @@
             <ctl name="DEC3 MUX" val="ADC4"/>
             <ctl name="SLIM TX7 MUX" val="DEC3"/>
         </path>
-        <path name="off">
-            <ctl name="SLIM TX7 MUX" val="ZERO"/>
-            <ctl name="DEC3 MUX" val="ZERO"/>
-        </path>
     </device>
     <device name="headset_in">
         <path name="on">
             <ctl name="DEC5 MUX" val="ADC2"/>
             <ctl name="SLIM TX7 MUX" val="DEC5"/>
-        </path>
-        <path name="off">
-            <ctl name="SLIM TX7 MUX" val="ZERO"/>
-            <ctl name="DEC5 MUX" val="ZERO"/>
         </path>
     </device>
     <stream type="pcm" dir="out" card="0" device="0">
