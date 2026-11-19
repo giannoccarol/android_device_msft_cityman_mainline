@@ -130,6 +130,12 @@ PRODUCT_PACKAGES += \
     libimsmedia \
     preinstalled-packages-imsmedia.xml
 
+# Wi-Fi calling: IWLAN data/network service (IKEv2 to the ePDG) and the
+# qualified networks service that moves IMS between LTE and Wi-Fi
+PRODUCT_PACKAGES += \
+    Iwlan \
+    QualifiedNetworksService
+
 # Telephony: the QMI radio HAL, and the call audio on the ADSP
 PRODUCT_PACKAGES += \
     android.hardware.radio-service.qmi \
