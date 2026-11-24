@@ -11,7 +11,8 @@
  * everything so the card can go, and exit: init starts this again while the
  * call lasts, and it waits for the new card.
  *
- * Config lines: "control name=value" under [on] / [off].
+ * Config lines: "control name=value" under [on] / [off]. A list of values
+ * separated by spaces sets the elements of a control in turn.
  */
 #define LOG_TAG "call_audio"
 
@@ -55,14 +56,19 @@ static int set_ctl(struct mixer* mixer, const char* name, const char* value) {
     }
     if (mixer_ctl_get_type(ctl) == MIXER_CTL_TYPE_ENUM) return mixer_ctl_set_enum_by_string(ctl, value);
 
-    v = strtol(value, &end, 0);
-    if (*end) {
-        ALOGE("bad value '%s' for '%s'", value, name);
-        return -EINVAL;
-    }
+    /* one value for every element, or one value per element */
     n = mixer_ctl_get_num_values(ctl);
-    for (i = 0; i < n; i++)
+    for (i = 0; i < n; i++) {
+        if (i == 0 || *value) {
+            v = strtol(value, &end, 0);
+            if (end == value || (*end && *end != ' ')) {
+                ALOGE("bad value '%s' for '%s'", value, name);
+                return -EINVAL;
+            }
+            value = end + strspn(end, " ");
+        }
         if (mixer_ctl_set_value(ctl, i, v)) return -EIO;
+    }
     return 0;
 }
 
