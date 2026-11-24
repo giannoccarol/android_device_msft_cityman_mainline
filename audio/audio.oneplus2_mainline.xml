@@ -100,6 +100,9 @@
         until a route picks another. tinyhal skips the input routing it is
         sent together with an input source while capture is active (as for
         VoIP calls), so a route that is turned off may never come back.
+        The input devices' "off" paths are empty for that reason; they are
+        there because tinyhal counts a device's users through its on and off
+        paths, and without an "off" path a device's "on" path runs only once.
     -->
     <device name="mic">
         <path name="on">
@@ -109,6 +112,7 @@
             <ctl name="SLIM TX7 MUX" val="DEC4"/>
             <ctl name="ADM Calibration" file="/data/vendor/audio/acdb/mic.bin"/>
         </path>
+        <path name="off"/>
     </device>
     <!-- both microphones, endfire, as stock records the camcorder -->
     <device name="back mic">
@@ -121,6 +125,7 @@
             <ctl name="SLIM_0_TX Channels" val="Two"/>
             <ctl name="ADM Calibration" file="/data/vendor/audio/acdb/camcorder.bin"/>
         </path>
+        <path name="off"/>
     </device>
     <device name="headset_in">
         <path name="on">
@@ -130,6 +135,7 @@
             <ctl name="SLIM TX7 MUX" val="DEC5"/>
             <ctl name="ADM Calibration" file="/data/vendor/audio/acdb/headset-mic.bin"/>
         </path>
+        <path name="off"/>
     </device>
     <stream type="pcm" dir="out" card="0" device="0">
         <enable path="pcm_on"/>
