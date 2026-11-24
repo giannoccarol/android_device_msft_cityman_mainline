@@ -1,0 +1,31 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_shared {
+    name: "sensors.qssc",
+    relative_install_path: "hw",
+    vendor: true,
+    srcs: [
+        "sensors_qssc.c",
+        "sns_qmi.c",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-Wno-unused-parameter",
+    ],
+    header_libs: ["libhardware_headers"],
+    shared_libs: [
+        "liblog",
+        "libqrtr",
+    ],
+}
+
+prebuilt_etc {
+    name: "sns-reg.rc",
+    src: "sns-reg.rc",
+    sub_dir: "init",
+    vendor: true,
+}

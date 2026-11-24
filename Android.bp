@@ -4,6 +4,7 @@
 //
 
 soong_namespace {
+    imports: ["hardware/mainline/qcom"],
 }
 
 // The ADSP firmware, from the modem partition: the kernel looks for it in /vendor/firmware only
