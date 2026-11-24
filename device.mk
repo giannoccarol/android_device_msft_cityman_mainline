@@ -143,6 +143,9 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.vibrator-service.oneplus2
 
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/vibrator/haptic_feedback_customization.xml:$(TARGET_COPY_OUT_VENDOR)/etc/haptic_feedback_customization.xml
+
 # Telephony: the QMI radio HAL, and the call audio on the ADSP
 PRODUCT_PACKAGES += \
     android.hardware.radio-service.qmi \

@@ -46,4 +46,7 @@
         <item>20</item>
         <item>30</item>
     </integer-array>
+
+    <!-- Keyboard taps as stock (see the file for the effects) -->
+    <string name="config_hapticFeedbackCustomizationFile" translatable="false">/vendor/etc/haptic_feedback_customization.xml</string>
 </resources>
