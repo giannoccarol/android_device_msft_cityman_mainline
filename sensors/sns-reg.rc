@@ -8,7 +8,7 @@ on post-fs-data
     chmod 0640 /data/vendor/sensors/registry.conf
     start vendor.sns-reg
 
-service vendor.sns-reg /vendor/bin/sns-reg /data/vendor/sensors/registry.conf
+service vendor.sns-reg /vendor/bin/sns-reg /data/vendor/sensors/registry.conf /data/vendor/sensors/registry-updates.conf
     class core
     user system
     group system
