@@ -21,6 +21,8 @@ TARGET_SUPPORTS_SUSPEND := true
 TARGET_AUDIO_HAL := tinyhal-64
 TARGET_AUDIO_HAL_TYPE := hidl
 TARGET_AUDIO_POLICY := common-handheld-7.0
+# Vibrator: the PMI8994 haptics, on/off only as stock
+TARGET_VIBRATOR_HAL := oneplus2
 include device/mainline/qcom-common/optional/options.mk
 
 # Inherit from mainline/qcom-common
@@ -136,6 +138,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     Iwlan \
     QualifiedNetworksService
+
+# Vibrator
+PRODUCT_PACKAGES += \
+    android.hardware.vibrator-service.oneplus2
 
 # Telephony: the QMI radio HAL, and the call audio on the ADSP
 PRODUCT_PACKAGES += \

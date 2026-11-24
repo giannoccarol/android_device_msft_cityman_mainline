@@ -1,6 +1,7 @@
 clk-cpu-8994
 qcom_tsens
 qcom-wled
+qcom-pmi8994-haptics
 panel-jdi-jd35695
 msm
 qcom-smbchg
