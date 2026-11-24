@@ -12,7 +12,8 @@
  * call lasts, and it waits for the new card.
  *
  * Config lines: "control name=value" under [on] / [off]. A list of values
- * separated by spaces sets the elements of a control in turn.
+ * separated by spaces sets the elements of a control in turn; "@path" writes
+ * a file into a byte control (one that is missing is skipped).
  */
 #define LOG_TAG "call_audio"
 
@@ -44,6 +45,26 @@ static void on_signal(int sig) {
     stop = 1;
 }
 
+static int set_ctl_file(struct mixer_ctl* ctl, const char* path) {
+    FILE* f = fopen(path, "rb");
+    void* data = NULL;
+    long size;
+    int ret = -EIO;
+
+    if (!f) {
+        ALOGW("no %s: %s", path, strerror(errno));
+        return 0;
+    }
+    if (fseek(f, 0, SEEK_END) || (size = ftell(f)) <= 0 || fseek(f, 0, SEEK_SET)) goto out;
+    data = malloc(size);
+    if (!data || fread(data, 1, size, f) != (size_t)size) goto out;
+    ret = mixer_ctl_set_array(ctl, data, size);
+out:
+    free(data);
+    fclose(f);
+    return ret;
+}
+
 static int set_ctl(struct mixer* mixer, const char* name, const char* value) {
     struct mixer_ctl* ctl = mixer_get_ctl_by_name(mixer, name);
     unsigned int i, n;
@@ -54,6 +75,7 @@ static int set_ctl(struct mixer* mixer, const char* name, const char* value) {
         ALOGE("no control '%s'", name);
         return -ENOENT;
     }
+    if (value[0] == '@') return set_ctl_file(ctl, value + 1);
     if (mixer_ctl_get_type(ctl) == MIXER_CTL_TYPE_ENUM) return mixer_ctl_set_enum_by_string(ctl, value);
 
     /* one value for every element, or one value per element */
