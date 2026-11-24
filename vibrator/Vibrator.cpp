@@ -13,6 +13,7 @@
 #include <unistd.h>
 
 #include <algorithm>
+#include <cmath>
 #include <chrono>
 #include <cstring>
 #include <string>
@@ -98,14 +99,25 @@ bool Vibrator::playLocked(bool play) {
     return true;
 }
 
+bool Vibrator::uploadLocked(int32_t lengthMs) {
+    ff_effect effect = {};
+    effect.type = FF_RUMBLE;
+    effect.id = mEffectId;
+    effect.u.rumble.strong_magnitude =
+            std::max<uint16_t>(1, std::lround(mAmplitude * UINT16_MAX));
+    effect.replay.length = lengthMs;
+    return ioctl(mFd.get(), EVIOCSFF, &effect) == 0;
+}
+
 ndk::ScopedAStatus Vibrator::getCapabilities(int32_t* _aidl_return) {
-    *_aidl_return = IVibrator::CAP_ON_CALLBACK;
+    *_aidl_return = IVibrator::CAP_ON_CALLBACK | IVibrator::CAP_AMPLITUDE_CONTROL;
     return ndk::ScopedAStatus::ok();
 }
 
 ndk::ScopedAStatus Vibrator::off() {
     std::lock_guard<std::mutex> lock(mLock);
     if (std::chrono::steady_clock::now() < mStretchedUntil) return ndk::ScopedAStatus::ok();
+    mDriveEnd = {};
     if (mFd.ok() && !playLocked(false)) {
         mFd.reset();
         return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_STATE);
@@ -123,14 +135,10 @@ ndk::ScopedAStatus Vibrator::on(int32_t timeoutMs,
         for (int attempt = 0;; attempt++) {
             if (!openLocked()) return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_STATE);
 
-            ff_effect effect = {};
-            effect.type = FF_RUMBLE;
-            effect.id = mEffectId;
-            effect.u.rumble.strong_magnitude = UINT16_MAX;
-            effect.replay.length = driveMs;
-            if (ioctl(mFd.get(), EVIOCSFF, &effect) == 0 && playLocked(true)) {
-                mStretchedUntil = driveMs > timeoutMs ? std::chrono::steady_clock::now() +
-                                                                std::chrono::milliseconds(driveMs)
+            if (uploadLocked(driveMs) && playLocked(true)) {
+                auto now = std::chrono::steady_clock::now();
+                mDriveEnd = now + std::chrono::milliseconds(driveMs);
+                mStretchedUntil = driveMs > timeoutMs ? mDriveEnd
                                                       : std::chrono::steady_clock::time_point();
                 break;
             }
@@ -160,8 +168,21 @@ ndk::ScopedAStatus Vibrator::getSupportedEffects(std::vector<Effect>* _aidl_retu
     return ndk::ScopedAStatus::ok();
 }
 
-ndk::ScopedAStatus Vibrator::setAmplitude(float) {
-    return unsupported();
+ndk::ScopedAStatus Vibrator::setAmplitude(float amplitude) {
+    if (!(amplitude > 0.0f && amplitude <= 1.0f))
+        return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_ARGUMENT);
+
+    std::lock_guard<std::mutex> lock(mLock);
+    mAmplitude = amplitude;
+
+    /* While the motor runs, re-upload the rest of the drive at the new strength */
+    auto remaining = std::chrono::duration_cast<std::chrono::milliseconds>(
+            mDriveEnd - std::chrono::steady_clock::now());
+    if (mFd.ok() && remaining.count() > 0 && !uploadLocked(remaining.count())) {
+        PLOG(ERROR) << "Can't change the strength";
+        return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_STATE);
+    }
+    return ndk::ScopedAStatus::ok();
 }
 
 ndk::ScopedAStatus Vibrator::setExternalControl(bool) {

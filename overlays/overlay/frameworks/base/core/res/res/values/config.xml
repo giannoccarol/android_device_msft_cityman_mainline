@@ -49,4 +49,16 @@
 
     <!-- Keyboard taps as stock (see the file for the effects) -->
     <string name="config_hapticFeedbackCustomizationFile" translatable="false">/vendor/etc/haptic_feedback_customization.xml</string>
+
+    <!-- Vibration strength: stock strength by default, lowered from the settings -->
+    <integer name="config_defaultAlarmVibrationIntensity">3</integer>
+    <integer name="config_defaultHapticFeedbackIntensity">3</integer>
+    <integer name="config_defaultMediaVibrationIntensity">3</integer>
+    <integer name="config_defaultNotificationVibrationIntensity">3</integer>
+    <integer name="config_defaultRingVibrationIntensity">3</integer>
+    <string-array name="config_vibrationIntensityScaleFactors" translatable="false">
+        <item>0.3</item>
+        <item>0.6</item>
+        <item>1.0</item>
+    </string-array>
 </resources>

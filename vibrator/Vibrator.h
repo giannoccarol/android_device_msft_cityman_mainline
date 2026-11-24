@@ -53,11 +53,14 @@ class Vibrator : public BnVibrator {
   private:
     bool openLocked();
     bool playLocked(bool play);
+    bool uploadLocked(int32_t lengthMs);
 
     std::mutex mLock;
     ::android::base::unique_fd mFd;
     int16_t mEffectId = -1;
     std::chrono::steady_clock::time_point mStretchedUntil;
+    std::chrono::steady_clock::time_point mDriveEnd;
+    float mAmplitude = 1.0f;
 };
 
 }  // namespace vibrator
