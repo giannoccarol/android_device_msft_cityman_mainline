@@ -82,10 +82,13 @@
         <path name="on">
             <ctl name="ADM Calibration" file="/data/vendor/audio/acdb/earpiece.bin"/>
             <ctl name="RX1 MIX1 INP2" val="RX2"/>
+            <!-- +6 dB, as the stock handset path -->
+            <ctl name="RX1 Digital Volume" val="90"/>
             <ctl name="DAC1 Switch" val="1"/>
         </path>
         <path name="off">
             <ctl name="DAC1 Switch" val="0"/>
+            <ctl name="RX1 Digital Volume" val="84"/>
             <ctl name="RX1 MIX1 INP2" val="ZERO"/>
         </path>
         <path name="pcm_on">
