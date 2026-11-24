@@ -169,6 +169,13 @@ PRODUCT_COPY_FILES += \
 PRODUCT_VENDOR_PROPERTIES += \
     ro.hardware.sensors=qssc
 
+# Audio calibration: the stock tuning databases, extracted with
+# extract-files.py (from a stock dump or a OnePlus 2 vendor repo)
+$(call inherit-product-if-exists, vendor/oneplus/oneplus2_mainline/oneplus2_mainline-vendor.mk)
+
+PRODUCT_PACKAGES += \
+    acdbtool
+
 # Scoped Storage
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 
