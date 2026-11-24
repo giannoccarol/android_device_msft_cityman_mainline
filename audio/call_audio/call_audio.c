@@ -7,22 +7,34 @@
  * section of the config, holds the CS-Voice playback and capture streams
  * until SIGTERM, then applies [off].
  *
+ * If the sound card goes away under a call (the ADSP restarted), close
+ * everything so the card can go, and exit: init starts this again while the
+ * call lasts, and it waits for the new card.
+ *
  * Config lines: "control name=value" under [on] / [off].
  */
 #define LOG_TAG "call_audio"
 
 #include <errno.h>
+#include <fcntl.h>
+#include <poll.h>
 #include <signal.h>
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/ioctl.h>
 #include <unistd.h>
 
 #include <log/log.h>
+#include <sound/asound.h>
 #include <tinyalsa/asoundlib.h>
 
 #define CARD 0
 #define CONFIG "/vendor/etc/call_audio.conf"
+#define CARD_WAIT_MS 30000
+#define CARD_RETRY_MS 500
+#define VOICE_WAIT_MS 10000
 
 static volatile sig_atomic_t stop;
 
@@ -88,16 +100,61 @@ static struct pcm* open_stream(unsigned int device, unsigned int flags) {
             .period_count = 2,
             .format = PCM_FORMAT_S16_LE,
     };
-    struct pcm* pcm = pcm_open(CARD, device, flags, &config);
+    struct pcm* pcm;
 
-    if (!pcm || !pcm_is_ready(pcm)) {
-        ALOGE("%s stream: %s", flags & PCM_IN ? "capture" : "playback",
-              pcm ? pcm_get_error(pcm) : "no memory");
-        if (pcm) pcm_close(pcm);
-        return NULL;
+    /*
+     * Right after the ADSP restarted, its voice services take a moment
+     * longer than the sound card: retry for a while.
+     */
+    for (int waited = 0;; waited += CARD_RETRY_MS) {
+        pcm = pcm_open(CARD, device, flags, &config);
+        if (!pcm || !pcm_is_ready(pcm)) {
+            ALOGE("%s stream: %s", flags & PCM_IN ? "capture" : "playback",
+                  pcm ? pcm_get_error(pcm) : "no memory");
+            if (pcm) pcm_close(pcm);
+            return NULL;
+        }
+        if (!pcm_prepare(pcm)) return pcm;
+        if (stop || waited >= VOICE_WAIT_MS) break;
+        pcm_close(pcm);
+        usleep(CARD_RETRY_MS * 1000);
     }
-    if (pcm_prepare(pcm)) ALOGE("prepare: %s", pcm_get_error(pcm));
+    ALOGE("prepare: %s", pcm_get_error(pcm));
     return pcm;
+}
+
+/* Wait for SIGTERM; false if the card went away first. */
+static bool wait_for_stop(void) {
+    char path[32];
+    int subscribe = 1;
+    bool card = true;
+    int fd;
+
+    snprintf(path, sizeof(path), "/dev/snd/controlC%d", CARD);
+    fd = open(path, O_RDONLY | O_CLOEXEC);
+    /* only a subscribed control file is woken up when the card disconnects */
+    if (fd < 0 || ioctl(fd, SNDRV_CTL_IOCTL_SUBSCRIBE_EVENTS, &subscribe) < 0) {
+        ALOGE("cannot watch %s: %s", path, strerror(errno));
+        if (fd >= 0) close(fd);
+        while (!stop) pause();
+        return true;
+    }
+    while (!stop) {
+        struct pollfd pfd = {.fd = fd, .events = POLLIN};
+        struct snd_ctl_event event;
+
+        if (poll(&pfd, 1, -1) < 0) continue; /* EINTR: SIGTERM */
+        if (pfd.revents & (POLLERR | POLLHUP | POLLNVAL)) {
+            card = false;
+            break;
+        }
+        if ((pfd.revents & POLLIN) && read(fd, &event, sizeof(event)) < 0 && errno == ENODEV) {
+            card = false;
+            break;
+        }
+    }
+    close(fd);
+    return card;
 }
 
 int main(int argc, char** argv) {
@@ -108,10 +165,13 @@ int main(int argc, char** argv) {
     signal(SIGTERM, on_signal);
     signal(SIGINT, on_signal);
 
-    mixer = mixer_open(CARD);
-    if (!mixer) {
-        ALOGE("no mixer on card %d", CARD);
-        return 1;
+    /* the card may still be on its way, while the ADSP boots */
+    for (int waited = 0; !(mixer = mixer_open(CARD)); waited += CARD_RETRY_MS) {
+        if (stop || waited >= CARD_WAIT_MS) {
+            ALOGE("no mixer on card %d", CARD);
+            return 1;
+        }
+        usleep(CARD_RETRY_MS * 1000);
     }
 
     apply(mixer, "on");
@@ -119,7 +179,13 @@ int main(int argc, char** argv) {
     tx = open_stream(device, PCM_IN);
     ALOGI("call audio on (rx %s, tx %s)", rx ? "up" : "failed", tx ? "up" : "failed");
 
-    while (!stop) pause();
+    if (!wait_for_stop()) {
+        ALOGE("sound card %d disconnected, restarting", CARD);
+        if (tx) pcm_close(tx);
+        if (rx) pcm_close(rx);
+        mixer_close(mixer);
+        return 1;
+    }
 
     if (tx) pcm_close(tx);
     if (rx) pcm_close(rx);
