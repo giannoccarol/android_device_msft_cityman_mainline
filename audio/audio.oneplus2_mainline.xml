@@ -144,6 +144,21 @@
         </path>
         <path name="off"/>
     </device>
+    <!--
+        Call volume: Android's call volume as the ADSP's RX volume step,
+        0 the loudest (the six steps of the stock volume table)
+    -->
+    <stream type="hw" name="global">
+        <set name="voice_volume_max_step" val="5"/>
+        <usecase name="voice_volume">
+            <case name="0"><ctl name="Voice Rx Volume Step" val="0"/></case>
+            <case name="1"><ctl name="Voice Rx Volume Step" val="1"/></case>
+            <case name="2"><ctl name="Voice Rx Volume Step" val="2"/></case>
+            <case name="3"><ctl name="Voice Rx Volume Step" val="3"/></case>
+            <case name="4"><ctl name="Voice Rx Volume Step" val="4"/></case>
+            <case name="5"><ctl name="Voice Rx Volume Step" val="5"/></case>
+        </usecase>
+    </stream>
     <stream type="pcm" dir="out" card="0" device="0">
         <enable path="pcm_on"/>
         <disable path="pcm_off"/>
