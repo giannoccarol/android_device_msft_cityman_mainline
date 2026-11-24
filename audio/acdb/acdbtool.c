@@ -232,6 +232,10 @@ static int row_params(const struct acdb_file *f, const char *type, const uint8_t
 	const struct chunk *cdft, *cdot;
 	uint32_t fo = rd32(row + (cols - 2) * 4), oo = rd32(row + (cols - 1) * 4), n;
 
+	/* the voice volume table (VGD2) keeps its parameters in VCD2 */
+	if (!strcmp(type, "VGD2"))
+		type = "VCD2";
+
 	snprintf(tag, sizeof(tag), "%sCDFT", type);
 	cdft = find_chunk(f, tag);
 	snprintf(tag, sizeof(tag), "%sCDOT", type);
@@ -311,6 +315,213 @@ static uint32_t popp_topology(uint32_t app)
 	return 0;
 }
 
+/*
+ * Voice calibration ("Voice Calibration" control of q6voice-dai): a header
+ * (magic, TX and RX vocproc topology, section count), then sections (type,
+ * size, data padded to 4 bytes). The tables are what the DSP registers: rows
+ * of column values, u32 parameter size, then the parameters; the DSP picks
+ * the rows of the network and rates of the call itself.
+ */
+#define QVOC_MAGIC	0x434f5651
+#define PROP_VOC_TOPOLOGY	0x000113af	/* device: vocproc topology */
+
+enum {
+	QVOC_VOCPROC_COL = 1,
+	QVOC_VOCPROC,
+	QVOC_DEV_CFG,
+	QVOC_VOL_COL,
+	QVOC_VOL,
+	QVOC_STRM_COL,
+	QVOC_STRM,
+};
+
+/*
+ * The tables' columns, as stock gives them to the DSP: count, then per
+ * column its id, type (u32) and default value.
+ */
+#define VSS_COL_NETWORK		0x00011350
+#define VSS_COL_RX_RATE		0x00011351
+#define VSS_COL_TX_RATE		0x00011352
+#define VSS_COL_VOL_INDEX	0x00011358
+#define VSS_COL_TYPE_U32	0x0001135c
+#define VSS_NETWORK_NONE	0x0001135e
+
+static const uint32_t col_vocproc[] = {
+	3,
+	VSS_COL_NETWORK, VSS_COL_TYPE_U32, VSS_NETWORK_NONE,
+	VSS_COL_TX_RATE, VSS_COL_TYPE_U32, 0,
+	VSS_COL_RX_RATE, VSS_COL_TYPE_U32, 0,
+};
+
+static const uint32_t col_vol[] = {
+	4,
+	VSS_COL_NETWORK, VSS_COL_TYPE_U32, VSS_NETWORK_NONE,
+	VSS_COL_TX_RATE, VSS_COL_TYPE_U32, 0,
+	VSS_COL_RX_RATE, VSS_COL_TYPE_U32, 0,
+	VSS_COL_VOL_INDEX, VSS_COL_TYPE_U32, 0xffffffff,
+};
+
+/* device configuration entries stock adds: the ACDB ids of the pair */
+#define VSS_MODULE_DEV_ID	0x000130b0
+#define VSS_PARAM_TX_DEV_ID	0x000130b5
+#define VSS_PARAM_RX_DEV_ID	0x000130b1
+
+static int add_u32s(struct buf *b, const uint32_t *v, size_t n)
+{
+	uint8_t w[4];
+
+	for (size_t i = 0; i < n; i++) {
+		wr32(w, v[i]);
+		if (buf_add(b, w, 4))
+			return -ENOMEM;
+	}
+	return 0;
+}
+
+/*
+ * A table of LUT rows: per row the value columns (after the key columns),
+ * the parameter size, the parameters. key NULL takes every row.
+ */
+static int voc_table(const char *type, const uint32_t *key, uint32_t nkey, uint32_t nval,
+		     struct buf *out, unsigned int *count)
+{
+	*count = 0;
+	for (int i = 0; i < nfiles; i++) {
+		uint32_t rows, cols;
+		const uint8_t *r = lut_rows(&files[i], type, &rows, &cols);
+
+		if (r && cols != nkey + nval + 2)
+			return -EINVAL;
+		for (uint32_t k = 0; r && k < rows; k++, r += cols * 4) {
+			struct buf p = { 0 };
+			uint32_t j, v;
+			int ret;
+
+			for (j = 0; key && j < nkey; j++)
+				if (rd32(r + j * 4) != key[j])
+					break;
+			if (key && j < nkey)
+				continue;
+			ret = row_params(&files[i], type, r, cols, &p, 0);
+			if (ret) {
+				free(p.data);
+				return ret;
+			}
+			for (j = 0; j < nval; j++) {
+				v = rd32(r + (nkey + j) * 4);
+				if (add_u32s(out, &v, 1))
+					return -ENOMEM;
+			}
+			v = p.len;
+			if (add_u32s(out, &v, 1) || buf_add(out, p.data, p.len))
+				return -ENOMEM;
+			free(p.data);
+			(*count)++;
+		}
+	}
+	return 0;
+}
+
+static int voc_section(struct buf *b, uint32_t type, const void *data, size_t len, uint32_t *count)
+{
+	uint32_t h[2] = { type, len };
+
+	if (add_u32s(b, h, 2) || buf_add(b, data, len) || buf_add(b, NULL, ((len + 3) & ~3u) - len))
+		return -ENOMEM;
+	(*count)++;
+	return 0;
+}
+
+/* The port rate stock looks the vocproc rows up with: Bluetooth SCO, or 48 kHz */
+static uint32_t voc_dev_rate(uint32_t dev)
+{
+	if (dev == 21 || dev == 22 || dev == 122)
+		return 8000;
+	if (dev == 38 || dev == 39 || dev == 123)
+		return 16000;
+	return 48000;
+}
+
+static uint32_t voc_topology(uint32_t dev)
+{
+	uint32_t size;
+	const uint8_t *p = find_prop(dev, PROP_VOC_TOPOLOGY, &size, NULL);
+
+	return p && size >= 4 ? rd32(p) : 0;
+}
+
+static int voice_cal(uint32_t tx, uint32_t rx, uint32_t feature, struct buf *b)
+{
+	struct buf t = { 0 };
+	uint32_t key[4], count = 0, h[4];
+	unsigned int rows;
+	int ret;
+
+	buf_add(b, NULL, sizeof(h));
+
+	/* vocproc: rows of the pair at the ports' rates */
+	key[0] = tx;
+	key[1] = rx;
+	key[2] = voc_dev_rate(tx);
+	key[3] = voc_dev_rate(rx);
+	ret = voc_table("VCGI", key, 4, 3, &t, &rows);
+	if (ret)
+		return ret;
+	printf("vocproc: %u rows, %zu bytes\n", rows, t.len);
+	if (rows && (voc_section(b, QVOC_VOCPROC_COL, col_vocproc, sizeof(col_vocproc), &count) ||
+		     voc_section(b, QVOC_VOCPROC, t.data, t.len, &count)))
+		return -ENOMEM;
+	t.len = 0;
+
+	/* device configuration of the pair, then its ACDB ids */
+	ret = voc_table("VDPI", key, 2, 0, &t, &rows);
+	if (ret)
+		return ret;
+	if (rows) {
+		uint32_t ids[] = { VSS_MODULE_DEV_ID, VSS_PARAM_TX_DEV_ID, 4, tx,
+				   VSS_MODULE_DEV_ID, VSS_PARAM_RX_DEV_ID, 4, rx };
+		struct buf d = { 0 };
+
+		/* the table form's row size is not part of the configuration */
+		if (buf_add(&d, t.data + 4, t.len - 4) || add_u32s(&d, ids, 8) ||
+		    voc_section(b, QVOC_DEV_CFG, d.data, d.len, &count))
+			return -ENOMEM;
+		printf("device configuration: %zu bytes\n", d.len);
+		free(d.data);
+	}
+	t.len = 0;
+
+	/* volume: rows of the pair and feature set, by volume step */
+	key[2] = feature;
+	ret = voc_table("VGD2", key, 3, 4, &t, &rows);
+	if (ret)
+		return ret;
+	printf("volume: %u rows, %zu bytes\n", rows, t.len);
+	if (rows && (voc_section(b, QVOC_VOL_COL, col_vol, sizeof(col_vol), &count) ||
+		     voc_section(b, QVOC_VOL, t.data, t.len, &count)))
+		return -ENOMEM;
+	t.len = 0;
+
+	/* stream: every row (global) */
+	ret = voc_table("VSTM", NULL, 0, 3, &t, &rows);
+	if (ret)
+		return ret;
+	printf("stream: %u rows, %zu bytes\n", rows, t.len);
+	if (rows && (voc_section(b, QVOC_STRM_COL, col_vocproc, sizeof(col_vocproc), &count) ||
+		     voc_section(b, QVOC_STRM, t.data, t.len, &count)))
+		return -ENOMEM;
+	free(t.data);
+
+	h[0] = QVOC_MAGIC;
+	h[1] = voc_topology(tx);
+	h[2] = voc_topology(rx);
+	h[3] = count;
+	for (int i = 0; i < 4; i++)
+		wr32(b->data + i * 4, h[i]);
+	printf("topologies: TX %#x, RX %#x\n", h[1], h[2]);
+	return 0;
+}
+
 static int write_file(const char *path, const void *data, size_t len)
 {
 	FILE *fp = fopen(path, "wb");
@@ -330,6 +541,7 @@ static void usage(void)
 		"usage: acdbtool DIR devices\n"
 		"       acdbtool DIR adm-cal PORT DEV RATE APP OUT    COPP topology + calibration blob\n"
 		"       acdbtool DIR asm-cal FE APP OUT              stream topology + calibration blob\n"
+		"       acdbtool DIR voice-cal TX RX FEATURE OUT     voice topologies + calibration blob\n"
 		"       acdbtool DIR adm-topologies OUT              custom COPP topology definitions\n"
 		"       acdbtool DIR asm-topologies OUT              custom POPP topology definitions\n");
 }
@@ -406,6 +618,17 @@ int main(int argc, char **argv)
 		printf("app %#x: topology %#x, %zu bytes of parameters%s\n", app, rd32(hdr + 8),
 		       b.len - sizeof(hdr), ret ? " (no calibration)" : "");
 		return write_file(argv[5], b.data, b.len);
+	}
+
+	if (!strcmp(argv[2], "voice-cal") && argc == 7) {
+		uint32_t tx = strtoul(argv[3], NULL, 0), rx = strtoul(argv[4], NULL, 0);
+		struct buf b = { 0 };
+
+		if (voice_cal(tx, rx, strtoul(argv[5], NULL, 0), &b)) {
+			fprintf(stderr, "devices %u/%u: bad calibration data\n", tx, rx);
+			return 1;
+		}
+		return write_file(argv[6], b.data, b.len);
 	}
 
 	if ((!strcmp(argv[2], "adm-topologies") || !strcmp(argv[2], "asm-topologies")) && argc == 4) {

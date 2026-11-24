@@ -6,7 +6,8 @@
 # paths: the custom COPP topologies, then the topology and parameters of
 # each device's COPP (ACDB device, app type, rate as stock used them); and
 # for the streams, the custom POPP topologies and each front end's stream
-# topology and parameters (by app type).
+# topology and parameters (by app type); for calls, the vocproc topologies
+# and the vocproc, volume and stream tables of the call's device pair.
 # Without the databases nothing is written and the paths leave it alone.
 #
 on post-fs-data
@@ -25,3 +26,5 @@ on post-fs-data
     exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/MTP asm-topologies /data/vendor/audio/acdb/asm-topologies.bin
     exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/MTP asm-cal 0 0x11130 /data/vendor/audio/acdb/asm-playback.bin
     exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/MTP asm-cal 1 0x11132 /data/vendor/audio/acdb/asm-record.bin
+    # calls on the earpiece (7) with both microphones (41), stock's handset call devices
+    exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/MTP voice-cal 41 7 0 /data/vendor/audio/acdb/voice-handset.bin
