@@ -4,7 +4,9 @@
 #
 # Audio calibration from the stock databases, for the audio HAL's device
 # paths: the custom COPP topologies, then the topology and parameters of
-# each device's COPP (ACDB device, app type, rate as stock used them).
+# each device's COPP (ACDB device, app type, rate as stock used them); and
+# for the streams, the custom POPP topologies and each front end's stream
+# topology and parameters (by app type).
 # Without the databases nothing is written and the paths leave it alone.
 #
 on post-fs-data
@@ -19,3 +21,7 @@ on post-fs-data
     exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/MTP adm-cal 3 42 48000 0x11132 /data/vendor/audio/acdb/mic.bin
     exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/MTP adm-cal 3 35 48000 0x11132 /data/vendor/audio/acdb/camcorder.bin
     exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/MTP adm-cal 3 8 48000 0x11132 /data/vendor/audio/acdb/headset-mic.bin
+    # streams: playback on MultiMedia1 (front end 0), recording on MultiMedia2 (1)
+    exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/MTP asm-topologies /data/vendor/audio/acdb/asm-topologies.bin
+    exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/MTP asm-cal 0 0x11130 /data/vendor/audio/acdb/asm-playback.bin
+    exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/MTP asm-cal 1 0x11132 /data/vendor/audio/acdb/asm-record.bin

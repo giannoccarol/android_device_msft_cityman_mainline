@@ -7,8 +7,9 @@
     (loudspeaker) or through SLIMbus into the WCD9330 (headset jack on RX1
     and RX2, earpiece on RX1). MultiMedia2 (PCM 1) records from the WCD9330
     through SLIMbus TX7, and TX8 for the second microphone.
-    Each device sets the ADSP calibration of its COPP ("ADM Calibration",
-    generated at boot from the stock databases by acdbtool).
+    Each device sets the ADSP calibration of its COPP ("ADM Calibration"),
+    and each front end has its stream calibration ("ASM Calibration"), both
+    generated at boot from the stock databases by acdbtool.
 -->
 <audiohal>
     <mixer card="0">
@@ -27,6 +28,9 @@
             <ctl name="ADC3 Volume" val="13"/>
             <ctl name="ADC4 Volume" val="13"/>
             <ctl name="ADM Custom Topologies" file="/data/vendor/audio/acdb/adm-topologies.bin"/>
+            <ctl name="ASM Custom Topologies" file="/data/vendor/audio/acdb/asm-topologies.bin"/>
+            <ctl name="ASM Calibration" file="/data/vendor/audio/acdb/asm-playback.bin"/>
+            <ctl name="ASM Calibration" file="/data/vendor/audio/acdb/asm-record.bin"/>
         </init>
     </mixer>
     <device name="speaker">

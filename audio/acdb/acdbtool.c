@@ -32,10 +32,11 @@
 
 /* properties */
 #define PROP_COPP_TOPOLOGIES	0x000113ad	/* device: (app type, COPP topology) pairs */
+#define PROP_POPP_TOPOLOGIES	0x000113ae	/* global: (app type, stream topology) pairs */
 #define PROP_ADM_TOPOLOGY_DEFS	0x00012e47	/* global: custom COPP topology definitions */
 #define PROP_ASM_TOPOLOGY_DEFS	0x00012e48	/* global: custom POPP topology definitions */
 
-/* "ADM Calibration" control blob (q6routing) */
+/* "ADM Calibration" (q6routing) and "ASM Calibration" (q6asm-dai) control blobs */
 #define QCAL_MAGIC	0x4c414351
 
 struct chunk {
@@ -285,6 +286,31 @@ static uint32_t copp_topology(int dev, uint32_t app)
 	return 0;
 }
 
+/* Audio stream (POPP) calibration of an app type */
+static int audstream(uint32_t app, struct buf *out, int verbose)
+{
+	for (int i = 0; i < nfiles; i++) {
+		uint32_t rows, cols;
+		const uint8_t *r = lut_rows(&files[i], "ASTM", &rows, &cols);
+
+		for (uint32_t k = 0; r && k < rows; k++, r += cols * 4)
+			if (rd32(r) == app)
+				return row_params(&files[i], "ASTM", r, cols, out, verbose);
+	}
+	return -ENOENT;
+}
+
+static uint32_t popp_topology(uint32_t app)
+{
+	uint32_t size;
+	const uint8_t *p = find_prop(-1, PROP_POPP_TOPOLOGIES, &size, NULL);
+
+	for (uint32_t i = 0; p && i + 8 <= size; i += 8)
+		if (rd32(p + i) == app)
+			return rd32(p + i + 4);
+	return 0;
+}
+
 static int write_file(const char *path, const void *data, size_t len)
 {
 	FILE *fp = fopen(path, "wb");
@@ -303,6 +329,7 @@ static void usage(void)
 	fprintf(stderr,
 		"usage: acdbtool DIR devices\n"
 		"       acdbtool DIR adm-cal PORT DEV RATE APP OUT    COPP topology + calibration blob\n"
+		"       acdbtool DIR asm-cal FE APP OUT              stream topology + calibration blob\n"
 		"       acdbtool DIR adm-topologies OUT              custom COPP topology definitions\n"
 		"       acdbtool DIR asm-topologies OUT              custom POPP topology definitions\n");
 }
@@ -357,6 +384,28 @@ int main(int argc, char **argv)
 		printf("device %u rate %u app %#x: topology %#x, %zu bytes of parameters%s\n", dev, rate, app,
 		       rd32(hdr + 8), b.len - sizeof(hdr), ret ? " (no calibration)" : "");
 		return write_file(argv[7], b.data, b.len);
+	}
+
+	if (!strcmp(argv[2], "asm-cal") && argc == 6) {
+		uint32_t fe = strtoul(argv[3], NULL, 0), app = strtoul(argv[4], NULL, 0);
+		struct buf b = { 0 };
+		uint8_t hdr[16];
+		int ret;
+
+		buf_add(&b, NULL, sizeof(hdr));
+		ret = audstream(app, &b, 1);
+		if (ret && ret != -ENOENT) {
+			fprintf(stderr, "app %#x: bad calibration data\n", app);
+			return 1;
+		}
+		wr32(hdr, QCAL_MAGIC);
+		wr32(hdr + 4, fe);
+		wr32(hdr + 8, popp_topology(app));
+		wr32(hdr + 12, b.len - sizeof(hdr));
+		memcpy(b.data, hdr, sizeof(hdr));
+		printf("app %#x: topology %#x, %zu bytes of parameters%s\n", app, rd32(hdr + 8),
+		       b.len - sizeof(hdr), ret ? " (no calibration)" : "");
+		return write_file(argv[5], b.data, b.len);
 	}
 
 	if ((!strcmp(argv[2], "adm-topologies") || !strcmp(argv[2], "asm-topologies")) && argc == 4) {
