@@ -776,3 +776,827 @@ struct qmi_elem_info time2_ind_03_ei[] = {
 	{ QMI_EOTI },
 };
 
+struct qmi_elem_info rv_req_00_ei[] = {
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info rv_req_01_ei[] = {
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info rv_t0_ei[] = {
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x00, offsetof(struct rv_t0, f0), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x00, offsetof(struct rv_t0, f1), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info rv_req_02_ei[] = {
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x01, offsetof(struct rv_req_02, tlv01), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct rv_req_02, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x10, offsetof(struct rv_req_02, tlv10), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x11, offsetof(struct rv_req_02, tlv11_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x11, offsetof(struct rv_req_02, tlv11), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x12, offsetof(struct rv_req_02, tlv12_valid), NULL },
+	{ QMI_STRUCT, 1, 8, NO_ARRAY, 0x12, offsetof(struct rv_req_02, tlv12), rv_t0_ei },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info rv_req_03_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct rv_req_03, tlv01), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info rv_req_04_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct rv_req_04, tlv01), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info rv_req_21_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct rv_req_21, tlv01), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x02, offsetof(struct rv_req_21, tlv02), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct rv_req_21, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x10, offsetof(struct rv_req_21, tlv10), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info rv_req_23_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct rv_req_23, tlv01), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x02, offsetof(struct rv_req_23, tlv02), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info rv_req_24_ei[] = {
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info rv_t1_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x00, offsetof(struct rv_t1, f0), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x00, offsetof(struct rv_t1, f1), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info rv_resp_00_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct rv_resp_00, tlv02), rv_t1_ei },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info rv_resp_01_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct rv_resp_01, tlv02), rv_t1_ei },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x03, offsetof(struct rv_resp_01, tlv03), NULL },
+	{ QMI_UNSIGNED_2_BYTE, 1, 2, NO_ARRAY, 0x04, offsetof(struct rv_resp_01, tlv04), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info rv_resp_02_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct rv_resp_02, tlv02), rv_t1_ei },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct rv_resp_02, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x10, offsetof(struct rv_resp_02, tlv10), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info rv_resp_03_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct rv_resp_03, tlv02), rv_t1_ei },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct rv_resp_03, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x10, offsetof(struct rv_resp_03, tlv10), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info rv_t2_ei[] = {
+	{ QMI_UNSIGNED_4_BYTE, 4, 4, STATIC_ARRAY, 0x00, offsetof(struct rv_t2, f0), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x00, offsetof(struct rv_t2, f1), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x00, offsetof(struct rv_t2, f2), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info rv_resp_04_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct rv_resp_04, tlv02), rv_t1_ei },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct rv_resp_04, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x10, offsetof(struct rv_resp_04, tlv10), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x11, offsetof(struct rv_resp_04, tlv11_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x11, offsetof(struct rv_resp_04, tlv11), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x12, offsetof(struct rv_resp_04, tlv12_valid), NULL },
+	{ QMI_STRUCT, 1, 20, NO_ARRAY, 0x12, offsetof(struct rv_resp_04, tlv12), rv_t2_ei },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info rv_resp_21_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct rv_resp_21, tlv02), rv_t1_ei },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct rv_resp_21, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x10, offsetof(struct rv_resp_21, tlv10), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x11, offsetof(struct rv_resp_21, tlv11_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x11, offsetof(struct rv_resp_21, tlv11), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x12, offsetof(struct rv_resp_21, tlv12_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x12, offsetof(struct rv_resp_21, tlv12), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info rv_resp_23_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct rv_resp_23, tlv02), rv_t1_ei },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct rv_resp_23, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x10, offsetof(struct rv_resp_23, tlv10), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x11, offsetof(struct rv_resp_23, tlv11_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x11, offsetof(struct rv_resp_23, tlv11), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info rv_resp_24_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct rv_resp_24, tlv02), rv_t1_ei },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x03, offsetof(struct rv_resp_24, tlv03), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x04, offsetof(struct rv_resp_24, tlv04), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x05, offsetof(struct rv_resp_24, tlv05), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x06, offsetof(struct rv_resp_24, tlv06), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x07, offsetof(struct rv_resp_24, tlv07), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x08, offsetof(struct rv_resp_24, tlv08), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x09, offsetof(struct rv_resp_24, tlv09), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x0a, offsetof(struct rv_resp_24, tlv0a), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x0b, offsetof(struct rv_resp_24, tlv0b), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct rv_resp_24, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_8_BYTE, 1, 8, NO_ARRAY, 0x10, offsetof(struct rv_resp_24, tlv10), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x11, offsetof(struct rv_resp_24, tlv11_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x11, offsetof(struct rv_resp_24, tlv11), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info rv_ind_05_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct rv_ind_05, tlv01), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x02, offsetof(struct rv_ind_05, tlv02), NULL },
+	{ QMI_STRUCT, 1, 20, NO_ARRAY, 0x03, offsetof(struct rv_ind_05, tlv03), rv_t2_ei },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info rv_ind_06_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct rv_ind_06, tlv01), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x02, offsetof(struct rv_ind_06, tlv02), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info rv_ind_22_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct rv_ind_22, tlv01), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x02, offsetof(struct rv_ind_22, tlv02), NULL },
+	{ QMI_DATA_LEN, 1, 1, NO_ARRAY, 0x03, offsetof(struct rv_ind_22, tlv03_len), NULL },
+	{ QMI_UNSIGNED_2_BYTE, 89, 2, VAR_LEN_ARRAY, 0x03, offsetof(struct rv_ind_22, tlv03), NULL },
+	{ QMI_DATA_LEN, 1, 1, NO_ARRAY, 0x04, offsetof(struct rv_ind_22, tlv04_len), NULL },
+	{ QMI_STRUCT, 89, 20, VAR_LEN_ARRAY, 0x04, offsetof(struct rv_ind_22, tlv04), rv_t2_ei },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct rv_ind_22, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x10, offsetof(struct rv_ind_22, tlv10), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grv_req_00_ei[] = {
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grv_req_01_ei[] = {
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grv_t0_ei[] = {
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x00, offsetof(struct grv_t0, f0), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x00, offsetof(struct grv_t0, f1), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grv_req_02_ei[] = {
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x01, offsetof(struct grv_req_02, tlv01), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct grv_req_02, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x10, offsetof(struct grv_req_02, tlv10), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x11, offsetof(struct grv_req_02, tlv11_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x11, offsetof(struct grv_req_02, tlv11), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x12, offsetof(struct grv_req_02, tlv12_valid), NULL },
+	{ QMI_STRUCT, 1, 8, NO_ARRAY, 0x12, offsetof(struct grv_req_02, tlv12), grv_t0_ei },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grv_req_03_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct grv_req_03, tlv01), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grv_req_04_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct grv_req_04, tlv01), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grv_req_21_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct grv_req_21, tlv01), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x02, offsetof(struct grv_req_21, tlv02), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct grv_req_21, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x10, offsetof(struct grv_req_21, tlv10), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grv_req_23_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct grv_req_23, tlv01), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x02, offsetof(struct grv_req_23, tlv02), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grv_req_24_ei[] = {
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grv_t1_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x00, offsetof(struct grv_t1, f0), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x00, offsetof(struct grv_t1, f1), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grv_resp_00_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct grv_resp_00, tlv02), grv_t1_ei },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grv_resp_01_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct grv_resp_01, tlv02), grv_t1_ei },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x03, offsetof(struct grv_resp_01, tlv03), NULL },
+	{ QMI_UNSIGNED_2_BYTE, 1, 2, NO_ARRAY, 0x04, offsetof(struct grv_resp_01, tlv04), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grv_resp_02_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct grv_resp_02, tlv02), grv_t1_ei },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct grv_resp_02, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x10, offsetof(struct grv_resp_02, tlv10), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grv_resp_03_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct grv_resp_03, tlv02), grv_t1_ei },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct grv_resp_03, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x10, offsetof(struct grv_resp_03, tlv10), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grv_t2_ei[] = {
+	{ QMI_UNSIGNED_4_BYTE, 4, 4, STATIC_ARRAY, 0x00, offsetof(struct grv_t2, f0), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x00, offsetof(struct grv_t2, f1), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x00, offsetof(struct grv_t2, f2), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grv_resp_04_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct grv_resp_04, tlv02), grv_t1_ei },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct grv_resp_04, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x10, offsetof(struct grv_resp_04, tlv10), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x11, offsetof(struct grv_resp_04, tlv11_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x11, offsetof(struct grv_resp_04, tlv11), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x12, offsetof(struct grv_resp_04, tlv12_valid), NULL },
+	{ QMI_STRUCT, 1, 20, NO_ARRAY, 0x12, offsetof(struct grv_resp_04, tlv12), grv_t2_ei },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grv_resp_21_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct grv_resp_21, tlv02), grv_t1_ei },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct grv_resp_21, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x10, offsetof(struct grv_resp_21, tlv10), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x11, offsetof(struct grv_resp_21, tlv11_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x11, offsetof(struct grv_resp_21, tlv11), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x12, offsetof(struct grv_resp_21, tlv12_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x12, offsetof(struct grv_resp_21, tlv12), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grv_resp_23_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct grv_resp_23, tlv02), grv_t1_ei },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct grv_resp_23, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x10, offsetof(struct grv_resp_23, tlv10), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x11, offsetof(struct grv_resp_23, tlv11_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x11, offsetof(struct grv_resp_23, tlv11), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grv_resp_24_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct grv_resp_24, tlv02), grv_t1_ei },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x03, offsetof(struct grv_resp_24, tlv03), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x04, offsetof(struct grv_resp_24, tlv04), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x05, offsetof(struct grv_resp_24, tlv05), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x06, offsetof(struct grv_resp_24, tlv06), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x07, offsetof(struct grv_resp_24, tlv07), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x08, offsetof(struct grv_resp_24, tlv08), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x09, offsetof(struct grv_resp_24, tlv09), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x0a, offsetof(struct grv_resp_24, tlv0a), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x0b, offsetof(struct grv_resp_24, tlv0b), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct grv_resp_24, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_8_BYTE, 1, 8, NO_ARRAY, 0x10, offsetof(struct grv_resp_24, tlv10), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x11, offsetof(struct grv_resp_24, tlv11_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x11, offsetof(struct grv_resp_24, tlv11), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grv_ind_05_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct grv_ind_05, tlv01), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x02, offsetof(struct grv_ind_05, tlv02), NULL },
+	{ QMI_STRUCT, 1, 20, NO_ARRAY, 0x03, offsetof(struct grv_ind_05, tlv03), grv_t2_ei },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grv_ind_06_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct grv_ind_06, tlv01), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x02, offsetof(struct grv_ind_06, tlv02), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x03, offsetof(struct grv_ind_06, tlv03), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grv_ind_22_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct grv_ind_22, tlv01), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x02, offsetof(struct grv_ind_22, tlv02), NULL },
+	{ QMI_DATA_LEN, 1, 1, NO_ARRAY, 0x03, offsetof(struct grv_ind_22, tlv03_len), NULL },
+	{ QMI_UNSIGNED_2_BYTE, 89, 2, VAR_LEN_ARRAY, 0x03, offsetof(struct grv_ind_22, tlv03), NULL },
+	{ QMI_DATA_LEN, 1, 1, NO_ARRAY, 0x04, offsetof(struct grv_ind_22, tlv04_len), NULL },
+	{ QMI_STRUCT, 89, 20, VAR_LEN_ARRAY, 0x04, offsetof(struct grv_ind_22, tlv04), grv_t2_ei },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct grv_ind_22, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x10, offsetof(struct grv_ind_22, tlv10), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info ori_req_00_ei[] = {
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info ori_req_01_ei[] = {
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info ori_t0_ei[] = {
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x00, offsetof(struct ori_t0, f0), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x00, offsetof(struct ori_t0, f1), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info ori_req_02_ei[] = {
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x01, offsetof(struct ori_req_02, tlv01), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct ori_req_02, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x10, offsetof(struct ori_req_02, tlv10), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x11, offsetof(struct ori_req_02, tlv11_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x11, offsetof(struct ori_req_02, tlv11), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x12, offsetof(struct ori_req_02, tlv12_valid), NULL },
+	{ QMI_STRUCT, 1, 8, NO_ARRAY, 0x12, offsetof(struct ori_req_02, tlv12), ori_t0_ei },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info ori_req_03_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct ori_req_03, tlv01), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info ori_req_04_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct ori_req_04, tlv01), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info ori_req_21_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct ori_req_21, tlv01), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x02, offsetof(struct ori_req_21, tlv02), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct ori_req_21, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x10, offsetof(struct ori_req_21, tlv10), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info ori_req_23_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct ori_req_23, tlv01), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x02, offsetof(struct ori_req_23, tlv02), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info ori_req_24_ei[] = {
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info ori_t1_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x00, offsetof(struct ori_t1, f0), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x00, offsetof(struct ori_t1, f1), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info ori_resp_00_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct ori_resp_00, tlv02), ori_t1_ei },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info ori_resp_01_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct ori_resp_01, tlv02), ori_t1_ei },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x03, offsetof(struct ori_resp_01, tlv03), NULL },
+	{ QMI_UNSIGNED_2_BYTE, 1, 2, NO_ARRAY, 0x04, offsetof(struct ori_resp_01, tlv04), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info ori_resp_02_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct ori_resp_02, tlv02), ori_t1_ei },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct ori_resp_02, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x10, offsetof(struct ori_resp_02, tlv10), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info ori_resp_03_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct ori_resp_03, tlv02), ori_t1_ei },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct ori_resp_03, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x10, offsetof(struct ori_resp_03, tlv10), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info ori_t2_ei[] = {
+	{ QMI_UNSIGNED_4_BYTE, 4, 4, STATIC_ARRAY, 0x00, offsetof(struct ori_t2, f0), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 3, 4, STATIC_ARRAY, 0x00, offsetof(struct ori_t2, f1), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 3, 4, STATIC_ARRAY, 0x00, offsetof(struct ori_t2, f2), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x00, offsetof(struct ori_t2, f3), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x00, offsetof(struct ori_t2, f4), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x00, offsetof(struct ori_t2, f5), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info ori_resp_04_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct ori_resp_04, tlv02), ori_t1_ei },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct ori_resp_04, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x10, offsetof(struct ori_resp_04, tlv10), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x11, offsetof(struct ori_resp_04, tlv11_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x11, offsetof(struct ori_resp_04, tlv11), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x12, offsetof(struct ori_resp_04, tlv12_valid), NULL },
+	{ QMI_STRUCT, 1, 44, NO_ARRAY, 0x12, offsetof(struct ori_resp_04, tlv12), ori_t2_ei },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info ori_resp_21_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct ori_resp_21, tlv02), ori_t1_ei },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct ori_resp_21, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x10, offsetof(struct ori_resp_21, tlv10), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x11, offsetof(struct ori_resp_21, tlv11_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x11, offsetof(struct ori_resp_21, tlv11), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x12, offsetof(struct ori_resp_21, tlv12_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x12, offsetof(struct ori_resp_21, tlv12), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info ori_resp_23_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct ori_resp_23, tlv02), ori_t1_ei },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct ori_resp_23, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x10, offsetof(struct ori_resp_23, tlv10), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x11, offsetof(struct ori_resp_23, tlv11_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x11, offsetof(struct ori_resp_23, tlv11), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info ori_resp_24_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct ori_resp_24, tlv02), ori_t1_ei },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x03, offsetof(struct ori_resp_24, tlv03), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x04, offsetof(struct ori_resp_24, tlv04), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x05, offsetof(struct ori_resp_24, tlv05), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x06, offsetof(struct ori_resp_24, tlv06), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x07, offsetof(struct ori_resp_24, tlv07), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x08, offsetof(struct ori_resp_24, tlv08), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x09, offsetof(struct ori_resp_24, tlv09), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x0a, offsetof(struct ori_resp_24, tlv0a), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x0b, offsetof(struct ori_resp_24, tlv0b), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct ori_resp_24, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_8_BYTE, 1, 8, NO_ARRAY, 0x10, offsetof(struct ori_resp_24, tlv10), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x11, offsetof(struct ori_resp_24, tlv11_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x11, offsetof(struct ori_resp_24, tlv11), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info ori_ind_05_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct ori_ind_05, tlv01), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x02, offsetof(struct ori_ind_05, tlv02), NULL },
+	{ QMI_STRUCT, 1, 44, NO_ARRAY, 0x03, offsetof(struct ori_ind_05, tlv03), ori_t2_ei },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info ori_ind_06_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct ori_ind_06, tlv01), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x02, offsetof(struct ori_ind_06, tlv02), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info ori_ind_22_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct ori_ind_22, tlv01), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x02, offsetof(struct ori_ind_22, tlv02), NULL },
+	{ QMI_DATA_LEN, 1, 1, NO_ARRAY, 0x03, offsetof(struct ori_ind_22, tlv03_len), NULL },
+	{ QMI_UNSIGNED_2_BYTE, 42, 2, VAR_LEN_ARRAY, 0x03, offsetof(struct ori_ind_22, tlv03), NULL },
+	{ QMI_DATA_LEN, 1, 1, NO_ARRAY, 0x04, offsetof(struct ori_ind_22, tlv04_len), NULL },
+	{ QMI_STRUCT, 42, 44, VAR_LEN_ARRAY, 0x04, offsetof(struct ori_ind_22, tlv04), ori_t2_ei },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct ori_ind_22, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x10, offsetof(struct ori_ind_22, tlv10), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grav_req_00_ei[] = {
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grav_req_01_ei[] = {
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grav_t0_ei[] = {
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x00, offsetof(struct grav_t0, f0), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x00, offsetof(struct grav_t0, f1), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grav_req_02_ei[] = {
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x01, offsetof(struct grav_req_02, tlv01), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct grav_req_02, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x10, offsetof(struct grav_req_02, tlv10), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x11, offsetof(struct grav_req_02, tlv11_valid), NULL },
+	{ QMI_STRUCT, 1, 8, NO_ARRAY, 0x11, offsetof(struct grav_req_02, tlv11), grav_t0_ei },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grav_req_03_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct grav_req_03, tlv01), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grav_req_04_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct grav_req_04, tlv01), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grav_req_21_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct grav_req_21, tlv01), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x02, offsetof(struct grav_req_21, tlv02), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct grav_req_21, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x10, offsetof(struct grav_req_21, tlv10), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grav_req_23_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct grav_req_23, tlv01), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x02, offsetof(struct grav_req_23, tlv02), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grav_req_24_ei[] = {
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grav_t1_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x00, offsetof(struct grav_t1, f0), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x00, offsetof(struct grav_t1, f1), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grav_resp_00_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct grav_resp_00, tlv02), grav_t1_ei },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grav_resp_01_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct grav_resp_01, tlv02), grav_t1_ei },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x03, offsetof(struct grav_resp_01, tlv03), NULL },
+	{ QMI_UNSIGNED_2_BYTE, 1, 2, NO_ARRAY, 0x04, offsetof(struct grav_resp_01, tlv04), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grav_resp_02_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct grav_resp_02, tlv02), grav_t1_ei },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct grav_resp_02, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x10, offsetof(struct grav_resp_02, tlv10), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grav_resp_03_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct grav_resp_03, tlv02), grav_t1_ei },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct grav_resp_03, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x10, offsetof(struct grav_resp_03, tlv10), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grav_t2_ei[] = {
+	{ QMI_UNSIGNED_4_BYTE, 3, 4, STATIC_ARRAY, 0x00, offsetof(struct grav_t2, f0), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 3, 4, STATIC_ARRAY, 0x00, offsetof(struct grav_t2, f1), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x00, offsetof(struct grav_t2, f2), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grav_resp_04_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct grav_resp_04, tlv02), grav_t1_ei },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct grav_resp_04, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x10, offsetof(struct grav_resp_04, tlv10), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x11, offsetof(struct grav_resp_04, tlv11_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x11, offsetof(struct grav_resp_04, tlv11), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x12, offsetof(struct grav_resp_04, tlv12_valid), NULL },
+	{ QMI_STRUCT, 1, 28, NO_ARRAY, 0x12, offsetof(struct grav_resp_04, tlv12), grav_t2_ei },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x13, offsetof(struct grav_resp_04, tlv13_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x13, offsetof(struct grav_resp_04, tlv13), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grav_resp_21_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct grav_resp_21, tlv02), grav_t1_ei },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct grav_resp_21, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x10, offsetof(struct grav_resp_21, tlv10), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x11, offsetof(struct grav_resp_21, tlv11_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x11, offsetof(struct grav_resp_21, tlv11), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x12, offsetof(struct grav_resp_21, tlv12_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x12, offsetof(struct grav_resp_21, tlv12), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grav_resp_23_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct grav_resp_23, tlv02), grav_t1_ei },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct grav_resp_23, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x10, offsetof(struct grav_resp_23, tlv10), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x11, offsetof(struct grav_resp_23, tlv11_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x11, offsetof(struct grav_resp_23, tlv11), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grav_resp_24_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct grav_resp_24, tlv02), grav_t1_ei },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x03, offsetof(struct grav_resp_24, tlv03), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x04, offsetof(struct grav_resp_24, tlv04), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x05, offsetof(struct grav_resp_24, tlv05), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x06, offsetof(struct grav_resp_24, tlv06), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x07, offsetof(struct grav_resp_24, tlv07), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x08, offsetof(struct grav_resp_24, tlv08), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x09, offsetof(struct grav_resp_24, tlv09), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x0a, offsetof(struct grav_resp_24, tlv0a), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x0b, offsetof(struct grav_resp_24, tlv0b), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct grav_resp_24, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_8_BYTE, 1, 8, NO_ARRAY, 0x10, offsetof(struct grav_resp_24, tlv10), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x11, offsetof(struct grav_resp_24, tlv11_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x11, offsetof(struct grav_resp_24, tlv11), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grav_ind_05_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct grav_ind_05, tlv01), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x02, offsetof(struct grav_ind_05, tlv02), NULL },
+	{ QMI_STRUCT, 1, 28, NO_ARRAY, 0x03, offsetof(struct grav_ind_05, tlv03), grav_t2_ei },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct grav_ind_05, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x10, offsetof(struct grav_ind_05, tlv10), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grav_ind_06_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct grav_ind_06, tlv01), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x02, offsetof(struct grav_ind_06, tlv02), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grav_t3_ei[] = {
+	{ QMI_STRUCT, 1, 28, NO_ARRAY, 0x00, offsetof(struct grav_t3, f0), grav_t2_ei },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x00, offsetof(struct grav_t3, f1), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info grav_ind_22_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct grav_ind_22, tlv01), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x02, offsetof(struct grav_ind_22, tlv02), NULL },
+	{ QMI_DATA_LEN, 1, 1, NO_ARRAY, 0x03, offsetof(struct grav_ind_22, tlv03_len), NULL },
+	{ QMI_UNSIGNED_2_BYTE, 57, 2, VAR_LEN_ARRAY, 0x03, offsetof(struct grav_ind_22, tlv03), NULL },
+	{ QMI_DATA_LEN, 1, 1, NO_ARRAY, 0x04, offsetof(struct grav_ind_22, tlv04_len), NULL },
+	{ QMI_STRUCT, 57, 32, VAR_LEN_ARRAY, 0x04, offsetof(struct grav_ind_22, tlv04), grav_t3_ei },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct grav_ind_22, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x10, offsetof(struct grav_ind_22, tlv10), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info tilt_req_00_ei[] = {
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info tilt_req_01_ei[] = {
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info tilt_t0_ei[] = {
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x00, offsetof(struct tilt_t0, f0), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x00, offsetof(struct tilt_t0, f1), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info tilt_req_02_ei[] = {
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x01, offsetof(struct tilt_req_02, tlv01), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct tilt_req_02, tlv10_valid), NULL },
+	{ QMI_STRUCT, 1, 8, NO_ARRAY, 0x10, offsetof(struct tilt_req_02, tlv10), tilt_t0_ei },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info tilt_req_03_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct tilt_req_03, tlv01), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info tilt_req_20_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct tilt_req_20, tlv01), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info tilt_req_21_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct tilt_req_21, tlv01), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x02, offsetof(struct tilt_req_21, tlv02), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct tilt_req_21, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x10, offsetof(struct tilt_req_21, tlv10), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info tilt_req_23_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct tilt_req_23, tlv01), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x02, offsetof(struct tilt_req_23, tlv02), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info tilt_req_24_ei[] = {
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info tilt_t1_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x00, offsetof(struct tilt_t1, f0), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x00, offsetof(struct tilt_t1, f1), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info tilt_resp_00_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct tilt_resp_00, tlv02), tilt_t1_ei },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info tilt_resp_01_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct tilt_resp_01, tlv02), tilt_t1_ei },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x03, offsetof(struct tilt_resp_01, tlv03), NULL },
+	{ QMI_UNSIGNED_2_BYTE, 1, 2, NO_ARRAY, 0x04, offsetof(struct tilt_resp_01, tlv04), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info tilt_resp_02_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct tilt_resp_02, tlv02), tilt_t1_ei },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct tilt_resp_02, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x10, offsetof(struct tilt_resp_02, tlv10), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info tilt_resp_03_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct tilt_resp_03, tlv02), tilt_t1_ei },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct tilt_resp_03, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x10, offsetof(struct tilt_resp_03, tlv10), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info tilt_resp_20_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct tilt_resp_20, tlv02), tilt_t1_ei },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct tilt_resp_20, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x10, offsetof(struct tilt_resp_20, tlv10), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info tilt_resp_21_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct tilt_resp_21, tlv02), tilt_t1_ei },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct tilt_resp_21, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x10, offsetof(struct tilt_resp_21, tlv10), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x11, offsetof(struct tilt_resp_21, tlv11_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x11, offsetof(struct tilt_resp_21, tlv11), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x12, offsetof(struct tilt_resp_21, tlv12_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x12, offsetof(struct tilt_resp_21, tlv12), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info tilt_resp_23_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct tilt_resp_23, tlv02), tilt_t1_ei },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct tilt_resp_23, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x10, offsetof(struct tilt_resp_23, tlv10), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x11, offsetof(struct tilt_resp_23, tlv11_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x11, offsetof(struct tilt_resp_23, tlv11), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info tilt_resp_24_ei[] = {
+	{ QMI_STRUCT, 1, 2, NO_ARRAY, 0x02, offsetof(struct tilt_resp_24, tlv02), tilt_t1_ei },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x03, offsetof(struct tilt_resp_24, tlv03), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x04, offsetof(struct tilt_resp_24, tlv04), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x05, offsetof(struct tilt_resp_24, tlv05), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x06, offsetof(struct tilt_resp_24, tlv06), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x07, offsetof(struct tilt_resp_24, tlv07), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x08, offsetof(struct tilt_resp_24, tlv08), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x09, offsetof(struct tilt_resp_24, tlv09), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x0a, offsetof(struct tilt_resp_24, tlv0a), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x0b, offsetof(struct tilt_resp_24, tlv0b), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct tilt_resp_24, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_8_BYTE, 1, 8, NO_ARRAY, 0x10, offsetof(struct tilt_resp_24, tlv10), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x11, offsetof(struct tilt_resp_24, tlv11_valid), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x11, offsetof(struct tilt_resp_24, tlv11), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info tilt_ind_05_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct tilt_ind_05, tlv01), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x02, offsetof(struct tilt_ind_05, tlv02), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info tilt_ind_06_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct tilt_ind_06, tlv01), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x02, offsetof(struct tilt_ind_06, tlv02), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 1, 4, NO_ARRAY, 0x03, offsetof(struct tilt_ind_06, tlv03), NULL },
+	{ QMI_EOTI },
+};
+
+struct qmi_elem_info tilt_ind_22_ei[] = {
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x01, offsetof(struct tilt_ind_22, tlv01), NULL },
+	{ QMI_DATA_LEN, 1, 1, NO_ARRAY, 0x02, offsetof(struct tilt_ind_22, tlv02_len), NULL },
+	{ QMI_UNSIGNED_4_BYTE, 100, 4, VAR_LEN_ARRAY, 0x02, offsetof(struct tilt_ind_22, tlv02), NULL },
+	{ QMI_OPT_FLAG, 1, 1, NO_ARRAY, 0x10, offsetof(struct tilt_ind_22, tlv10_valid), NULL },
+	{ QMI_UNSIGNED_1_BYTE, 1, 1, NO_ARRAY, 0x10, offsetof(struct tilt_ind_22, tlv10), NULL },
+	{ QMI_EOTI },
+};
+

@@ -153,11 +153,12 @@ def fmt(dec, e):
     return base
 
 
-if __name__ == '__main__':
+def describe_main():
+    # qmigen.py <libsensor1.so> SERVICE_OBJECT_SYMBOL...: print the messages and types
     img = Img(sys.argv[1])
     dec = Dec(img)
     for sym in sys.argv[2:]:
-        s, msgs = service_messages(img, dec, sym + '_qmi_idl_service_object_v0' + sym[-1] if False else sym)
+        s, msgs = service_messages(img, dec, sym)
         print('==== %s id=%#x' % (sym, s['sid']))
         describe(dec, msgs)
     print('==== types')
@@ -302,3 +303,16 @@ def generate(img, dec, services, out):
         src += g.c
     open(out + '.h', 'w').write('\n'.join(hdr) + '\n')
     open(out + '.c', 'w').write('\n'.join(src) + '\n')
+
+
+def generate_main():
+    # qmigen.py --gen <libsensor1.so> <out> SERVICE_OBJECT_SYMBOL:prefix...: write <out>.c and <out>.h
+    img = Img(sys.argv[2])
+    generate(img, Dec(img), [a.split(':') for a in sys.argv[4:]], sys.argv[3])
+
+
+if __name__ == '__main__':
+    if sys.argv[1] == '--gen':
+        generate_main()
+    else:
+        describe_main()

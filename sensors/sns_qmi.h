@@ -961,3 +961,1050 @@ struct time2_ind_03 {
 } __attribute__((packed));
 extern struct qmi_elem_info time2_ind_03_ei[];
 
+#define RV_SVC_ID 0x0112
+#define RV_SVC_VERS 1
+/* req 0x00 */
+struct rv_req_00 {
+	uint8_t _pad0[1];
+} __attribute__((packed));
+extern struct qmi_elem_info rv_req_00_ei[];
+
+/* req 0x01 */
+struct rv_req_01 {
+	uint8_t _pad0[1];
+} __attribute__((packed));
+extern struct qmi_elem_info rv_req_01_ei[];
+
+struct rv_t0 {
+	uint32_t f0;
+	uint8_t f1;
+	uint8_t _pad0[3];
+} __attribute__((packed));
+extern struct qmi_elem_info rv_t0_ei[];
+
+/* req 0x02 */
+struct rv_req_02 {
+	uint32_t tlv01;
+	uint8_t tlv10_valid;
+	uint8_t _pad0[3];
+	uint32_t tlv10;
+	uint8_t tlv11_valid;
+	uint8_t tlv11;
+	uint8_t tlv12_valid;
+	uint8_t _pad1[1];
+	struct rv_t0 tlv12;
+} __attribute__((packed));
+extern struct qmi_elem_info rv_req_02_ei[];
+
+/* req 0x03 */
+struct rv_req_03 {
+	uint8_t tlv01;
+} __attribute__((packed));
+extern struct qmi_elem_info rv_req_03_ei[];
+
+/* req 0x04 */
+struct rv_req_04 {
+	uint8_t tlv01;
+} __attribute__((packed));
+extern struct qmi_elem_info rv_req_04_ei[];
+
+/* req 0x21 */
+struct rv_req_21 {
+	uint8_t tlv01;
+	uint8_t _pad0[3];
+	uint32_t tlv02;
+	uint8_t tlv10_valid;
+	uint8_t _pad1[3];
+	uint32_t tlv10;
+} __attribute__((packed));
+extern struct qmi_elem_info rv_req_21_ei[];
+
+/* req 0x23 */
+struct rv_req_23 {
+	uint8_t tlv01;
+	uint8_t _pad0[3];
+	uint32_t tlv02;
+} __attribute__((packed));
+extern struct qmi_elem_info rv_req_23_ei[];
+
+/* req 0x24 */
+struct rv_req_24 {
+	uint8_t _pad0[1];
+} __attribute__((packed));
+extern struct qmi_elem_info rv_req_24_ei[];
+
+struct rv_t1 {
+	uint8_t f0;
+	uint8_t f1;
+} __attribute__((packed));
+extern struct qmi_elem_info rv_t1_ei[];
+
+/* resp 0x00 */
+struct rv_resp_00 {
+	struct rv_t1 tlv02;
+} __attribute__((packed));
+extern struct qmi_elem_info rv_resp_00_ei[];
+
+/* resp 0x01 */
+struct rv_resp_01 {
+	struct rv_t1 tlv02;
+	uint8_t _pad0[2];
+	uint32_t tlv03;
+	uint16_t tlv04;
+	uint8_t _pad1[2];
+} __attribute__((packed));
+extern struct qmi_elem_info rv_resp_01_ei[];
+
+/* resp 0x02 */
+struct rv_resp_02 {
+	struct rv_t1 tlv02;
+	uint8_t tlv10_valid;
+	uint8_t tlv10;
+} __attribute__((packed));
+extern struct qmi_elem_info rv_resp_02_ei[];
+
+/* resp 0x03 */
+struct rv_resp_03 {
+	struct rv_t1 tlv02;
+	uint8_t tlv10_valid;
+	uint8_t tlv10;
+} __attribute__((packed));
+extern struct qmi_elem_info rv_resp_03_ei[];
+
+struct rv_t2 {
+	uint32_t f0[4];
+	uint8_t f1;
+	uint8_t f2;
+	uint8_t _pad0[2];
+} __attribute__((packed));
+extern struct qmi_elem_info rv_t2_ei[];
+
+/* resp 0x04 */
+struct rv_resp_04 {
+	struct rv_t1 tlv02;
+	uint8_t tlv10_valid;
+	uint8_t tlv10;
+	uint8_t tlv11_valid;
+	uint8_t _pad0[3];
+	uint32_t tlv11;
+	uint8_t tlv12_valid;
+	uint8_t _pad1[3];
+	struct rv_t2 tlv12;
+} __attribute__((packed));
+extern struct qmi_elem_info rv_resp_04_ei[];
+
+/* resp 0x21 */
+struct rv_resp_21 {
+	struct rv_t1 tlv02;
+	uint8_t tlv10_valid;
+	uint8_t tlv10;
+	uint8_t tlv11_valid;
+	uint8_t _pad0[3];
+	uint32_t tlv11;
+	uint8_t tlv12_valid;
+	uint8_t _pad1[3];
+	uint32_t tlv12;
+} __attribute__((packed));
+extern struct qmi_elem_info rv_resp_21_ei[];
+
+/* resp 0x23 */
+struct rv_resp_23 {
+	struct rv_t1 tlv02;
+	uint8_t tlv10_valid;
+	uint8_t tlv10;
+	uint8_t tlv11_valid;
+	uint8_t _pad0[3];
+	uint32_t tlv11;
+} __attribute__((packed));
+extern struct qmi_elem_info rv_resp_23_ei[];
+
+/* resp 0x24 */
+struct rv_resp_24 {
+	struct rv_t1 tlv02;
+	uint8_t _pad0[2];
+	uint32_t tlv03;
+	uint32_t tlv04;
+	uint32_t tlv05;
+	uint32_t tlv06;
+	uint32_t tlv07;
+	uint32_t tlv08;
+	uint32_t tlv09;
+	uint32_t tlv0a;
+	uint32_t tlv0b;
+	uint8_t tlv10_valid;
+	uint8_t _pad1[7];
+	uint64_t tlv10;
+	uint8_t tlv11_valid;
+	uint8_t _pad2[3];
+	uint32_t tlv11;
+} __attribute__((packed));
+extern struct qmi_elem_info rv_resp_24_ei[];
+
+/* ind 0x05 */
+struct rv_ind_05 {
+	uint8_t tlv01;
+	uint8_t _pad0[3];
+	uint32_t tlv02;
+	struct rv_t2 tlv03;
+} __attribute__((packed));
+extern struct qmi_elem_info rv_ind_05_ei[];
+
+/* ind 0x06 */
+struct rv_ind_06 {
+	uint8_t tlv01;
+	uint8_t tlv02;
+} __attribute__((packed));
+extern struct qmi_elem_info rv_ind_06_ei[];
+
+/* ind 0x22 */
+struct rv_ind_22 {
+	uint8_t tlv01;
+	uint8_t _pad0[3];
+	uint32_t tlv02;
+	uint32_t tlv03_len;
+	uint16_t tlv03[89];
+	uint8_t _pad1[2];
+	uint32_t tlv04_len;
+	struct rv_t2 tlv04[89];
+	uint8_t tlv10_valid;
+	uint8_t tlv10;
+	uint8_t _pad2[2];
+} __attribute__((packed));
+extern struct qmi_elem_info rv_ind_22_ei[];
+
+#define GRV_SVC_ID 0x012b
+#define GRV_SVC_VERS 1
+/* req 0x00 */
+struct grv_req_00 {
+	uint8_t _pad0[1];
+} __attribute__((packed));
+extern struct qmi_elem_info grv_req_00_ei[];
+
+/* req 0x01 */
+struct grv_req_01 {
+	uint8_t _pad0[1];
+} __attribute__((packed));
+extern struct qmi_elem_info grv_req_01_ei[];
+
+struct grv_t0 {
+	uint32_t f0;
+	uint8_t f1;
+	uint8_t _pad0[3];
+} __attribute__((packed));
+extern struct qmi_elem_info grv_t0_ei[];
+
+/* req 0x02 */
+struct grv_req_02 {
+	uint32_t tlv01;
+	uint8_t tlv10_valid;
+	uint8_t _pad0[3];
+	uint32_t tlv10;
+	uint8_t tlv11_valid;
+	uint8_t tlv11;
+	uint8_t tlv12_valid;
+	uint8_t _pad1[1];
+	struct grv_t0 tlv12;
+} __attribute__((packed));
+extern struct qmi_elem_info grv_req_02_ei[];
+
+/* req 0x03 */
+struct grv_req_03 {
+	uint8_t tlv01;
+} __attribute__((packed));
+extern struct qmi_elem_info grv_req_03_ei[];
+
+/* req 0x04 */
+struct grv_req_04 {
+	uint8_t tlv01;
+} __attribute__((packed));
+extern struct qmi_elem_info grv_req_04_ei[];
+
+/* req 0x21 */
+struct grv_req_21 {
+	uint8_t tlv01;
+	uint8_t _pad0[3];
+	uint32_t tlv02;
+	uint8_t tlv10_valid;
+	uint8_t _pad1[3];
+	uint32_t tlv10;
+} __attribute__((packed));
+extern struct qmi_elem_info grv_req_21_ei[];
+
+/* req 0x23 */
+struct grv_req_23 {
+	uint8_t tlv01;
+	uint8_t _pad0[3];
+	uint32_t tlv02;
+} __attribute__((packed));
+extern struct qmi_elem_info grv_req_23_ei[];
+
+/* req 0x24 */
+struct grv_req_24 {
+	uint8_t _pad0[1];
+} __attribute__((packed));
+extern struct qmi_elem_info grv_req_24_ei[];
+
+struct grv_t1 {
+	uint8_t f0;
+	uint8_t f1;
+} __attribute__((packed));
+extern struct qmi_elem_info grv_t1_ei[];
+
+/* resp 0x00 */
+struct grv_resp_00 {
+	struct grv_t1 tlv02;
+} __attribute__((packed));
+extern struct qmi_elem_info grv_resp_00_ei[];
+
+/* resp 0x01 */
+struct grv_resp_01 {
+	struct grv_t1 tlv02;
+	uint8_t _pad0[2];
+	uint32_t tlv03;
+	uint16_t tlv04;
+	uint8_t _pad1[2];
+} __attribute__((packed));
+extern struct qmi_elem_info grv_resp_01_ei[];
+
+/* resp 0x02 */
+struct grv_resp_02 {
+	struct grv_t1 tlv02;
+	uint8_t tlv10_valid;
+	uint8_t tlv10;
+} __attribute__((packed));
+extern struct qmi_elem_info grv_resp_02_ei[];
+
+/* resp 0x03 */
+struct grv_resp_03 {
+	struct grv_t1 tlv02;
+	uint8_t tlv10_valid;
+	uint8_t tlv10;
+} __attribute__((packed));
+extern struct qmi_elem_info grv_resp_03_ei[];
+
+struct grv_t2 {
+	uint32_t f0[4];
+	uint8_t f1;
+	uint8_t f2;
+	uint8_t _pad0[2];
+} __attribute__((packed));
+extern struct qmi_elem_info grv_t2_ei[];
+
+/* resp 0x04 */
+struct grv_resp_04 {
+	struct grv_t1 tlv02;
+	uint8_t tlv10_valid;
+	uint8_t tlv10;
+	uint8_t tlv11_valid;
+	uint8_t _pad0[3];
+	uint32_t tlv11;
+	uint8_t tlv12_valid;
+	uint8_t _pad1[3];
+	struct grv_t2 tlv12;
+} __attribute__((packed));
+extern struct qmi_elem_info grv_resp_04_ei[];
+
+/* resp 0x21 */
+struct grv_resp_21 {
+	struct grv_t1 tlv02;
+	uint8_t tlv10_valid;
+	uint8_t tlv10;
+	uint8_t tlv11_valid;
+	uint8_t _pad0[3];
+	uint32_t tlv11;
+	uint8_t tlv12_valid;
+	uint8_t _pad1[3];
+	uint32_t tlv12;
+} __attribute__((packed));
+extern struct qmi_elem_info grv_resp_21_ei[];
+
+/* resp 0x23 */
+struct grv_resp_23 {
+	struct grv_t1 tlv02;
+	uint8_t tlv10_valid;
+	uint8_t tlv10;
+	uint8_t tlv11_valid;
+	uint8_t _pad0[3];
+	uint32_t tlv11;
+} __attribute__((packed));
+extern struct qmi_elem_info grv_resp_23_ei[];
+
+/* resp 0x24 */
+struct grv_resp_24 {
+	struct grv_t1 tlv02;
+	uint8_t _pad0[2];
+	uint32_t tlv03;
+	uint32_t tlv04;
+	uint32_t tlv05;
+	uint32_t tlv06;
+	uint32_t tlv07;
+	uint32_t tlv08;
+	uint32_t tlv09;
+	uint32_t tlv0a;
+	uint32_t tlv0b;
+	uint8_t tlv10_valid;
+	uint8_t _pad1[7];
+	uint64_t tlv10;
+	uint8_t tlv11_valid;
+	uint8_t _pad2[3];
+	uint32_t tlv11;
+} __attribute__((packed));
+extern struct qmi_elem_info grv_resp_24_ei[];
+
+/* ind 0x05 */
+struct grv_ind_05 {
+	uint8_t tlv01;
+	uint8_t _pad0[3];
+	uint32_t tlv02;
+	struct grv_t2 tlv03;
+} __attribute__((packed));
+extern struct qmi_elem_info grv_ind_05_ei[];
+
+/* ind 0x06 */
+struct grv_ind_06 {
+	uint8_t tlv01;
+	uint8_t tlv02;
+	uint8_t _pad0[2];
+	uint32_t tlv03;
+} __attribute__((packed));
+extern struct qmi_elem_info grv_ind_06_ei[];
+
+/* ind 0x22 */
+struct grv_ind_22 {
+	uint8_t tlv01;
+	uint8_t _pad0[3];
+	uint32_t tlv02;
+	uint32_t tlv03_len;
+	uint16_t tlv03[89];
+	uint8_t _pad1[2];
+	uint32_t tlv04_len;
+	struct grv_t2 tlv04[89];
+	uint8_t tlv10_valid;
+	uint8_t tlv10;
+	uint8_t _pad2[2];
+} __attribute__((packed));
+extern struct qmi_elem_info grv_ind_22_ei[];
+
+#define ORI_SVC_ID 0x0117
+#define ORI_SVC_VERS 1
+/* req 0x00 */
+struct ori_req_00 {
+	uint8_t _pad0[1];
+} __attribute__((packed));
+extern struct qmi_elem_info ori_req_00_ei[];
+
+/* req 0x01 */
+struct ori_req_01 {
+	uint8_t _pad0[1];
+} __attribute__((packed));
+extern struct qmi_elem_info ori_req_01_ei[];
+
+struct ori_t0 {
+	uint32_t f0;
+	uint8_t f1;
+	uint8_t _pad0[3];
+} __attribute__((packed));
+extern struct qmi_elem_info ori_t0_ei[];
+
+/* req 0x02 */
+struct ori_req_02 {
+	uint32_t tlv01;
+	uint8_t tlv10_valid;
+	uint8_t _pad0[3];
+	uint32_t tlv10;
+	uint8_t tlv11_valid;
+	uint8_t tlv11;
+	uint8_t tlv12_valid;
+	uint8_t _pad1[1];
+	struct ori_t0 tlv12;
+} __attribute__((packed));
+extern struct qmi_elem_info ori_req_02_ei[];
+
+/* req 0x03 */
+struct ori_req_03 {
+	uint8_t tlv01;
+} __attribute__((packed));
+extern struct qmi_elem_info ori_req_03_ei[];
+
+/* req 0x04 */
+struct ori_req_04 {
+	uint8_t tlv01;
+} __attribute__((packed));
+extern struct qmi_elem_info ori_req_04_ei[];
+
+/* req 0x21 */
+struct ori_req_21 {
+	uint8_t tlv01;
+	uint8_t _pad0[3];
+	uint32_t tlv02;
+	uint8_t tlv10_valid;
+	uint8_t _pad1[3];
+	uint32_t tlv10;
+} __attribute__((packed));
+extern struct qmi_elem_info ori_req_21_ei[];
+
+/* req 0x23 */
+struct ori_req_23 {
+	uint8_t tlv01;
+	uint8_t _pad0[3];
+	uint32_t tlv02;
+} __attribute__((packed));
+extern struct qmi_elem_info ori_req_23_ei[];
+
+/* req 0x24 */
+struct ori_req_24 {
+	uint8_t _pad0[1];
+} __attribute__((packed));
+extern struct qmi_elem_info ori_req_24_ei[];
+
+struct ori_t1 {
+	uint8_t f0;
+	uint8_t f1;
+} __attribute__((packed));
+extern struct qmi_elem_info ori_t1_ei[];
+
+/* resp 0x00 */
+struct ori_resp_00 {
+	struct ori_t1 tlv02;
+} __attribute__((packed));
+extern struct qmi_elem_info ori_resp_00_ei[];
+
+/* resp 0x01 */
+struct ori_resp_01 {
+	struct ori_t1 tlv02;
+	uint8_t _pad0[2];
+	uint32_t tlv03;
+	uint16_t tlv04;
+	uint8_t _pad1[2];
+} __attribute__((packed));
+extern struct qmi_elem_info ori_resp_01_ei[];
+
+/* resp 0x02 */
+struct ori_resp_02 {
+	struct ori_t1 tlv02;
+	uint8_t tlv10_valid;
+	uint8_t tlv10;
+} __attribute__((packed));
+extern struct qmi_elem_info ori_resp_02_ei[];
+
+/* resp 0x03 */
+struct ori_resp_03 {
+	struct ori_t1 tlv02;
+	uint8_t tlv10_valid;
+	uint8_t tlv10;
+} __attribute__((packed));
+extern struct qmi_elem_info ori_resp_03_ei[];
+
+struct ori_t2 {
+	uint32_t f0[4];
+	uint32_t f1[3];
+	uint32_t f2[3];
+	uint8_t f3;
+	uint8_t f4;
+	uint8_t f5;
+	uint8_t _pad0[1];
+} __attribute__((packed));
+extern struct qmi_elem_info ori_t2_ei[];
+
+/* resp 0x04 */
+struct ori_resp_04 {
+	struct ori_t1 tlv02;
+	uint8_t tlv10_valid;
+	uint8_t tlv10;
+	uint8_t tlv11_valid;
+	uint8_t _pad0[3];
+	uint32_t tlv11;
+	uint8_t tlv12_valid;
+	uint8_t _pad1[3];
+	struct ori_t2 tlv12;
+} __attribute__((packed));
+extern struct qmi_elem_info ori_resp_04_ei[];
+
+/* resp 0x21 */
+struct ori_resp_21 {
+	struct ori_t1 tlv02;
+	uint8_t tlv10_valid;
+	uint8_t tlv10;
+	uint8_t tlv11_valid;
+	uint8_t _pad0[3];
+	uint32_t tlv11;
+	uint8_t tlv12_valid;
+	uint8_t _pad1[3];
+	uint32_t tlv12;
+} __attribute__((packed));
+extern struct qmi_elem_info ori_resp_21_ei[];
+
+/* resp 0x23 */
+struct ori_resp_23 {
+	struct ori_t1 tlv02;
+	uint8_t tlv10_valid;
+	uint8_t tlv10;
+	uint8_t tlv11_valid;
+	uint8_t _pad0[3];
+	uint32_t tlv11;
+} __attribute__((packed));
+extern struct qmi_elem_info ori_resp_23_ei[];
+
+/* resp 0x24 */
+struct ori_resp_24 {
+	struct ori_t1 tlv02;
+	uint8_t _pad0[2];
+	uint32_t tlv03;
+	uint32_t tlv04;
+	uint32_t tlv05;
+	uint32_t tlv06;
+	uint32_t tlv07;
+	uint32_t tlv08;
+	uint32_t tlv09;
+	uint32_t tlv0a;
+	uint32_t tlv0b;
+	uint8_t tlv10_valid;
+	uint8_t _pad1[7];
+	uint64_t tlv10;
+	uint8_t tlv11_valid;
+	uint8_t _pad2[3];
+	uint32_t tlv11;
+} __attribute__((packed));
+extern struct qmi_elem_info ori_resp_24_ei[];
+
+/* ind 0x05 */
+struct ori_ind_05 {
+	uint8_t tlv01;
+	uint8_t _pad0[3];
+	uint32_t tlv02;
+	struct ori_t2 tlv03;
+} __attribute__((packed));
+extern struct qmi_elem_info ori_ind_05_ei[];
+
+/* ind 0x06 */
+struct ori_ind_06 {
+	uint8_t tlv01;
+	uint8_t tlv02;
+} __attribute__((packed));
+extern struct qmi_elem_info ori_ind_06_ei[];
+
+/* ind 0x22 */
+struct ori_ind_22 {
+	uint8_t tlv01;
+	uint8_t _pad0[3];
+	uint32_t tlv02;
+	uint32_t tlv03_len;
+	uint16_t tlv03[42];
+	uint32_t tlv04_len;
+	struct ori_t2 tlv04[42];
+	uint8_t tlv10_valid;
+	uint8_t tlv10;
+	uint8_t _pad1[2];
+} __attribute__((packed));
+extern struct qmi_elem_info ori_ind_22_ei[];
+
+#define GRAV_SVC_ID 0x0114
+#define GRAV_SVC_VERS 1
+/* req 0x00 */
+struct grav_req_00 {
+	uint8_t _pad0[1];
+} __attribute__((packed));
+extern struct qmi_elem_info grav_req_00_ei[];
+
+/* req 0x01 */
+struct grav_req_01 {
+	uint8_t _pad0[1];
+} __attribute__((packed));
+extern struct qmi_elem_info grav_req_01_ei[];
+
+struct grav_t0 {
+	uint32_t f0;
+	uint8_t f1;
+	uint8_t _pad0[3];
+} __attribute__((packed));
+extern struct qmi_elem_info grav_t0_ei[];
+
+/* req 0x02 */
+struct grav_req_02 {
+	uint32_t tlv01;
+	uint8_t tlv10_valid;
+	uint8_t _pad0[3];
+	uint32_t tlv10;
+	uint8_t tlv11_valid;
+	uint8_t _pad1[3];
+	struct grav_t0 tlv11;
+} __attribute__((packed));
+extern struct qmi_elem_info grav_req_02_ei[];
+
+/* req 0x03 */
+struct grav_req_03 {
+	uint8_t tlv01;
+} __attribute__((packed));
+extern struct qmi_elem_info grav_req_03_ei[];
+
+/* req 0x04 */
+struct grav_req_04 {
+	uint8_t tlv01;
+} __attribute__((packed));
+extern struct qmi_elem_info grav_req_04_ei[];
+
+/* req 0x21 */
+struct grav_req_21 {
+	uint8_t tlv01;
+	uint8_t _pad0[3];
+	uint32_t tlv02;
+	uint8_t tlv10_valid;
+	uint8_t _pad1[3];
+	uint32_t tlv10;
+} __attribute__((packed));
+extern struct qmi_elem_info grav_req_21_ei[];
+
+/* req 0x23 */
+struct grav_req_23 {
+	uint8_t tlv01;
+	uint8_t _pad0[3];
+	uint32_t tlv02;
+} __attribute__((packed));
+extern struct qmi_elem_info grav_req_23_ei[];
+
+/* req 0x24 */
+struct grav_req_24 {
+	uint8_t _pad0[1];
+} __attribute__((packed));
+extern struct qmi_elem_info grav_req_24_ei[];
+
+struct grav_t1 {
+	uint8_t f0;
+	uint8_t f1;
+} __attribute__((packed));
+extern struct qmi_elem_info grav_t1_ei[];
+
+/* resp 0x00 */
+struct grav_resp_00 {
+	struct grav_t1 tlv02;
+} __attribute__((packed));
+extern struct qmi_elem_info grav_resp_00_ei[];
+
+/* resp 0x01 */
+struct grav_resp_01 {
+	struct grav_t1 tlv02;
+	uint8_t _pad0[2];
+	uint32_t tlv03;
+	uint16_t tlv04;
+	uint8_t _pad1[2];
+} __attribute__((packed));
+extern struct qmi_elem_info grav_resp_01_ei[];
+
+/* resp 0x02 */
+struct grav_resp_02 {
+	struct grav_t1 tlv02;
+	uint8_t tlv10_valid;
+	uint8_t tlv10;
+} __attribute__((packed));
+extern struct qmi_elem_info grav_resp_02_ei[];
+
+/* resp 0x03 */
+struct grav_resp_03 {
+	struct grav_t1 tlv02;
+	uint8_t tlv10_valid;
+	uint8_t tlv10;
+} __attribute__((packed));
+extern struct qmi_elem_info grav_resp_03_ei[];
+
+struct grav_t2 {
+	uint32_t f0[3];
+	uint32_t f1[3];
+	uint8_t f2;
+	uint8_t _pad0[3];
+} __attribute__((packed));
+extern struct qmi_elem_info grav_t2_ei[];
+
+/* resp 0x04 */
+struct grav_resp_04 {
+	struct grav_t1 tlv02;
+	uint8_t tlv10_valid;
+	uint8_t tlv10;
+	uint8_t tlv11_valid;
+	uint8_t _pad0[3];
+	uint32_t tlv11;
+	uint8_t tlv12_valid;
+	uint8_t _pad1[3];
+	struct grav_t2 tlv12;
+	uint8_t tlv13_valid;
+	uint8_t _pad2[3];
+	uint32_t tlv13;
+} __attribute__((packed));
+extern struct qmi_elem_info grav_resp_04_ei[];
+
+/* resp 0x21 */
+struct grav_resp_21 {
+	struct grav_t1 tlv02;
+	uint8_t tlv10_valid;
+	uint8_t tlv10;
+	uint8_t tlv11_valid;
+	uint8_t _pad0[3];
+	uint32_t tlv11;
+	uint8_t tlv12_valid;
+	uint8_t _pad1[3];
+	uint32_t tlv12;
+} __attribute__((packed));
+extern struct qmi_elem_info grav_resp_21_ei[];
+
+/* resp 0x23 */
+struct grav_resp_23 {
+	struct grav_t1 tlv02;
+	uint8_t tlv10_valid;
+	uint8_t tlv10;
+	uint8_t tlv11_valid;
+	uint8_t _pad0[3];
+	uint32_t tlv11;
+} __attribute__((packed));
+extern struct qmi_elem_info grav_resp_23_ei[];
+
+/* resp 0x24 */
+struct grav_resp_24 {
+	struct grav_t1 tlv02;
+	uint8_t _pad0[2];
+	uint32_t tlv03;
+	uint32_t tlv04;
+	uint32_t tlv05;
+	uint32_t tlv06;
+	uint32_t tlv07;
+	uint32_t tlv08;
+	uint32_t tlv09;
+	uint32_t tlv0a;
+	uint32_t tlv0b;
+	uint8_t tlv10_valid;
+	uint8_t _pad1[7];
+	uint64_t tlv10;
+	uint8_t tlv11_valid;
+	uint8_t _pad2[3];
+	uint32_t tlv11;
+} __attribute__((packed));
+extern struct qmi_elem_info grav_resp_24_ei[];
+
+/* ind 0x05 */
+struct grav_ind_05 {
+	uint8_t tlv01;
+	uint8_t _pad0[3];
+	uint32_t tlv02;
+	struct grav_t2 tlv03;
+	uint8_t tlv10_valid;
+	uint8_t _pad1[3];
+	uint32_t tlv10;
+} __attribute__((packed));
+extern struct qmi_elem_info grav_ind_05_ei[];
+
+/* ind 0x06 */
+struct grav_ind_06 {
+	uint8_t tlv01;
+	uint8_t tlv02;
+} __attribute__((packed));
+extern struct qmi_elem_info grav_ind_06_ei[];
+
+struct grav_t3 {
+	struct grav_t2 f0;
+	uint32_t f1;
+} __attribute__((packed));
+extern struct qmi_elem_info grav_t3_ei[];
+
+/* ind 0x22 */
+struct grav_ind_22 {
+	uint8_t tlv01;
+	uint8_t _pad0[3];
+	uint32_t tlv02;
+	uint32_t tlv03_len;
+	uint16_t tlv03[57];
+	uint8_t _pad1[2];
+	uint32_t tlv04_len;
+	struct grav_t3 tlv04[57];
+	uint8_t tlv10_valid;
+	uint8_t tlv10;
+	uint8_t _pad2[2];
+} __attribute__((packed));
+extern struct qmi_elem_info grav_ind_22_ei[];
+
+#define TILT_SVC_ID 0x012e
+#define TILT_SVC_VERS 1
+/* req 0x00 */
+struct tilt_req_00 {
+	uint8_t _pad0[1];
+} __attribute__((packed));
+extern struct qmi_elem_info tilt_req_00_ei[];
+
+/* req 0x01 */
+struct tilt_req_01 {
+	uint8_t _pad0[1];
+} __attribute__((packed));
+extern struct qmi_elem_info tilt_req_01_ei[];
+
+struct tilt_t0 {
+	uint32_t f0;
+	uint8_t f1;
+	uint8_t _pad0[3];
+} __attribute__((packed));
+extern struct qmi_elem_info tilt_t0_ei[];
+
+/* req 0x02 */
+struct tilt_req_02 {
+	uint32_t tlv01;
+	uint8_t tlv10_valid;
+	uint8_t _pad0[3];
+	struct tilt_t0 tlv10;
+} __attribute__((packed));
+extern struct qmi_elem_info tilt_req_02_ei[];
+
+/* req 0x03 */
+struct tilt_req_03 {
+	uint8_t tlv01;
+} __attribute__((packed));
+extern struct qmi_elem_info tilt_req_03_ei[];
+
+/* req 0x20 */
+struct tilt_req_20 {
+	uint8_t tlv01;
+} __attribute__((packed));
+extern struct qmi_elem_info tilt_req_20_ei[];
+
+/* req 0x21 */
+struct tilt_req_21 {
+	uint8_t tlv01;
+	uint8_t _pad0[3];
+	uint32_t tlv02;
+	uint8_t tlv10_valid;
+	uint8_t _pad1[3];
+	uint32_t tlv10;
+} __attribute__((packed));
+extern struct qmi_elem_info tilt_req_21_ei[];
+
+/* req 0x23 */
+struct tilt_req_23 {
+	uint8_t tlv01;
+	uint8_t _pad0[3];
+	uint32_t tlv02;
+} __attribute__((packed));
+extern struct qmi_elem_info tilt_req_23_ei[];
+
+/* req 0x24 */
+struct tilt_req_24 {
+	uint8_t _pad0[1];
+} __attribute__((packed));
+extern struct qmi_elem_info tilt_req_24_ei[];
+
+struct tilt_t1 {
+	uint8_t f0;
+	uint8_t f1;
+} __attribute__((packed));
+extern struct qmi_elem_info tilt_t1_ei[];
+
+/* resp 0x00 */
+struct tilt_resp_00 {
+	struct tilt_t1 tlv02;
+} __attribute__((packed));
+extern struct qmi_elem_info tilt_resp_00_ei[];
+
+/* resp 0x01 */
+struct tilt_resp_01 {
+	struct tilt_t1 tlv02;
+	uint8_t _pad0[2];
+	uint32_t tlv03;
+	uint16_t tlv04;
+	uint8_t _pad1[2];
+} __attribute__((packed));
+extern struct qmi_elem_info tilt_resp_01_ei[];
+
+/* resp 0x02 */
+struct tilt_resp_02 {
+	struct tilt_t1 tlv02;
+	uint8_t tlv10_valid;
+	uint8_t tlv10;
+} __attribute__((packed));
+extern struct qmi_elem_info tilt_resp_02_ei[];
+
+/* resp 0x03 */
+struct tilt_resp_03 {
+	struct tilt_t1 tlv02;
+	uint8_t tlv10_valid;
+	uint8_t tlv10;
+} __attribute__((packed));
+extern struct qmi_elem_info tilt_resp_03_ei[];
+
+/* resp 0x20 */
+struct tilt_resp_20 {
+	struct tilt_t1 tlv02;
+	uint8_t tlv10_valid;
+	uint8_t tlv10;
+} __attribute__((packed));
+extern struct qmi_elem_info tilt_resp_20_ei[];
+
+/* resp 0x21 */
+struct tilt_resp_21 {
+	struct tilt_t1 tlv02;
+	uint8_t tlv10_valid;
+	uint8_t tlv10;
+	uint8_t tlv11_valid;
+	uint8_t _pad0[3];
+	uint32_t tlv11;
+	uint8_t tlv12_valid;
+	uint8_t _pad1[3];
+	uint32_t tlv12;
+} __attribute__((packed));
+extern struct qmi_elem_info tilt_resp_21_ei[];
+
+/* resp 0x23 */
+struct tilt_resp_23 {
+	struct tilt_t1 tlv02;
+	uint8_t tlv10_valid;
+	uint8_t tlv10;
+	uint8_t tlv11_valid;
+	uint8_t _pad0[3];
+	uint32_t tlv11;
+} __attribute__((packed));
+extern struct qmi_elem_info tilt_resp_23_ei[];
+
+/* resp 0x24 */
+struct tilt_resp_24 {
+	struct tilt_t1 tlv02;
+	uint8_t _pad0[2];
+	uint32_t tlv03;
+	uint32_t tlv04;
+	uint32_t tlv05;
+	uint32_t tlv06;
+	uint32_t tlv07;
+	uint32_t tlv08;
+	uint32_t tlv09;
+	uint32_t tlv0a;
+	uint32_t tlv0b;
+	uint8_t tlv10_valid;
+	uint8_t _pad1[7];
+	uint64_t tlv10;
+	uint8_t tlv11_valid;
+	uint8_t _pad2[3];
+	uint32_t tlv11;
+} __attribute__((packed));
+extern struct qmi_elem_info tilt_resp_24_ei[];
+
+/* ind 0x05 */
+struct tilt_ind_05 {
+	uint8_t tlv01;
+	uint8_t _pad0[3];
+	uint32_t tlv02;
+} __attribute__((packed));
+extern struct qmi_elem_info tilt_ind_05_ei[];
+
+/* ind 0x06 */
+struct tilt_ind_06 {
+	uint8_t tlv01;
+	uint8_t tlv02;
+	uint8_t _pad0[2];
+	uint32_t tlv03;
+} __attribute__((packed));
+extern struct qmi_elem_info tilt_ind_06_ei[];
+
+/* ind 0x22 */
+struct tilt_ind_22 {
+	uint8_t tlv01;
+	uint8_t _pad0[3];
+	uint32_t tlv02_len;
+	uint32_t tlv02[100];
+	uint8_t tlv10_valid;
+	uint8_t tlv10;
+	uint8_t _pad1[2];
+} __attribute__((packed));
+extern struct qmi_elem_info tilt_ind_22_ei[];
+
