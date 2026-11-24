@@ -174,6 +174,7 @@ PRODUCT_VENDOR_PROPERTIES += \
 $(call inherit-product-if-exists, vendor/oneplus/oneplus2_mainline/oneplus2_mainline-vendor.mk)
 
 PRODUCT_PACKAGES += \
+    acdb.rc \
     acdbtool
 
 # Scoped Storage

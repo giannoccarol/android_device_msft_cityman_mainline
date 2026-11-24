@@ -12,3 +12,10 @@ cc_binary {
         "-Werror",
     ],
 }
+
+prebuilt_etc {
+    name: "acdb.rc",
+    src: "acdb.rc",
+    sub_dir: "init",
+    vendor: true,
+}

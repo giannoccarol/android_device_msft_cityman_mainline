@@ -5,8 +5,10 @@
 <!--
     tinyhal: MultiMedia1 (PCM 0) plays through QUAT MI2S into the TFA9890
     (loudspeaker) or through SLIMbus into the WCD9330 (headset jack on RX1
-    and RX2, earpiece on RX1). MultiMedia2 (PCM 1) records one microphone
-    at a time from the WCD9330 through SLIMbus TX7.
+    and RX2, earpiece on RX1). MultiMedia2 (PCM 1) records from the WCD9330
+    through SLIMbus TX7, and TX8 for the second microphone.
+    Each device sets the ADSP calibration of its COPP ("ADM Calibration",
+    generated at boot from the stock databases by acdbtool).
 -->
 <audiohal>
     <mixer card="0">
@@ -24,9 +26,13 @@
             <ctl name="ADC2 Volume" val="13"/>
             <ctl name="ADC3 Volume" val="13"/>
             <ctl name="ADC4 Volume" val="13"/>
+            <ctl name="ADM Custom Topologies" file="/data/vendor/audio/acdb/adm-topologies.bin"/>
         </init>
     </mixer>
     <device name="speaker">
+        <path name="on">
+            <ctl name="ADM Calibration" file="/data/vendor/audio/acdb/speaker.bin"/>
+        </path>
         <path name="pcm_on">
             <ctl name="QUAT_MI2S_RX Audio Mixer MultiMedia1" val="1"/>
         </path>
@@ -36,6 +42,7 @@
     </device>
     <device name="headphone">
         <path name="on">
+            <ctl name="ADM Calibration" file="/data/vendor/audio/acdb/headphones.bin"/>
             <ctl name="RX2 MIX1 INP1" val="RX2"/>
             <ctl name="HPHL DAC Switch" val="1"/>
         </path>
@@ -52,6 +59,7 @@
     </device>
     <device name="headset">
         <path name="on">
+            <ctl name="ADM Calibration" file="/data/vendor/audio/acdb/headphones.bin"/>
             <ctl name="RX2 MIX1 INP1" val="RX2"/>
             <ctl name="HPHL DAC Switch" val="1"/>
         </path>
@@ -72,6 +80,7 @@
     -->
     <device name="earpiece">
         <path name="on">
+            <ctl name="ADM Calibration" file="/data/vendor/audio/acdb/earpiece.bin"/>
             <ctl name="RX1 MIX1 INP2" val="RX2"/>
             <ctl name="DAC1 Switch" val="1"/>
         </path>
@@ -94,20 +103,32 @@
     -->
     <device name="mic">
         <path name="on">
+            <ctl name="AIF1_CAP Mixer SLIM TX8" val="0"/>
+            <ctl name="SLIM_0_TX Channels" val="One"/>
             <ctl name="DEC4 MUX" val="ADC3"/>
             <ctl name="SLIM TX7 MUX" val="DEC4"/>
+            <ctl name="ADM Calibration" file="/data/vendor/audio/acdb/mic.bin"/>
         </path>
     </device>
+    <!-- both microphones, endfire, as stock records the camcorder -->
     <device name="back mic">
         <path name="on">
+            <ctl name="DEC4 MUX" val="ADC3"/>
+            <ctl name="SLIM TX7 MUX" val="DEC4"/>
             <ctl name="DEC3 MUX" val="ADC4"/>
-            <ctl name="SLIM TX7 MUX" val="DEC3"/>
+            <ctl name="SLIM TX8 MUX" val="DEC3"/>
+            <ctl name="AIF1_CAP Mixer SLIM TX8" val="1"/>
+            <ctl name="SLIM_0_TX Channels" val="Two"/>
+            <ctl name="ADM Calibration" file="/data/vendor/audio/acdb/camcorder.bin"/>
         </path>
     </device>
     <device name="headset_in">
         <path name="on">
+            <ctl name="AIF1_CAP Mixer SLIM TX8" val="0"/>
+            <ctl name="SLIM_0_TX Channels" val="One"/>
             <ctl name="DEC5 MUX" val="ADC2"/>
             <ctl name="SLIM TX7 MUX" val="DEC5"/>
+            <ctl name="ADM Calibration" file="/data/vendor/audio/acdb/headset-mic.bin"/>
         </path>
     </device>
     <stream type="pcm" dir="out" card="0" device="0">
