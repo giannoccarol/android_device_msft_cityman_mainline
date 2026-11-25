@@ -24,6 +24,8 @@ q6asm-dai
 q6voice-dai
 snd-soc-tfa989x
 snd-soc-msm8994
+venus-dec
+venus-enc
 phy-qcom-qmp-pcie
 ath10k_pci
 hci_uart

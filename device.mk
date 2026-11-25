@@ -21,6 +21,9 @@ TARGET_SUPPORTS_SUSPEND := true
 TARGET_AUDIO_HAL := tinyhal-64
 TARGET_AUDIO_HAL_TYPE := hidl
 TARGET_AUDIO_POLICY := common-handheld-7.0
+# Video: Venus through the V4L2 Codec2 HAL, with this SoC's codec list
+TARGET_MEDIA_C2_HAL := v4l2_codec2
+TARGET_V4L2_CODEC2_USE_EXAMPLE_CONFIGURATION := false
 # Vibrator: the PMI8994 haptics, on/off only as stock
 TARGET_VIBRATOR_HAL := oneplus2
 include device/mainline/qcom-common/optional/options.mk
@@ -149,6 +152,20 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/vibrator/haptic_feedback_customization.xml:$(TARGET_COPY_OUT_VENDOR)/etc/haptic_feedback_customization.xml
+
+# Video
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/media/media_codecs_c2.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_c2.xml
+
+PRODUCT_VENDOR_PROPERTIES += \
+    debug.stagefright.c2-poolmask=0xf50000 \
+    ro.vendor.v4l2_codec2.decode_concurrent_instances=4 \
+    ro.vendor.v4l2_codec2.encode_concurrent_instances=4 \
+    ro.vendor.v4l2_codec2.decoder.merge_csd=true \
+    ro.vendor.v4l2_codec2.decoder.supported.h264=true \
+    ro.vendor.v4l2_codec2.decoder.supported.hevc=true \
+    ro.vendor.v4l2_codec2.decoder.supported.vp8=true \
+    ro.vendor.v4l2_codec2.encoder.supported.h264=true
 
 # Telephony: the QMI radio HAL, and the call audio on the ADSP
 PRODUCT_PACKAGES += \
