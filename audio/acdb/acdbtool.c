@@ -21,6 +21,7 @@
 #include <fcntl.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <sys/stat.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sound/asound.h>
@@ -526,6 +527,9 @@ static int write_file(const char *path, const void *data, size_t len)
 {
 	FILE *fp = fopen(path, "wb");
 
+	/* readable by the audio group: the call audio service reads the call's */
+	if (fp)
+		fchmod(fileno(fp), 0640);
 	if (!fp || fwrite(data, 1, len, fp) != len) {
 		perror(path);
 		if (fp)
