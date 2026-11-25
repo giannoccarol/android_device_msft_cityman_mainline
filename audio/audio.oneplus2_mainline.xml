@@ -158,6 +158,36 @@
             <case name="4"><ctl name="Voice Rx Volume Step" val="4"/></case>
             <case name="5"><ctl name="Voice Rx Volume Step" val="5"/></case>
         </usecase>
+        <!--
+            Stereo speakers (Settings option): earpiece on the PCM left slot,
+            loudspeaker on the right; RX2 feeds the idle HPHR chain so its
+            SLIMbus port is read
+        -->
+        <set name="stereo_speaker_delay_us" val="3000"/>
+        <set name="stereo_speaker_gain" val="12"/>
+        <usecase name="stereo_route">
+            <case name="on">
+                <ctl name="ADM Calibration" file="/data/vendor/audio/acdb/earpiece.bin"/>
+                <ctl name="RX1 MIX1 INP2" val="ZERO"/>
+                <ctl name="RX2 MIX1 INP1" val="RX2"/>
+                <ctl name="DAC1 Switch" val="1"/>
+                <ctl name="Speaker Amp Input" val="Right"/>
+                <ctl name="SLIMBUS_0_RX Audio Mixer MultiMedia1" val="1"/>
+            </case>
+            <case name="off">
+                <ctl name="SLIMBUS_0_RX Audio Mixer MultiMedia1" val="0"/>
+                <ctl name="Speaker Amp Input" val="Mix"/>
+                <ctl name="DAC1 Switch" val="0"/>
+                <ctl name="RX2 MIX1 INP1" val="ZERO"/>
+                <ctl name="RX1 Digital Volume" val="84"/>
+            </case>
+        </usecase>
+        <usecase name="stereo_gain">
+            <case name="0"><ctl name="RX1 Digital Volume" val="84"/></case>
+            <case name="6"><ctl name="RX1 Digital Volume" val="90"/></case>
+            <case name="12"><ctl name="RX1 Digital Volume" val="96"/></case>
+            <case name="18"><ctl name="RX1 Digital Volume" val="102"/></case>
+        </usecase>
     </stream>
     <stream type="pcm" dir="out" card="0" device="0">
         <enable path="pcm_on"/>

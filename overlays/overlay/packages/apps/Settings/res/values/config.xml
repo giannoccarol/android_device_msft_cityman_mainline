@@ -6,4 +6,7 @@
 <resources>
     <!-- Low, medium and high vibration strength -->
     <integer name="config_vibration_supported_intensity_levels">3</integer>
+
+    <!-- The earpiece doubles as a second speaker -->
+    <bool name="config_show_stereo_speaker">true</bool>
 </resources>

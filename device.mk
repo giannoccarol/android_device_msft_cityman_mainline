@@ -52,6 +52,10 @@ PRODUCT_COPY_FILES += \
     frameworks/av/media/libeffects/data/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml \
     $(DEVICE_PATH)/audio/audio.oneplus2_mainline.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio.oneplus2_mainline.xml
 
+# The screen rotation goes to the audio HAL, for stereo speakers
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.audio.monitorRotation=true
+
 # Boot animation
 TARGET_SCREEN_HEIGHT := 1920
 TARGET_SCREEN_WIDTH := 1080
