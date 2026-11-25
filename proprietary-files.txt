@@ -6,3 +6,6 @@ system/etc/acdbdata/MTP/MTP_Handset_cal.acdb:vendor/etc/acdbdata/MTP/MTP_Handset
 system/etc/acdbdata/MTP/MTP_Hdmi_cal.acdb:vendor/etc/acdbdata/MTP/MTP_Hdmi_cal.acdb
 system/etc/acdbdata/MTP/MTP_Headset_cal.acdb:vendor/etc/acdbdata/MTP/MTP_Headset_cal.acdb
 system/etc/acdbdata/MTP/MTP_Speaker_cal.acdb:vendor/etc/acdbdata/MTP/MTP_Speaker_cal.acdb
+
+# Speaker amplifier: NXP TFA9890 container (DSP patch, speaker model, presets)
+system/etc/firmware/tfa98xx.cnt:vendor/firmware/tfa98xx.cnt
