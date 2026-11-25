@@ -3,3 +3,4 @@
 /vendor/bin/hw/android\.hardware\.radio-service\.qmi        u:object_r:hal_radio_default_exec:s0
 /vendor/bin/oneplus2_call_audio                             u:object_r:call_audio_exec:s0
 /vendor/bin/hw/android\.hardware\.vibrator-service\.oneplus2 u:object_r:hal_vibrator_default_exec:s0
+/data/vendor/audio/hal(/.*)?                                u:object_r:audio_hal_data_file:s0

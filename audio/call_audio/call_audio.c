@@ -7,6 +7,12 @@
  * section of the config, holds the CS-Voice playback and capture streams
  * until SIGTERM, then applies [off].
  *
+ * The audio HAL says where the call plays (vendor.audio.call_device):
+ * "handset" uses [on]/[off], "speaker" [speaker-on]/[speaker-off]. When it
+ * changes, the streams close, the old device's off section and the new
+ * one's on section apply, and the streams open again: a back end added
+ * under a running stream stays silent.
+ *
  * If the sound card goes away under a call (the ADSP restarted), close
  * everything so the card can go, and exit: init starts this again while the
  * call lasts, and it waits for the new card.
@@ -26,6 +32,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/ioctl.h>
+#include <sys/system_properties.h>
 #include <unistd.h>
 
 #include <log/log.h>
@@ -37,6 +44,10 @@
 #define CARD_WAIT_MS 30000
 #define CARD_RETRY_MS 500
 #define VOICE_WAIT_MS 10000
+#define DEVICE_PROPERTY "vendor.audio.call_device"
+#define DEVICE_POLL_MS 200
+
+enum wait_result { WAIT_STOP, WAIT_CARD_GONE, WAIT_DEVICE };
 
 static volatile sig_atomic_t stop;
 
@@ -151,38 +162,52 @@ static struct pcm* open_stream(unsigned int device, unsigned int flags) {
     return pcm;
 }
 
-/* Wait for SIGTERM; false if the card went away first. */
-static bool wait_for_stop(void) {
+static bool is_speaker(void) {
+    char value[PROP_VALUE_MAX] = "";
+
+    __system_property_get(DEVICE_PROPERTY, value);
+    return !strcmp(value, "speaker");
+}
+
+/* Wait for SIGTERM, the card going away, or the call moving to another device. */
+static enum wait_result wait_for_change(bool speaker) {
     char path[32];
     int subscribe = 1;
-    bool card = true;
+    enum wait_result result = WAIT_STOP;
     int fd;
 
     snprintf(path, sizeof(path), "/dev/snd/controlC%d", CARD);
     fd = open(path, O_RDONLY | O_CLOEXEC);
     /* only a subscribed control file is woken up when the card disconnects */
-    if (fd < 0 || ioctl(fd, SNDRV_CTL_IOCTL_SUBSCRIBE_EVENTS, &subscribe) < 0) {
+    if (fd >= 0 && ioctl(fd, SNDRV_CTL_IOCTL_SUBSCRIBE_EVENTS, &subscribe) < 0) {
         ALOGE("cannot watch %s: %s", path, strerror(errno));
-        if (fd >= 0) close(fd);
-        while (!stop) pause();
-        return true;
+        close(fd);
+        fd = -1;
     }
     while (!stop) {
         struct pollfd pfd = {.fd = fd, .events = POLLIN};
         struct snd_ctl_event event;
 
-        if (poll(&pfd, 1, -1) < 0) continue; /* EINTR: SIGTERM */
+        if (is_speaker() != speaker) {
+            result = WAIT_DEVICE;
+            break;
+        }
+        if (fd < 0) {
+            usleep(DEVICE_POLL_MS * 1000);
+            continue;
+        }
+        if (poll(&pfd, 1, DEVICE_POLL_MS) <= 0) continue; /* timeout, or EINTR: SIGTERM */
         if (pfd.revents & (POLLERR | POLLHUP | POLLNVAL)) {
-            card = false;
+            result = WAIT_CARD_GONE;
             break;
         }
         if ((pfd.revents & POLLIN) && read(fd, &event, sizeof(event)) < 0 && errno == ENODEV) {
-            card = false;
+            result = WAIT_CARD_GONE;
             break;
         }
     }
-    close(fd);
-    return card;
+    if (fd >= 0) close(fd);
+    return result;
 }
 
 int main(int argc, char** argv) {
@@ -202,22 +227,30 @@ int main(int argc, char** argv) {
         usleep(CARD_RETRY_MS * 1000);
     }
 
-    apply(mixer, "on");
-    rx = open_stream(device, PCM_OUT);
-    tx = open_stream(device, PCM_IN);
-    ALOGI("call audio on (rx %s, tx %s)", rx ? "up" : "failed", tx ? "up" : "failed");
+    for (;;) {
+        bool speaker = is_speaker();
+        enum wait_result result;
 
-    if (!wait_for_stop()) {
-        ALOGE("sound card %d disconnected, restarting", CARD);
+        apply(mixer, speaker ? "speaker-on" : "on");
+        rx = open_stream(device, PCM_OUT);
+        tx = open_stream(device, PCM_IN);
+        ALOGI("call audio on the %s (rx %s, tx %s)", speaker ? "speaker" : "handset",
+              rx ? "up" : "failed", tx ? "up" : "failed");
+
+        result = wait_for_change(speaker);
         if (tx) pcm_close(tx);
         if (rx) pcm_close(rx);
-        mixer_close(mixer);
-        return 1;
+        tx = rx = NULL;
+
+        if (result == WAIT_CARD_GONE) {
+            ALOGE("sound card %d disconnected, restarting", CARD);
+            mixer_close(mixer);
+            return 1;
+        }
+        apply(mixer, speaker ? "speaker-off" : "off");
+        if (result == WAIT_STOP) break;
     }
 
-    if (tx) pcm_close(tx);
-    if (rx) pcm_close(rx);
-    apply(mixer, "off");
     mixer_close(mixer);
     ALOGI("call audio off");
     return 0;
