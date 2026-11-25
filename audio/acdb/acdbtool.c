@@ -539,11 +539,45 @@ static void usage(void)
 {
 	fprintf(stderr,
 		"usage: acdbtool DIR devices\n"
-		"       acdbtool DIR adm-cal PORT DEV RATE APP OUT    COPP topology + calibration blob\n"
+		"       acdbtool DIR adm-cal PORT DEV RATE APP OUT [MOD:PARAM=VAL...]\n"
+		"                                                     COPP topology + calibration blob,\n"
+		"                                                     with 4-byte parameters replaced\n"
 		"       acdbtool DIR asm-cal FE APP OUT              stream topology + calibration blob\n"
 		"       acdbtool DIR voice-cal TX RX FEATURE OUT     voice topologies + calibration blob\n"
 		"       acdbtool DIR adm-topologies OUT              custom COPP topology definitions\n"
 		"       acdbtool DIR asm-topologies OUT              custom POPP topology definitions\n");
+}
+
+/*
+ * Replace a 4-byte parameter ("MOD:PARAM=VALUE") in a list of
+ * (module, param, u16 size, u16 0, data) records starting at off.
+ */
+static int set_param(struct buf *b, size_t off, const char *arg)
+{
+	char *end;
+	uint32_t mod = strtoul(arg, &end, 0), param, val;
+
+	if (*end++ != ':')
+		return -EINVAL;
+	param = strtoul(end, &end, 0);
+	if (*end++ != '=')
+		return -EINVAL;
+	val = strtoul(end, NULL, 0);
+
+	while (off + 12 <= b->len) {
+		uint8_t *r = b->data + off;
+		uint32_t size = r[8] | r[9] << 8;
+
+		if (off + 12 + size > b->len)
+			break;
+		if (rd32(r) == mod && rd32(r + 4) == param && size == 4) {
+			wr32(r + 12, val);
+			return 0;
+		}
+		off += 12 + size;
+	}
+
+	return -ENOENT;
 }
 
 int main(int argc, char **argv)
@@ -575,7 +609,7 @@ int main(int argc, char **argv)
 		return 0;
 	}
 
-	if (!strcmp(argv[2], "adm-cal") && argc == 8) {
+	if (!strcmp(argv[2], "adm-cal") && argc >= 8) {
 		uint32_t port = strtoul(argv[3], NULL, 0), dev = strtoul(argv[4], NULL, 0);
 		uint32_t rate = strtoul(argv[5], NULL, 0), app = strtoul(argv[6], NULL, 0);
 		struct buf b = { 0 };
@@ -587,6 +621,12 @@ int main(int argc, char **argv)
 		if (ret && ret != -ENOENT) {
 			fprintf(stderr, "device %u: bad calibration data\n", dev);
 			return 1;
+		}
+		for (int i = 8; i < argc; i++) {
+			if (set_param(&b, sizeof(hdr), argv[i])) {
+				fprintf(stderr, "%s: no such 4-byte parameter\n", argv[i]);
+				return 1;
+			}
 		}
 		wr32(hdr, QCAL_MAGIC);
 		wr32(hdr + 4, port);

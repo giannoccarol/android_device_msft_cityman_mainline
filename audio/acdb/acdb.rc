@@ -16,7 +16,8 @@ on post-fs-data
     exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/MTP adm-topologies /data/vendor/audio/acdb/adm-topologies.bin
     # playback (app 0x11130): speaker on QUAT MI2S (22), earpiece and headphones on SLIMbus 0 RX (2)
     exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/MTP adm-cal 22 81 48000 0x11130 /data/vendor/audio/acdb/speaker.bin
-    exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/MTP adm-cal 2 7 48000 0x11130 /data/vendor/audio/acdb/earpiece.bin
+    # earpiece: stock MBDRC on, COPP gain at unity
+    exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/MTP adm-cal 2 7 48000 0x11130 /data/vendor/audio/acdb/earpiece.bin 0x10c2a:0x10c2b=1 0x10c37:0x10c38=0x2000
     exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/MTP adm-cal 2 94 48000 0x11130 /data/vendor/audio/acdb/headphones.bin
     # recording (app 0x11132) on SLIMbus 0 TX (3): main mic, both mics (camcorder), headset mic
     exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/MTP adm-cal 3 42 48000 0x11132 /data/vendor/audio/acdb/mic.bin
