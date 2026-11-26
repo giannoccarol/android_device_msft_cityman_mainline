@@ -148,6 +148,10 @@ PRODUCT_PACKAGES += \
     Iwlan \
     QualifiedNetworksService
 
+# Alert slider
+PRODUCT_PACKAGES += \
+    OnePlus2KeyHandler
+
 # Vibrator
 PRODUCT_PACKAGES += \
     android.hardware.vibrator-service.oneplus2
