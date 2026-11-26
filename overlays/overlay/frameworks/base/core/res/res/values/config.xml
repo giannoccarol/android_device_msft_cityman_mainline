@@ -61,4 +61,7 @@
         <item>0.6</item>
         <item>1.0</item>
     </string-array>
+
+    <!-- Notification LED -->
+    <bool name="config_intrusiveNotificationLed">true</bool>
 </resources>
