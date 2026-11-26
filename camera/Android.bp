@@ -10,3 +10,11 @@ prebuilt_etc {
     filename: "camera_hal.yaml",
     sub_dir: "libcamera",
 }
+
+prebuilt_etc {
+    name: "android.hardware.camera.flash.oneplus2.xml",
+    vendor: true,
+    src: "android.hardware.camera.flash.xml",
+    filename: "android.hardware.camera.flash.xml",
+    sub_dir: "permissions",
+}
