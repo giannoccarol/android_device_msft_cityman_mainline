@@ -22,9 +22,22 @@ on late-fs
 # Kernel modules
 on post-fs
     exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor/lib/modules --all=/vendor/etc/modules.load.normal
+    # The keymaster TrustZone app, which the keymaster and gatekeeper HAL
+    # modules attach to once this is set
+    wait /dev/qseecom 5
+    exec_start vendor.qseecom_loader
+    setprop sys.keymaster.loaded true
     trigger start_all_remoteproc
     start vendor.setup_wifi
     start vendor.set_bdaddr
+
+# Loads QSEE apps (stock: qseecomd); the keymaster HAL runs as nobody and
+# can't read the firmware partition
+service vendor.qseecom_loader /vendor/bin/qseecom_loader kmota
+    user system
+    group system drmrpc
+    oneshot
+    disabled
 
 # Wi-Fi: the address of the phone, once the driver has created wlan0
 service vendor.setup_wifi /vendor/bin/oneplus2_setup_wifi

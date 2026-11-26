@@ -5,3 +5,5 @@
 /vendor/bin/hw/android\.hardware\.vibrator-service\.oneplus2 u:object_r:hal_vibrator_default_exec:s0
 /data/vendor/audio/hal(/.*)?                                u:object_r:audio_hal_data_file:s0
 /vendor/bin/hw/android\.hardware\.media\.c2-service-v4l2  u:object_r:mediacodec_exec:s0
+/dev/qseecom                                                u:object_r:tee_device:s0
+/dev/qsee_ion                                               u:object_r:tee_device:s0

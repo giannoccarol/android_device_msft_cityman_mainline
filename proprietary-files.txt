@@ -12,3 +12,11 @@ system/etc/firmware/tfa98xx.cnt:vendor/firmware/tfa98xx.cnt
 
 # Video: the Venus firmware (VIDEO.VE.1.8)
 system/etc/firmware/venus.mbn:vendor/firmware/qcom/msm8994/oneplus/oneplus2/venus.mbn
+
+# Security: the FPC fingerprint TrustZone app (OxygenOS 3.x); kmota and
+# cmnlib come from the firmware partition
+system/etc/firmware/fingerprints.b00:vendor/firmware/fingerprints.b00
+system/etc/firmware/fingerprints.b01:vendor/firmware/fingerprints.b01
+system/etc/firmware/fingerprints.b02:vendor/firmware/fingerprints.b02
+system/etc/firmware/fingerprints.b03:vendor/firmware/fingerprints.b03
+system/etc/firmware/fingerprints.mdt:vendor/firmware/fingerprints.mdt

@@ -11,3 +11,16 @@ firmware_directories /vendor/firmware_mnt/image/ /odm/firmware/
 # QMI and AT ports of the modem (rpmsg_wwan_ctrl): the radio HAL
 /dev/wwan0qmi*            0660 radio radio
 /dev/wwan0at*             0660 radio radio
+
+# QSEE trusted apps: keymaster runs as nobody:drmrpc, gatekeeper and fingerprint as system
+/dev/qseecom              0660 system drmrpc
+/dev/qsee_ion             0660 system drmrpc
+
+# The FPC fingerprint sensor: attributes its HAL uses
+/sys/devices/platform/fingerprint/spi_master/spi12/spi12.0 irq           0660 system system
+/sys/devices/platform/fingerprint/spi_master/spi12/spi12.0 clk_enable    0660 system system
+/sys/devices/platform/fingerprint/spi_master/spi12/spi12.0 wakeup_enable 0660 system system
+/sys/devices/platform/fingerprint/spi_master/spi12/spi12.0 screen_state  0660 system system
+/sys/devices/platform/fingerprint/spi_master/spi12/spi12.0 report_home   0660 system system
+/sys/devices/platform/fingerprint/spi_master/spi12/spi12.0 update_info   0660 system system
+/sys/devices/platform/fingerprint/spi_master/spi12/spi12.0 hw_reset      0660 system system

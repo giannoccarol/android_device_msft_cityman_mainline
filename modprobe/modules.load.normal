@@ -29,3 +29,5 @@ venus-enc
 phy-qcom-qmp-pcie
 ath10k_pci
 hci_uart
+qcom_qsee_legacy
+fpc1020_tee

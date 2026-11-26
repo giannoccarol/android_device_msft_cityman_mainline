@@ -26,6 +26,8 @@ TARGET_MEDIA_C2_HAL := v4l2_codec2
 TARGET_V4L2_CODEC2_USE_EXAMPLE_CONFIGURATION := false
 # Vibrator: the PMI8994 haptics, on/off only as stock
 TARGET_VIBRATOR_HAL := oneplus2
+# Security: keymaster, gatekeeper and fingerprint run as TrustZone apps
+TARGET_SUPPORTS_HARDWARE_BACKED_SECURITY := true
 include device/mainline/qcom-common/optional/options.mk
 
 # Inherit from mainline/qcom-common
@@ -221,3 +223,24 @@ PRODUCT_SHIPPING_API_LEVEL := 33
 PRODUCT_SOONG_NAMESPACES += \
     $(DEVICE_PATH) \
     kernel/mainline/configs
+
+# Security: the QSEE apps (kmota, fingerprints), on libQSEEComAPI and the
+# kernel's /dev/qseecom
+PRODUCT_PACKAGES += \
+    android.hardware.biometrics.fingerprint-service.lineage \
+    fingerprint.oneplus2 \
+    android.hardware.gatekeeper@1.0-service.oneplus2 \
+    android.hardware.keymaster@3.0-impl \
+    android.hardware.keymaster@3.0-service \
+    keystore.oneplus2 \
+    libQSEEComAPI \
+    qseecom_loader \
+    qsee_listeners
+
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.fingerprint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.fingerprint.xml
+
+PRODUCT_VENDOR_PROPERTIES += \
+    persist.vendor.fingerprint.type=home \
+    ro.hardware.fingerprint=oneplus2 \
+    ro.hardware.keystore=oneplus2
