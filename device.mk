@@ -26,12 +26,20 @@ TARGET_MEDIA_C2_HAL := v4l2_codec2
 TARGET_V4L2_CODEC2_USE_EXAMPLE_CONFIGURATION := false
 # Vibrator: the PMI8994 haptics, on/off only as stock
 TARGET_VIBRATOR_HAL := oneplus2
+# Camera: camss raw capture, libcamera's simple pipeline and software ISP
+TARGET_CAMERA_PROVIDER_HAL := libcamera
 # Security: keymaster, gatekeeper and fingerprint run as TrustZone apps
 TARGET_SUPPORTS_HARDWARE_BACKED_SECURITY := true
 include device/mainline/qcom-common/optional/options.mk
 
 # Inherit from mainline/qcom-common
 $(call inherit-product, device/mainline/qcom-common/mainline_qcom-common.mk)
+
+# Camera
+PRODUCT_PACKAGES += \
+    ipa_softisp \
+    libcamera_ipa_softisp_uncalibrated.yaml \
+    softisp_ipa_proxy
 
 # AAPT
 PRODUCT_AAPT_CONFIG := normal

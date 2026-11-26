@@ -34,3 +34,8 @@ fpc1020_tee
 qcom-pbs
 leds-qcom-lpg
 tri-state-key
+i2c-qcom-cci
+qcom-camss
+ov13860
+ov5648
+leds-qcom-pmi8994-flash

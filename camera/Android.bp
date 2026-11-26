@@ -1,0 +1,12 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+prebuilt_etc {
+    name: "libcamera_camera_hal.yaml",
+    vendor: true,
+    src: "camera_hal.yaml",
+    filename: "camera_hal.yaml",
+    sub_dir: "libcamera",
+}
