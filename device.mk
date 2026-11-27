@@ -40,6 +40,7 @@ PRODUCT_PACKAGES += \
     android.hardware.camera.flash.oneplus2.xml \
     firmware_rohm_bu63165-oneplus2.bin \
     ipa_softisp \
+    libcamera_ipa_softisp_ov13860.yaml \
     libcamera_ipa_softisp_uncalibrated.yaml \
     softisp_ipa_proxy
 

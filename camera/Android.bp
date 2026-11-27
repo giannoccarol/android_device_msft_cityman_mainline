@@ -18,3 +18,11 @@ prebuilt_etc {
     filename: "android.hardware.camera.flash.xml",
     sub_dir: "permissions",
 }
+
+prebuilt_etc {
+    name: "libcamera_ipa_softisp_ov13860.yaml",
+    vendor: true,
+    src: "ov13860.yaml",
+    filename: "ov13860.yaml",
+    sub_dir: "libcamera/ipa/softisp",
+}
