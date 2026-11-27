@@ -41,6 +41,12 @@ $(call inherit-product, device/mainline/qcom-common/mainline_qcom-common.mk)
 PRODUCT_PACKAGES += \
     android.hardware.camera.flash.oneplus2.xml \
     firmware_rohm_bu63165-oneplus2.bin \
+    camss_ipa_proxy \
+    ipa_camss \
+    libcamera_ipa_camss_ov13860.yaml \
+    libcamera_ipa_camss_ov13860-4224x3120.bin \
+    libcamera_ipa_camss_ov13860-1920x1080.bin \
+    libcamera_ipa_camss_ov13860-3840x2160.bin \
     ipa_softisp \
     libcamera_ipa_softisp_ov13860.yaml \
     libcamera_ipa_softisp_uncalibrated.yaml \
