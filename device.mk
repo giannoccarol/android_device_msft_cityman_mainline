@@ -28,6 +28,8 @@ TARGET_V4L2_CODEC2_USE_EXAMPLE_CONFIGURATION := false
 TARGET_VIBRATOR_HAL := oneplus2
 # Camera: camss raw capture, libcamera's simple pipeline and software ISP
 TARGET_CAMERA_PROVIDER_HAL := libcamera
+# Camcorder profiles of the stock device (media/Android.bp)
+TARGET_PROVIDES_MEDIA_PROFILES := true
 # Security: keymaster, gatekeeper and fingerprint run as TrustZone apps
 TARGET_SUPPORTS_HARDWARE_BACKED_SECURITY := true
 include device/mainline/qcom-common/optional/options.mk
@@ -173,6 +175,12 @@ PRODUCT_COPY_FILES += \
 # Video
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/media/media_codecs_c2.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_c2.xml
+
+PRODUCT_PACKAGES += \
+    media_profiles.oneplus2.xml
+
+PRODUCT_VENDOR_PROPERTIES += \
+    media.settings.xml=/vendor/etc/media_profiles_oneplus2.xml
 
 PRODUCT_VENDOR_PROPERTIES += \
     debug.stagefright.c2-poolmask=0xf50000 \
