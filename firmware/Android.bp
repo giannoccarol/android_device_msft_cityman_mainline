@@ -38,3 +38,14 @@ prebuilt_firmware {
     filename: "nvm_00440302.bin",
     vendor: true,
 }
+
+// ROHM BU63165 lens controller program and coefficients, as the module
+// vendor's driver sends them (from the stock OIS library). Not
+// redistributable; it stays in this device tree only.
+prebuilt_firmware {
+    name: "firmware_rohm_bu63165-oneplus2.bin",
+    src: "rohm/bu63165-oneplus2.bin",
+    sub_dir: "rohm",
+    filename: "bu63165-oneplus2.bin",
+    vendor: true,
+}

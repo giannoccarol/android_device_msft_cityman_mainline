@@ -36,6 +36,9 @@ leds-qcom-lpg
 tri-state-key
 i2c-qcom-cci
 qcom-camss
+at24
+bu63165
 ov13860
 ov5648
+vl6180
 leds-qcom-pmi8994-flash
