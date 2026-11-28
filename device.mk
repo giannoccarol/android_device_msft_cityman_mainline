@@ -54,6 +54,7 @@ PRODUCT_PACKAGES += \
     libcamera_ipa_camss_ov5648-2592x1944.bin \
     libcamera_ipa_camss_ov5648-1600x1200.bin \
     libcamera_ipa_camss_ov5648-1920x1080.bin \
+    libcamera_ipa_camss_ov5648-1296x972.bin \
     libcamera_ipa_camss_ov5648-1280x960.bin \
     libcamera_ipa_camss_ov5648-1280x720.bin \
     libcamera_ipa_camss_ov5648-640x480.bin \

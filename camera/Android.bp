@@ -99,6 +99,14 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
+    name: "libcamera_ipa_camss_ov5648-1296x972.bin",
+    vendor: true,
+    src: "ov5648-1296x972.bin",
+    filename: "ov5648-1296x972.bin",
+    sub_dir: "libcamera/ipa/camss",
+}
+
+prebuilt_etc {
     name: "libcamera_ipa_camss_ov5648-1280x960.bin",
     vendor: true,
     src: "ov5648-1280x960.bin",

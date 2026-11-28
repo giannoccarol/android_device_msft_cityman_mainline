@@ -15,6 +15,9 @@ algorithms:
       - size: [ 1920, 1080 ]
         bg: [ 64, 48 ]
         records: ov5648-1920x1080.bin
+      - size: [ 1296, 972 ]
+        bg: [ 64, 48 ]
+        records: ov5648-1296x972.bin
       - size: [ 1280, 960 ]
         bg: [ 64, 48 ]
         records: ov5648-1280x960.bin
