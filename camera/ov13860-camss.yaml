@@ -17,6 +17,12 @@ algorithms:
         records: ov13860-3840x2160.bin
   - Agc:
       relativeLuminanceTarget: [ 0, 0.176, 100000, 0.176 ]
+      # As stock: the exposure grows to 1/30 s, then to the stock maximum of
+      # 58.8 ms (1/17 s) when the frame rate range allows it, then only the gain
+      AeExposureMode:
+        ExposureNormal:
+          exposureTime: [ 33333, 58823, 58823 ]
+          gain: [ 1.0, 1.0, 15.5 ]
   - Awb:
       algorithm: grey
       colourGains:
