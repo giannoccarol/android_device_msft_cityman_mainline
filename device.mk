@@ -32,6 +32,9 @@ TARGET_CAMERA_PROVIDER_HAL := libcamera
 TARGET_PROVIDES_MEDIA_PROFILES := true
 # Security: keymaster, gatekeeper and fingerprint run as TrustZone apps
 TARGET_SUPPORTS_HARDWARE_BACKED_SECURITY := true
+# Power: libperfmgr power HAL (boosts on touch and app launch, CPU limits in
+# low power and sustained performance modes; stock used Qualcomm's perfd)
+TARGET_POWER_HAL := perfmgr-lineage
 include device/mainline/qcom-common/optional/options.mk
 
 # Inherit from mainline/qcom-common
@@ -280,3 +283,4 @@ PRODUCT_VENDOR_PROPERTIES += \
     persist.vendor.fingerprint.type=home \
     ro.hardware.fingerprint=oneplus2 \
     ro.hardware.keystore=oneplus2
+
