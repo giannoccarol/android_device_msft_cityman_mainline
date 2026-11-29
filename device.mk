@@ -252,6 +252,12 @@ PRODUCT_PACKAGES += \
 # Scoped Storage
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 
+# Camera buffers with composer usage (the preview SurfaceView) take the packed
+# layout the camera writes, so the camera HAL uses them directly instead of
+# copying each frame.
+PRODUCT_VENDOR_PROPERTIES += \
+    vendor.minigbm.packed_camera_scanout=true
+
 # Screen density: 1080x1920 at 5.5"
 PRODUCT_VENDOR_PROPERTIES += \
     ro.sf.lcd_density=480
