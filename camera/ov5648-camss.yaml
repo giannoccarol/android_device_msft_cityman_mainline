@@ -29,12 +29,13 @@ algorithms:
         records: ov5648-640x480.bin
   - Agc:
       relativeLuminanceTarget: [ 0, 0.196, 100000, 0.196 ]
-      # As stock: the exposure grows to 1/30 s, then to the stock maximum of
-      # 58.8 ms (1/17 s) when the frame rate range allows it, then only the gain
+      # As stock: the exposure grows to 1/30 s, the gain to 8x at 1/30 s, then
+      # the exposure to the stock maximum of 58.8 ms (1/17 s) when the frame
+      # rate range allows it, then only the gain
       AeExposureMode:
         ExposureNormal:
-          exposureTime: [ 33333, 58823, 58823 ]
-          gain: [ 1.0, 1.0, 15.5 ]
+          exposureTime: [ 33333, 58823 ]
+          gain: [ 8.0, 15.5 ]
   - Awb:
       algorithm: grey
       colourGains:
