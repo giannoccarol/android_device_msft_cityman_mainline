@@ -32,6 +32,9 @@ algorithms:
           gain: [ 8.0, 15.5 ]
   - Awb:
       algorithm: grey
+      # Digital gain past the analogue maximum, through the WB gains: up
+      # to about ISO 3100 at 15.5x analogue, like the stock camera at night
+      maxDigitalGain: 2.0
       colourGains:
         - ct: 2300   # Horizon
           gains: [ 1.1148, 3.4722 ]
