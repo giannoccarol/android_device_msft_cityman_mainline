@@ -50,6 +50,8 @@ PRODUCT_PACKAGES += \
     libcamera_ipa_camss_ov13860-4224x3120.bin \
     libcamera_ipa_camss_ov13860-1920x1080.bin \
     libcamera_ipa_camss_ov13860-3840x2160.bin \
+    libcamera_ipa_camss_ov13860-1280x720.bin \
+    libcamera_ipa_camss_ov13860-4096x2160.bin \
     libcamera_ipa_camss_ov5648.yaml \
     libcamera_ipa_camss_ov5648-2592x1944.bin \
     libcamera_ipa_camss_ov5648-1600x1200.bin \

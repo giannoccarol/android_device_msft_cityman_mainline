@@ -15,6 +15,12 @@ algorithms:
       - size: [ 3840, 2160 ]
         bg: [ 64, 48 ]
         records: ov13860-3840x2160.bin
+      - size: [ 1280, 720 ]
+        bg: [ 64, 48 ]
+        records: ov13860-1280x720.bin
+      - size: [ 4096, 2160 ]
+        bg: [ 64, 48 ]
+        records: ov13860-4096x2160.bin
   - Agc:
       relativeLuminanceTarget: [ 0, 0.176, 100000, 0.176 ]
       # As stock: the exposure grows to 1/30 s, then to the stock maximum of

@@ -62,6 +62,22 @@ prebuilt_etc {
     sub_dir: "libcamera/ipa/camss",
 }
 
+prebuilt_etc {
+    name: "libcamera_ipa_camss_ov13860-1280x720.bin",
+    vendor: true,
+    src: "ov13860-1280x720.bin",
+    filename: "ov13860-1280x720.bin",
+    sub_dir: "libcamera/ipa/camss",
+}
+
+prebuilt_etc {
+    name: "libcamera_ipa_camss_ov13860-4096x2160.bin",
+    vendor: true,
+    src: "ov13860-4096x2160.bin",
+    filename: "ov13860-4096x2160.bin",
+    sub_dir: "libcamera/ipa/camss",
+}
+
 // Front camera (OV5648) on the VFE 4.6 hardware ISP: per-mode block state
 // derived from the rear one with the OV5648 black level, lens shading and
 // frame geometry, white balance locus and colour matrices from the stock
