@@ -5,6 +5,15 @@
 
 import /vendor/etc/init/hw/init.mainline.qcom.rc
 
+# The display driver is a module still loading when init starts the charger,
+# which then cannot open the screen and leaves the kernel console on it for
+# the whole off-mode charge. This action runs after init.rc's own "on
+# charger": wait for the display, then start the charger again.
+on charger
+    stop vendor.charger
+    wait /dev/dri/card0 30
+    start vendor.charger
+
 # Mount
 on fs
     # No metadata partition: aconfigd and apexd keep their state in a tmpfs
