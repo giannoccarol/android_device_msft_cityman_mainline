@@ -32,6 +32,9 @@ TARGET_CAMERA_PROVIDER_HAL := libcamera
 TARGET_PROVIDES_MEDIA_PROFILES := true
 # Security: keymaster, gatekeeper and fingerprint run as TrustZone apps
 TARGET_SUPPORTS_HARDWARE_BACKED_SECURITY := true
+# Display: drm_hwcomposer on atomic KMS.  The bring-up default, drmfb-composer,
+# blocks SurfaceFlinger in every present until the GPU and the last flip are done
+TARGET_GRAPHICS_COMPOSER_HAL := drm_hwcomposer
 # Power: libperfmgr power HAL (boosts on touch and app launch, CPU limits in
 # low power and sustained performance modes; stock used Qualcomm's perfd)
 TARGET_POWER_HAL := perfmgr-lineage
