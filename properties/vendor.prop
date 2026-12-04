@@ -12,3 +12,12 @@ vendor.remoteproc.fc880000_remoteproc.ignore=1
 
 # Telephony: LTE/GSM/WCDMA
 ro.telephony.default_network=9
+
+# SurfaceFlinger: start composition 20 ms before present
+debug.sf.use_phase_offsets_as_durations=1
+debug.sf.late.app.duration=27000000
+debug.sf.late.sf.duration=20000000
+debug.sf.early.app.duration=27000000
+debug.sf.early.sf.duration=20000000
+debug.sf.earlyGl.app.duration=27000000
+debug.sf.earlyGl.sf.duration=20000000
