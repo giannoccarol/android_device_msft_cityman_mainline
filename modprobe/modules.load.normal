@@ -42,3 +42,6 @@ ov13860
 ov5648
 vl6180
 leds-qcom-pmi8994-flash
+qcom-spmi-vadc
+thermal-generic-adc
+qcom-spmi-temp-alarm

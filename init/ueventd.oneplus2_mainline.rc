@@ -27,3 +27,6 @@ firmware_directories /vendor/firmware_mnt/image/ /odm/firmware/
 
 # The rear flash LED: the camera HAL (cameraserver) drives the torch
 /sys/devices/platform/soc@0/fc4cf000.spmi/spmi-0/0-03/fc4cf000.spmi:pmic@3:led-controller@d300/leds/white:flash brightness 0664 cameraserver camera
+
+# Thermal HAL: CPU, GPU and charger cooling states
+/sys/devices/virtual/thermal/cooling_device* cur_state 0664 system system

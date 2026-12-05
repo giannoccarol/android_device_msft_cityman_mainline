@@ -293,3 +293,13 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.hardware.fingerprint=oneplus2 \
     ro.hardware.keystore=oneplus2
 
+
+# Thermal: the Pixel thermal HAL with the stock thermal-engine limits on the
+# skin thermistor (quiet_therm): GPU and CPU caps, big cores parked, and the
+# screen brightness capped through the display thermal throttling map
+PRODUCT_PACKAGES += \
+    android.hardware.thermal-service.pixel
+
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/thermal/thermal_info_config.json:$(TARGET_COPY_OUT_VENDOR)/etc/thermal_info_config.json \
+    $(DEVICE_PATH)/thermal/display_default.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/default.xml

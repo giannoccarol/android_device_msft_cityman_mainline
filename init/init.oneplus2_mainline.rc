@@ -83,6 +83,9 @@ on property:vendor.qmiril.call_audio=0
 # background work stays on the A53 cluster, so the A57 cluster only runs
 # foreground and top-app work
 on boot
+    # thermal HAL: the thermal zones are all registered by now
+    setprop vendor.thermal.link_ready 1
+
     write /dev/cpuset/background/cpus 0-1
     write /dev/cpuset/system-background/cpus 0-3
     write /dev/cpuset/restricted/cpus 0-3

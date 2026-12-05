@@ -1,0 +1,480 @@
+{
+    "Sensors": [
+        {
+            "Name": "quiet-therm",
+            "Type": "SKIN",
+            "HotThreshold": [
+                "NAN",
+                41,
+                43,
+                45,
+                48,
+                53,
+                "NAN"
+            ],
+            "HotHysteresis": [
+                0,
+                3,
+                2,
+                2,
+                3,
+                5,
+                0
+            ],
+            "VrThreshold": "NAN",
+            "Multiplier": 0.001,
+            "Monitor": true,
+            "PollingDelay": 1000,
+            "PassiveDelay": 1000
+        },
+        {
+            "Name": "skin-gpu",
+            "Type": "UNKNOWN",
+            "HotThreshold": [
+                "NAN",
+                39,
+                42,
+                45,
+                48,
+                51,
+                "NAN"
+            ],
+            "HotHysteresis": [
+                0,
+                3,
+                3,
+                3,
+                3,
+                3,
+                0
+            ],
+            "VrThreshold": "NAN",
+            "Multiplier": 0.001,
+            "Monitor": false,
+            "VirtualSensor": true,
+            "Combination": [
+                "quiet-therm"
+            ],
+            "Coefficient": [
+                "1.0"
+            ],
+            "Formula": "WEIGHTED_AVG",
+            "PollingDelay": 1000,
+            "PassiveDelay": 1000,
+            "Hidden": true,
+            "BindedCdevInfo": [
+                {
+                    "CdevRequest": "devfreq-fdb00000.gpu",
+                    "LimitInfoFrequency": [
+                        630000000,
+                        630000000,
+                        450000000,
+                        390000000,
+                        305000000,
+                        180000000,
+                        180000000
+                    ]
+                }
+            ]
+        },
+        {
+            "Name": "skin-cpu",
+            "Type": "UNKNOWN",
+            "HotThreshold": [
+                "NAN",
+                43,
+                45,
+                "NAN",
+                "NAN",
+                "NAN",
+                "NAN"
+            ],
+            "HotHysteresis": [
+                0,
+                3,
+                2,
+                0,
+                0,
+                0,
+                0
+            ],
+            "VrThreshold": "NAN",
+            "Multiplier": 0.001,
+            "Monitor": false,
+            "VirtualSensor": true,
+            "Combination": [
+                "quiet-therm"
+            ],
+            "Coefficient": [
+                "1.0"
+            ],
+            "Formula": "WEIGHTED_AVG",
+            "PollingDelay": 1000,
+            "PassiveDelay": 1000,
+            "Hidden": true,
+            "BindedCdevInfo": [
+                {
+                    "CdevRequest": "cpufreq-cpu4",
+                    "LimitInfoFrequency": [
+                        1766400,
+                        960000,
+                        384000,
+                        384000,
+                        384000,
+                        384000,
+                        384000
+                    ]
+                },
+                {
+                    "CdevRequest": "cpufreq-cpu0",
+                    "LimitInfoFrequency": [
+                        1555200,
+                        1555200,
+                        864000,
+                        864000,
+                        864000,
+                        864000,
+                        864000
+                    ]
+                }
+            ]
+        },
+        {
+            "Name": "skin-charge",
+            "Type": "UNKNOWN",
+            "HotThreshold": [
+                "NAN",
+                39,
+                43,
+                53,
+                55,
+                "NAN",
+                "NAN"
+            ],
+            "HotHysteresis": [
+                0,
+                5,
+                4,
+                10,
+                2,
+                0,
+                0
+            ],
+            "VrThreshold": "NAN",
+            "Multiplier": 0.001,
+            "Monitor": false,
+            "VirtualSensor": true,
+            "Combination": [
+                "quiet-therm"
+            ],
+            "Coefficient": [
+                "1.0"
+            ],
+            "Formula": "WEIGHTED_AVG",
+            "PollingDelay": 1000,
+            "PassiveDelay": 1000,
+            "Hidden": true,
+            "BindedCdevInfo": [
+                {
+                    "CdevRequest": "smbchg-usb",
+                    "LimitInfo": [
+                        0,
+                        0,
+                        1,
+                        2,
+                        3,
+                        3,
+                        3
+                    ]
+                }
+            ]
+        },
+        {
+            "Name": "popmem-thermal",
+            "Type": "UNKNOWN",
+            "HotThreshold": [
+                "NAN",
+                80,
+                "NAN",
+                "NAN",
+                "NAN",
+                "NAN",
+                "NAN"
+            ],
+            "HotHysteresis": [
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "VrThreshold": "NAN",
+            "Multiplier": 0.001,
+            "Monitor": false,
+            "PollingDelay": 1000,
+            "PassiveDelay": 250,
+            "BindedCdevInfo": [
+                {
+                    "CdevRequest": "cpufreq-cpu4",
+                    "LimitInfoFrequency": [
+                        1766400,
+                        960000,
+                        960000,
+                        960000,
+                        960000,
+                        960000,
+                        960000
+                    ]
+                }
+            ]
+        },
+        {
+            "Name": "cpu0-thermal",
+            "Type": "CPU",
+            "HotThreshold": [
+                "NAN",
+                "NAN",
+                "NAN",
+                85,
+                95,
+                "NAN",
+                115
+            ],
+            "HotHysteresis": [
+                0,
+                0,
+                0,
+                5,
+                5,
+                0,
+                2
+            ],
+            "VrThreshold": "NAN",
+            "Multiplier": 0.001,
+            "Monitor": false
+        },
+        {
+            "Name": "cpu1-thermal",
+            "Type": "CPU",
+            "HotThreshold": [
+                "NAN",
+                "NAN",
+                "NAN",
+                85,
+                95,
+                "NAN",
+                115
+            ],
+            "HotHysteresis": [
+                0,
+                0,
+                0,
+                5,
+                5,
+                0,
+                2
+            ],
+            "VrThreshold": "NAN",
+            "Multiplier": 0.001,
+            "Monitor": false
+        },
+        {
+            "Name": "cpu2-thermal",
+            "Type": "CPU",
+            "HotThreshold": [
+                "NAN",
+                "NAN",
+                "NAN",
+                85,
+                95,
+                "NAN",
+                115
+            ],
+            "HotHysteresis": [
+                0,
+                0,
+                0,
+                5,
+                5,
+                0,
+                2
+            ],
+            "VrThreshold": "NAN",
+            "Multiplier": 0.001,
+            "Monitor": false
+        },
+        {
+            "Name": "cpu3-thermal",
+            "Type": "CPU",
+            "HotThreshold": [
+                "NAN",
+                "NAN",
+                "NAN",
+                85,
+                95,
+                "NAN",
+                115
+            ],
+            "HotHysteresis": [
+                0,
+                0,
+                0,
+                5,
+                5,
+                0,
+                2
+            ],
+            "VrThreshold": "NAN",
+            "Multiplier": 0.001,
+            "Monitor": false
+        },
+        {
+            "Name": "cpu4-thermal",
+            "Type": "CPU",
+            "HotThreshold": [
+                "NAN",
+                "NAN",
+                "NAN",
+                85,
+                95,
+                "NAN",
+                115
+            ],
+            "HotHysteresis": [
+                0,
+                0,
+                0,
+                5,
+                5,
+                0,
+                2
+            ],
+            "VrThreshold": "NAN",
+            "Multiplier": 0.001,
+            "Monitor": false
+        },
+        {
+            "Name": "cpu5-thermal",
+            "Type": "CPU",
+            "HotThreshold": [
+                "NAN",
+                "NAN",
+                "NAN",
+                85,
+                95,
+                "NAN",
+                115
+            ],
+            "HotHysteresis": [
+                0,
+                0,
+                0,
+                5,
+                5,
+                0,
+                2
+            ],
+            "VrThreshold": "NAN",
+            "Multiplier": 0.001,
+            "Monitor": false
+        },
+        {
+            "Name": "cpu6-thermal",
+            "Type": "CPU",
+            "HotThreshold": [
+                "NAN",
+                "NAN",
+                "NAN",
+                85,
+                95,
+                "NAN",
+                115
+            ],
+            "HotHysteresis": [
+                0,
+                0,
+                0,
+                5,
+                5,
+                0,
+                2
+            ],
+            "VrThreshold": "NAN",
+            "Multiplier": 0.001,
+            "Monitor": false
+        },
+        {
+            "Name": "cpu7-thermal",
+            "Type": "CPU",
+            "HotThreshold": [
+                "NAN",
+                "NAN",
+                "NAN",
+                85,
+                95,
+                "NAN",
+                115
+            ],
+            "HotHysteresis": [
+                0,
+                0,
+                0,
+                5,
+                5,
+                0,
+                2
+            ],
+            "VrThreshold": "NAN",
+            "Multiplier": 0.001,
+            "Monitor": false
+        },
+        {
+            "Name": "gpu-thermal",
+            "Type": "GPU",
+            "HotThreshold": [
+                "NAN",
+                "NAN",
+                "NAN",
+                85,
+                "NAN",
+                "NAN",
+                115
+            ],
+            "HotHysteresis": [
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                2
+            ],
+            "VrThreshold": "NAN",
+            "Multiplier": 0.001,
+            "Monitor": false
+        }
+    ],
+    "CoolingDevices": [
+        {
+            "Name": "cpufreq-cpu0",
+            "Type": "CPU",
+            "ScalingAvailableFrequenciesPath": "/sys/devices/system/cpu/cpufreq/policy0/scaling_available_frequencies"
+        },
+        {
+            "Name": "cpufreq-cpu4",
+            "Type": "CPU",
+            "ScalingAvailableFrequenciesPath": "/sys/devices/system/cpu/cpufreq/policy4/scaling_available_frequencies"
+        },
+        {
+            "Name": "devfreq-fdb00000.gpu",
+            "Type": "GPU",
+            "ScalingAvailableFrequenciesPath": "/sys/class/devfreq/fdb00000.gpu/available_frequencies"
+        },
+        {
+            "Name": "smbchg-usb",
+            "Type": "BATTERY"
+        }
+    ]
+}
