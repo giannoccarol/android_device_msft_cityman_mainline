@@ -13,3 +13,6 @@ add_service(hal_camera_default, hal_camera_service)
 # libcamera runs its IPA in a user namespace sandbox
 allow hal_camera_default self:user_namespace create;
 allow hal_camera_default self:cap_userns sys_admin;
+
+# optional ro.camera.{req,res}.fmq.size are unset here: defaults apply
+dontaudit hal_camera_default default_prop:file read;
