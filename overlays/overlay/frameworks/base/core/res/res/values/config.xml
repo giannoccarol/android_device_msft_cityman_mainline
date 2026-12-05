@@ -64,4 +64,7 @@
 
     <!-- Notification LED -->
     <bool name="config_intrusiveNotificationLed">true</bool>
+
+    <!-- The touchscreen wakes the device on a double tap (power HAL mode DOUBLE_TAP_TO_WAKE) -->
+    <bool name="config_supportDoubleTapWake">true</bool>
 </resources>

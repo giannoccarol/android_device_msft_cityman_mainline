@@ -15,6 +15,10 @@
         <item>org.lineageos.oneplus2.keyhandler.KeyHandler</item>
     </string-array>
 
+    <!-- Hardware keys: home (fingerprint sensor), back and app switch
+         (capacitive), and the volume keys: 1 + 2 + 16 + 64 -->
+    <integer name="config_deviceHardwareKeys">83</integer>
+
     <!-- RGB notification and battery light (1 + 2 + 64), pulsing (8) -->
     <integer name="config_deviceLightCapabilities">75</integer>
 </resources>

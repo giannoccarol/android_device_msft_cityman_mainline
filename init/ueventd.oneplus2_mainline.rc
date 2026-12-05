@@ -28,5 +28,22 @@ firmware_directories /vendor/firmware_mnt/image/ /odm/firmware/
 # The rear flash LED: the camera HAL (cameraserver) drives the torch
 /sys/devices/platform/soc@0/fc4cf000.spmi/spmi-0/0-03/fc4cf000.spmi:pmic@3:led-controller@d300/leds/white:flash brightness 0664 cameraserver camera
 
+# Touchscreen wakeup gestures: power HAL (double tap) and touch HAL
+/sys/devices/platform/soc@0/f9924000.i2c/i2c-0/0-0020/rmi4-*/rmi4-*.fn12 gestures/double_tap 0664 system system
+/sys/devices/platform/soc@0/f9924000.i2c/i2c-0/0-0020/rmi4-*/rmi4-*.fn12 gestures/draw_v 0664 system system
+/sys/devices/platform/soc@0/f9924000.i2c/i2c-0/0-0020/rmi4-*/rmi4-*.fn12 gestures/draw_reversed_v 0664 system system
+/sys/devices/platform/soc@0/f9924000.i2c/i2c-0/0-0020/rmi4-*/rmi4-*.fn12 gestures/draw_right_v 0664 system system
+/sys/devices/platform/soc@0/f9924000.i2c/i2c-0/0-0020/rmi4-*/rmi4-*.fn12 gestures/draw_left_v 0664 system system
+/sys/devices/platform/soc@0/f9924000.i2c/i2c-0/0-0020/rmi4-*/rmi4-*.fn12 gestures/draw_circle 0664 system system
+/sys/devices/platform/soc@0/f9924000.i2c/i2c-0/0-0020/rmi4-*/rmi4-*.fn12 gestures/double_swipe 0664 system system
+/sys/devices/platform/soc@0/f9924000.i2c/i2c-0/0-0020/rmi4-*/rmi4-*.fn12 gestures/right_swipe 0664 system system
+/sys/devices/platform/soc@0/f9924000.i2c/i2c-0/0-0020/rmi4-*/rmi4-*.fn12 gestures/left_swipe 0664 system system
+/sys/devices/platform/soc@0/f9924000.i2c/i2c-0/0-0020/rmi4-*/rmi4-*.fn12 gestures/down_swipe 0664 system system
+/sys/devices/platform/soc@0/f9924000.i2c/i2c-0/0-0020/rmi4-*/rmi4-*.fn12 gestures/up_swipe 0664 system system
+
+# Capacitive keys: the touch HAL disables or swaps them
+/sys/devices/platform/soc@0/f9928000.i2c/i2c-1/1-0020/rmi4-*/rmi4-*.fn1a disabled 0664 system system
+/sys/devices/platform/soc@0/f9928000.i2c/i2c-1/1-0020/rmi4-*/rmi4-*.fn1a swapped  0664 system system
+
 # Thermal HAL: CPU, GPU and charger cooling states
 /sys/devices/virtual/thermal/cooling_device* cur_state 0664 system system

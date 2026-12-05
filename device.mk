@@ -303,3 +303,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/thermal/thermal_info_config.json:$(TARGET_COPY_OUT_VENDOR)/etc/thermal_info_config.json \
     $(DEVICE_PATH)/thermal/display_default.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/default.xml
+
+# Touch: gestures, capacitive key disabler and swapper (vendor.lineage.touch)
+PRODUCT_PACKAGES += \
+    vendor.lineage.touch-service.oneplus2
