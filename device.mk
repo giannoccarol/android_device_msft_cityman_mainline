@@ -199,7 +199,7 @@ PRODUCT_PACKAGES += \
     media_profiles.oneplus2.xml
 
 PRODUCT_VENDOR_PROPERTIES += \
-    media.settings.xml=/vendor/etc/media_profiles_oneplus2.xml
+    ro.media.xml_variant.profiles=_oneplus2
 
 PRODUCT_VENDOR_PROPERTIES += \
     debug.stagefright.c2-poolmask=0xf50000 \
