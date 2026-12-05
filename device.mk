@@ -267,6 +267,11 @@ PRODUCT_VENDOR_PROPERTIES += \
 # Shipping API level
 PRODUCT_SHIPPING_API_LEVEL := 33
 
+# Dynamic partitions in the system partition (no A/B); super.img is
+# written over the system partition
+PRODUCT_USE_DYNAMIC_PARTITIONS := true
+PRODUCT_BUILD_SUPER_PARTITION := true
+
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(DEVICE_PATH) \
