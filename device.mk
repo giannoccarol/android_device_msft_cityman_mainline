@@ -307,3 +307,16 @@ PRODUCT_COPY_FILES += \
 # Touch: gestures, capacitive key disabler and swapper (vendor.lineage.touch)
 PRODUCT_PACKAGES += \
     vendor.lineage.touch-service.oneplus2
+
+# Charging control (lineage_health): charge_behaviour on the charger;
+# inhibit-charge keeps the phone running from USB with the battery idle
+PRODUCT_PACKAGES += \
+    vendor.lineage.health-service.default
+
+$(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class/power_supply/qcom-smbchg-usb/charge_behaviour)
+$(call soong_config_set,lineage_health,charging_control_charging_enabled,auto)
+$(call soong_config_set,lineage_health,charging_control_charging_disabled,inhibit-charge)
+$(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,true)
+$(call soong_config_set_bool,lineage_health,charging_control_supports_toggle,true)
+$(call soong_config_set_bool,lineage_health,charging_control_supports_deadline,false)
+$(call soong_config_set_bool,lineage_health,charging_control_supports_limit,false)
