@@ -1,0 +1,10 @@
+# The tool hands /proc/irq/*/smp_affinity to system, then writes them: as
+# root, a later run would need CAP_DAC_OVERRIDE (never granted). Run it as
+# system, with CAP_CHOWN for the hand-over.
+service vendor.rebalance_interrupts-vendor /vendor/bin/rebalance_interrupts-vendor
+    override
+    disabled
+    oneshot
+    user system
+    group system
+    capabilities CHOWN

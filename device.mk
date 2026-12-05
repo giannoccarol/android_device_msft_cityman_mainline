@@ -308,6 +308,13 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     vendor.lineage.touch-service.oneplus2
 
+# IRQ balancing: device interrupts spread over the A53 cores once boot is
+# done, as the stock msm_irqbalance configuration did (PRIO=1,1,1,1,0,0,0,0)
+PRODUCT_PACKAGES += \
+    rebalance_interrupts-vendor
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/init/rebalance_interrupts-vendor.oneplus2.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/rebalance_interrupts-vendor.oneplus2.rc
+
 # Charging control (lineage_health): charge_behaviour on the charger;
 # inhibit-charge keeps the phone running from USB with the battery idle
 PRODUCT_PACKAGES += \
