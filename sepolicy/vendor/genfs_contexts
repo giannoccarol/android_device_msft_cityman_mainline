@@ -29,3 +29,23 @@ genfscon sysfs /kernel/irq u:object_r:sysfs_irq:s0
 genfscon proc /irq u:object_r:proc_irq:s0
 # Charger power supply: charge_behaviour (lineage health HAL)
 genfscon sysfs /devices/platform/soc@0/fc4cf000.spmi/spmi-0/0-02/fc4cf000.spmi:pmic@2:charger@1000/power_supply u:object_r:sysfs_batteryinfo:s0
+
+# Thermal zones and cooling devices (thermal HAL)
+genfscon sysfs /devices/virtual/thermal u:object_r:sysfs_thermal:s0
+# Notification LED (light HAL)
+genfscon sysfs /devices/platform/soc@0/fc4cf000.spmi/spmi-0/0-03/fc4cf000.spmi:pmic@3:pwm/leds u:object_r:sysfs_leds:s0
+# USB device controller (USB gadget HAL)
+genfscon sysfs /devices/platform/soc@0/f92f8800.usb/f9200000.usb/udc u:object_r:sysfs_udc:s0
+# Camera sensors on CCI
+genfscon sysfs /devices/platform/soc@0/fda0c000.cci u:object_r:vendor_sysfs_camera:s0
+# Charger cable state
+genfscon sysfs /devices/platform/soc@0/fc4cf000.spmi/spmi-0/0-02/fc4cf000.spmi:pmic@2:charger@1000/extcon u:object_r:sysfs_extcon:s0
+# rmtfs shared memory
+genfscon sysfs /devices/platform/c6400000.memory/rmtfs u:object_r:vendor_sysfs_rmtfs:s0
+# Wakeup sources (system_suspend reads their names)
+genfscon sysfs /devices/platform/soc@0/fc4a9000.thermal-sensor/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/fc4cf000.spmi/spmi-0/0-02/fc4cf000.spmi:pmic@2:charger@1000/power_supply/qcom-smbchg-usb/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/f9924000.i2c/i2c-0/0-0020/rmi4-00/rmi4-00.fn12/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/f9924000.i2c/i2c-0/0-0020/rmi4-01/rmi4-01.fn12/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/fe200000.remoteproc/remoteproc/remoteproc0/remoteproc0:smd-edge/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/fc880000.remoteproc/remoteproc/remoteproc1/remoteproc1:smd-edge/wakeup u:object_r:sysfs_wakeup:s0

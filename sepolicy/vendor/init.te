@@ -1,2 +1,5 @@
 # discard limit of the eMMC queue
 allow init sysfs_devices_block:file w_file_perms;
+
+# persist is mounted on its own (relabelled) mount point
+allow init persist_vendor_file:dir mounton;

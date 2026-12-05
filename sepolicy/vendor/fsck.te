@@ -1,0 +1,2 @@
+# persist is checked at boot (fstab: check)
+allow fsck persist_block_device:blk_file rw_file_perms;

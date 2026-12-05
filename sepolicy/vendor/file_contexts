@@ -46,3 +46,6 @@
 /mnt/vendor/persist(/.*)?                                   u:object_r:persist_vendor_file:s0
 /mnt/vendor/persist/sensors(/.*)?                           u:object_r:persist_sensors_file:s0
 /mnt/vendor/persist/WCNSS_qcom_wlan_nv\.bin                 u:object_r:wcnss_persist_file:s0
+
+# ODM configuration inside the system image
+/system/vendor/odm/etc(/.*)?                                u:object_r:vendor_configs_file:s0
