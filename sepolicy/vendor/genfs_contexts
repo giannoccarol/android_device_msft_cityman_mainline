@@ -1,0 +1,31 @@
+# Flash LED and torch
+genfscon sysfs /devices/platform/soc@0/fc4cf000.spmi/spmi-0/0-03/fc4cf000.spmi:pmic@3:led-controller@d300/leds u:object_r:sysfs_leds:s0
+# Backlight
+genfscon sysfs /devices/platform/soc@0/fc4cf000.spmi/spmi-0/0-03/fc4cf000.spmi:pmic@3:wled@d800/backlight u:object_r:vendor_sysfs_backlight:s0
+# Battery
+genfscon sysfs /devices/platform/soc@0/fc4cf000.spmi/spmi-0/0-02/fc4cf000.spmi:pmic@2:fuel-gauge@4000/power_supply u:object_r:sysfs_batteryinfo:s0
+# Camera subsystem and its media graph
+genfscon sysfs /devices/platform/soc@0/fda0ac00.camss u:object_r:vendor_sysfs_camera:s0
+genfscon sysfs /bus/media/devices u:object_r:vendor_sysfs_camera:s0
+# Display: minigbm and the composer look up the DRM device
+genfscon sysfs /devices/platform/soc@0/fd900000.mdss u:object_r:sysfs_gpu:s0
+# Remote processors (ADSP, modem)
+genfscon sysfs /class/remoteproc u:object_r:vendor_sysfs_remoteproc:s0
+genfscon sysfs /devices/platform/soc@0/fe200000.remoteproc/remoteproc u:object_r:vendor_sysfs_remoteproc:s0
+genfscon sysfs /devices/platform/soc@0/fc880000.remoteproc/remoteproc u:object_r:vendor_sysfs_remoteproc:s0
+genfscon sysfs /devices/platform/soc@0/fe200000.remoteproc/modalias u:object_r:vendor_sysfs_remoteproc:s0
+genfscon sysfs /devices/platform/soc@0/fc880000.remoteproc/modalias u:object_r:vendor_sysfs_remoteproc:s0
+# Modem QMUX port attributes
+genfscon sysfs /devices/platform/soc@0/fc880000.remoteproc/wwan u:object_r:vendor_sysfs_wwan:s0
+# eMMC queue (discard limit set at boot)
+genfscon sysfs /devices/platform/soc@0/f9824900.mmc/mmc_host/mmc1/mmc1:0001/block/mmcblk1/queue u:object_r:sysfs_devices_block:s0
+# GPU devfreq (frequency table read by the thermal HAL)
+genfscon sysfs /devices/platform/soc@0/fdb00000.gpu u:object_r:sysfs_gpu:s0
+# Touchscreen and capacitive key controllers (gesture and key controls)
+genfscon sysfs /devices/platform/soc@0/f9924000.i2c/i2c-0/0-0020 u:object_r:sysfs_touchpanel:s0
+genfscon sysfs /devices/platform/soc@0/f9928000.i2c/i2c-1/1-0020 u:object_r:sysfs_touchpanel:s0
+# IRQ affinities (rebalance_interrupts)
+genfscon sysfs /kernel/irq u:object_r:sysfs_irq:s0
+genfscon proc /irq u:object_r:proc_irq:s0
+# Charger power supply: charge_behaviour (lineage health HAL)
+genfscon sysfs /devices/platform/soc@0/fc4cf000.spmi/spmi-0/0-02/fc4cf000.spmi:pmic@2:charger@1000/power_supply u:object_r:sysfs_batteryinfo:s0

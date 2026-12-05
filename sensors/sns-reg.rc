@@ -3,7 +3,7 @@
 # the sensors HAL starts.
 on post-fs-data
     mkdir /data/vendor/sensors 0770 system system
-    exec - root root -- /vendor/bin/sns-reg-generator /mnt/vendor/persist/sensors/sns.reg /data/vendor/sensors/registry.conf
+    exec - system system -- /vendor/bin/sns-reg-generator /mnt/vendor/persist/sensors/sns.reg /data/vendor/sensors/registry.conf
     chown system system /data/vendor/sensors/registry.conf
     chmod 0640 /data/vendor/sensors/registry.conf
     start vendor.sns-reg

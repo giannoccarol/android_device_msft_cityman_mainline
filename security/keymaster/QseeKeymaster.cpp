@@ -903,9 +903,9 @@ int open_device(const hw_module_t* module, const char* name, hw_device_t** devic
 
     /* the boot loader of the app sets this once kmota is in TrustZone */
     char v[PROPERTY_VALUE_MAX];
-    for (int i = 0; property_get("sys.keymaster.loaded", v, "") <= 0 || strcmp(v, "true"); i++) {
+    for (int i = 0; property_get("vendor.keymaster.loaded", v, "") <= 0 || strcmp(v, "true"); i++) {
         if (i == 300) {
-            ALOGE("sys.keymaster.loaded never became true");
+            ALOGE("vendor.keymaster.loaded never became true");
             return -ENODEV;
         }
         usleep(100000);

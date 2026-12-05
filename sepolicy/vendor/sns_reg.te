@@ -1,0 +1,12 @@
+# Sensor registry: serves the stock sensor configuration to the SLPI over QRTR
+type sns_reg, domain;
+type sns_reg_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(sns_reg)
+
+allow sns_reg self:qipcrtr_socket create_socket_perms_no_ioctl;
+allow sns_reg sns_reg_data_file:dir create_dir_perms;
+allow sns_reg sns_reg_data_file:file create_file_perms;
+allow sns_reg mnt_vendor_file:dir search;
+allow sns_reg persist_vendor_file:dir search;
+allow sns_reg persist_sensors_file:dir r_dir_perms;
+allow sns_reg persist_sensors_file:file r_file_perms;

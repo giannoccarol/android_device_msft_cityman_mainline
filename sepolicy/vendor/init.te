@@ -1,0 +1,2 @@
+# discard limit of the eMMC queue
+allow init sysfs_devices_block:file w_file_perms;

@@ -1,0 +1,4 @@
+# double tap to wake: the touchscreen's double tap gesture
+allow hal_power_default sysfs_touchpanel:dir search;
+allow hal_power_default sysfs_touchpanel:lnk_file read;
+allow hal_power_default sysfs_touchpanel:file rw_file_perms;

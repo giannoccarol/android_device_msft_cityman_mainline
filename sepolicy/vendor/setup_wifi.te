@@ -1,0 +1,6 @@
+allow setup_wifi vendor_toolbox_exec:file rx_file_perms;
+allow setup_wifi sysfs_net:dir search;
+allow setup_wifi mnt_vendor_file:dir search;
+allow setup_wifi persist_vendor_file:dir search;
+allow setup_wifi persist_vendor_file:file r_file_perms;
+allowxperm setup_wifi self:udp_socket ioctl { SIOCGIFFLAGS SIOCSIFFLAGS SIOCSIFHWADDR };
