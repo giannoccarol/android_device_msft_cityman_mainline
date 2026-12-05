@@ -1,0 +1,3 @@
+
+# qrtr registers its protocol family (needs CAP_NET_ADMIN in module init)
+allow dlkm_loader self:capability net_admin;

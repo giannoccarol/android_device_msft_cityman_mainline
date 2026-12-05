@@ -6,3 +6,5 @@ dontaudit kernel device:{ chr_file blk_file } { create setattr };
 allow kernel firmware_mnt_file:system firmware_load;
 dontaudit kernel device:dir remove_name;
 dontaudit kernel device:blk_file unlink;
+# module signature keyring lookups while vendor_modprobe loads modules
+allow kernel vendor_modprobe:key search;

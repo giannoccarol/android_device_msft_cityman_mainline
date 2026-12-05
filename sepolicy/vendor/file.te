@@ -10,3 +10,6 @@ type vendor_sysfs_wwan, fs_type, sysfs_type;
 type sysfs_touchpanel, fs_type, sysfs_type;
 type sysfs_irq, fs_type, sysfs_type;
 type proc_irq, fs_type, proc_type;
+
+# /proc/sys/kernel/firmware_config (the platform type needs a newer board API)
+type vendor_proc_firmware_config, fs_type, proc_type;

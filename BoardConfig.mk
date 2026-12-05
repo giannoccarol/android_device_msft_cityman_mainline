@@ -15,6 +15,9 @@ $(call soong_config_set,minigbm_upstream,platform,msm)
 # A/B
 AB_OTA_UPDATER := false
 
+# SELinux enforcing (the common bring-up flag would make it permissive)
+MAINLINE_COMMON_ANDROIDBOOT_PARAMS := $(filter-out androidboot.selinux=permissive,$(MAINLINE_COMMON_ANDROIDBOOT_PARAMS))
+
 # Boot parameters (no UART console: the phone has none, and printing to it
 # slows the boot down; the emulator adds its own)
 BOARD_KERNEL_CMDLINE := \

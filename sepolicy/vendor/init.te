@@ -3,3 +3,5 @@ allow init sysfs_devices_block:file w_file_perms;
 
 # persist is mounted on its own (relabelled) mount point
 allow init persist_vendor_file:dir mounton;
+# bootreceiver tracing instance is not present on this kernel
+dontaudit init debugfs_bootreceiver_tracing:dir write;

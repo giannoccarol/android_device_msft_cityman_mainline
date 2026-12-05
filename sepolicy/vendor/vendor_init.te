@@ -6,3 +6,5 @@ allow vendor_init gpu_device:chr_file getattr;
 
 # /metadata is a tmpfs (no metadata partition)
 allow vendor_init tmpfs:dir relabelfrom;
+
+allow vendor_init vendor_proc_firmware_config:file w_file_perms;
