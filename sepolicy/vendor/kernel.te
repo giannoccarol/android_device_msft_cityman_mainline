@@ -1,3 +1,8 @@
 # devtmpfs creates its nodes before ueventd labels them
 dontaudit kernel device:dir { write add_name create };
 dontaudit kernel device:{ chr_file blk_file } { create setattr };
+
+# remoteproc and Wi-Fi firmware from the modem partition
+allow kernel firmware_mnt_file:system firmware_load;
+dontaudit kernel device:dir remove_name;
+dontaudit kernel device:blk_file unlink;

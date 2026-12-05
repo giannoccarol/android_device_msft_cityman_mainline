@@ -1,0 +1,1 @@
+allow vendor_msm_drm_quirks kmsg_device:chr_file w_file_perms;

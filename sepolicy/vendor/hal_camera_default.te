@@ -9,3 +9,7 @@ allow hal_camera_default sysfs_leds:lnk_file r_file_perms;
 # the IPA module runs isolated in its own process
 domain_auto_trans(hal_camera_default, camss_ipa_proxy_exec, camss_ipa_proxy)
 add_service(hal_camera_default, hal_camera_service)
+
+# libcamera runs its IPA in a user namespace sandbox
+allow hal_camera_default self:user_namespace create;
+allow hal_camera_default self:cap_userns sys_admin;

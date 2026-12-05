@@ -31,7 +31,6 @@
 /(vendor|system/vendor)/bin/sns-reg                                               u:object_r:sns_reg_exec:s0
 /(vendor|system/vendor)/bin/sns-reg-generator                                     u:object_r:sns_reg_exec:s0
 /(vendor|system/vendor)/bin/acdbtool                                              u:object_r:acdbtool_exec:s0
-/(vendor|system/vendor)/bin/init\.mainline\.qcom\.start_remoteproc\.sh            u:object_r:vendor_start_remoteproc_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.thermal-service\.pixel           u:object_r:hal_thermal_default_exec:s0
 /(vendor|system/vendor)/bin/hw/vendor\.lineage\.touch-service\.oneplus2         u:object_r:hal_lineage_touch_default_exec:s0
 /(vendor|system/vendor)/bin/rebalance_interrupts-vendor                          u:object_r:rebalance_interrupts_vendor_exec:s0

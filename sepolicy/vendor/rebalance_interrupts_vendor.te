@@ -10,3 +10,5 @@ allow rebalance_interrupts_vendor proc_irq:file { rw_file_perms setattr };
 allow rebalance_interrupts_vendor sysfs_devices_system_cpu:dir r_dir_perms;
 allow rebalance_interrupts_vendor sysfs_devices_system_cpu:file r_file_perms;
 allow rebalance_interrupts_vendor self:capability { chown setuid setgid };
+
+dontaudit rebalance_interrupts_vendor self:capability dac_override;
