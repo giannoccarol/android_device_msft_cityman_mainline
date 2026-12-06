@@ -28,6 +28,8 @@ algorithms:
         bg: [ 64, 48 ]
         records: ov5648-640x480.bin
   - Agc:
+      # 60 Hz mains: lamps flicker at 120 Hz
+      flickerPeriod: 8333
       relativeLuminanceTarget: [ 0, 0.196, 100000, 0.196 ]
       # As stock: the exposure grows to 1/30 s, the gain to 8x at 1/30 s, then
       # the exposure to the stock maximum of 58.8 ms (1/17 s) when the frame
