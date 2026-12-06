@@ -189,7 +189,7 @@
             <case name="18"><ctl name="RX1 Digital Volume" val="102"/></case>
         </usecase>
     </stream>
-    <stream type="pcm" dir="out" card="0" device="0">
+    <stream type="pcm" dir="out" card="0" device="0" period_size="960" period_count="4">
         <enable path="pcm_on"/>
         <disable path="pcm_off"/>
     </stream>
