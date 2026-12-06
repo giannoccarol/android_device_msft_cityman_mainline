@@ -34,6 +34,8 @@ genfscon sysfs /devices/platform/soc@0/fc4cf000.spmi/spmi-0/0-02/fc4cf000.spmi:p
 genfscon sysfs /devices/virtual/thermal u:object_r:sysfs_thermal:s0
 # Notification LED (light HAL)
 genfscon sysfs /devices/platform/soc@0/fc4cf000.spmi/spmi-0/0-03/fc4cf000.spmi:pmic@3:pwm/leds u:object_r:sysfs_leds:s0
+# Capacitive key lights (light HAL)
+genfscon sysfs /devices/platform/key-lights/leds u:object_r:sysfs_leds:s0
 # USB device controller (USB gadget HAL)
 genfscon sysfs /devices/platform/soc@0/f92f8800.usb/f9200000.usb/udc u:object_r:sysfs_udc:s0
 # Camera sensors on CCI
