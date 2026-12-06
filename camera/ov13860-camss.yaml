@@ -62,6 +62,22 @@ algorithms:
         - ct: 6500   # D65
           ccm: [ 1.786404, -0.881635, 0.095231, -0.260771, 1.647863, -0.387092, -0.028249, -0.553731, 1.581980 ]
           offsets: [ 0, 0, 0 ]
+  # Adaptive Bayer filter and chroma suppression per gain region, from the
+  # stock chromatix (regions switch in the middle of each stock blend band)
+  - Denoise:
+      regions:
+        - gain: [ 0.0, 1.22 ]
+          records: ov13860-dn-0.bin
+        - gain: [ 1.22, 2.6 ]
+          records: ov13860-dn-1.bin
+        - gain: [ 2.6, 6.69 ]
+          records: ov13860-dn-2.bin
+        - gain: [ 6.69, 11.65 ]
+          records: ov13860-dn-3.bin
+        - gain: [ 11.65, 19.25 ]
+          records: ov13860-dn-4.bin
+        - gain: [ 19.25, 64.0 ]
+          records: ov13860-dn-5.bin
   - Af:
       infinity: 283
       macro: 536

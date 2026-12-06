@@ -65,3 +65,19 @@ algorithms:
         - ct: 6500   # D65
           ccm: [ 1.745000, -0.694100, -0.051000, -0.129300, 1.079700, 0.049500, 0.115900, -0.675900, 1.559900 ]
           offsets: [ 0, 0, 0 ]
+  # Adaptive Bayer filter and chroma suppression per gain region, from the
+  # stock chromatix (regions switch in the middle of each stock blend band)
+  - Denoise:
+      regions:
+        - gain: [ 0.0, 1.32 ]
+          records: ov5648-dn-0.bin
+        - gain: [ 1.32, 3.256 ]
+          records: ov5648-dn-1.bin
+        - gain: [ 3.256, 6.05 ]
+          records: ov5648-dn-2.bin
+        - gain: [ 6.05, 11.0 ]
+          records: ov5648-dn-3.bin
+        - gain: [ 11.0, 19.4 ]
+          records: ov5648-dn-4.bin
+        - gain: [ 19.4, 64.0 ]
+          records: ov5648-dn-5.bin

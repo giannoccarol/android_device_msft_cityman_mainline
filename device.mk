@@ -63,6 +63,18 @@ PRODUCT_PACKAGES += \
     libcamera_ipa_camss_ov5648-1280x960.bin \
     libcamera_ipa_camss_ov5648-1280x720.bin \
     libcamera_ipa_camss_ov5648-640x480.bin \
+    libcamera_ipa_camss_ov13860-dn-0.bin \
+    libcamera_ipa_camss_ov13860-dn-1.bin \
+    libcamera_ipa_camss_ov13860-dn-2.bin \
+    libcamera_ipa_camss_ov13860-dn-3.bin \
+    libcamera_ipa_camss_ov13860-dn-4.bin \
+    libcamera_ipa_camss_ov13860-dn-5.bin \
+    libcamera_ipa_camss_ov5648-dn-0.bin \
+    libcamera_ipa_camss_ov5648-dn-1.bin \
+    libcamera_ipa_camss_ov5648-dn-2.bin \
+    libcamera_ipa_camss_ov5648-dn-3.bin \
+    libcamera_ipa_camss_ov5648-dn-4.bin \
+    libcamera_ipa_camss_ov5648-dn-5.bin \
     ipa_softisp \
     libcamera_ipa_softisp_ov13860.yaml \
     libcamera_ipa_softisp_uncalibrated.yaml \
