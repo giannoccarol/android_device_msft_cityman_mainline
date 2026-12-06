@@ -61,3 +61,5 @@ genfscon sysfs /devices/platform/soc@0/fc4cf000.spmi/spmi-0/0-02/fc4cf000.spmi:p
 genfscon sysfs /devices/platform/soc@0/fc4cf000.spmi/spmi-0/0-00/fc4cf000.spmi:pmic@0:rtc@6000/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc@0/fc4cf000.spmi/spmi-0/0-00/fc4cf000.spmi:pmic@0:rtc@6000/rtc/rtc0/alarmtimer.0.auto/wakeup u:object_r:sysfs_wakeup:s0
 genfscon proc /sys/kernel/firmware_config u:object_r:vendor_proc_firmware_config:s0
+# Fingerprint sensor: the HAL turns idle touches into HOME through report_home
+genfscon sysfs /devices/platform/fingerprint/spi_master u:object_r:vendor_sysfs_fingerprint:s0
