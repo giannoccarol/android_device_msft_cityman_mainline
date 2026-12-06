@@ -46,6 +46,7 @@ $(call inherit-product, device/mainline/qcom-common/mainline_qcom-common.mk)
 # Camera
 PRODUCT_PACKAGES += \
     android.hardware.camera.flash.oneplus2.xml \
+    firmware_qcom_msm8994_cpp_firmware_v1_8_0.fw \
     firmware_rohm_bu63165-oneplus2.bin \
     camss_ipa_proxy \
     ipa_camss \
@@ -63,6 +64,8 @@ PRODUCT_PACKAGES += \
     libcamera_ipa_camss_ov5648-1280x960.bin \
     libcamera_ipa_camss_ov5648-1280x720.bin \
     libcamera_ipa_camss_ov5648-640x480.bin \
+    libcamera_ipa_camss_ov13860-cpp-wnr.bin \
+    libcamera_ipa_camss_ov5648-cpp-wnr.bin \
     libcamera_ipa_camss_ov13860-dn-0.bin \
     libcamera_ipa_camss_ov13860-dn-1.bin \
     libcamera_ipa_camss_ov13860-dn-2.bin \

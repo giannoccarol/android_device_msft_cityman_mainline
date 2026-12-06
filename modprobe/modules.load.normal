@@ -36,6 +36,7 @@ leds-qcom-lpg
 tri-state-key
 i2c-qcom-cci
 qcom-camss
+qcom-cpp
 at24
 bu63165
 ov13860

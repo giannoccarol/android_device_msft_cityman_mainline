@@ -49,3 +49,14 @@ prebuilt_firmware {
     filename: "bu63165-oneplus2.bin",
     vendor: true,
 }
+
+// MSM8994 camera post-processor (CPP) microcode from the stock firmware,
+// loaded by the qcom-cpp driver. Not redistributable; it stays in this
+// device tree only.
+prebuilt_firmware {
+    name: "firmware_qcom_msm8994_cpp_firmware_v1_8_0.fw",
+    src: "qcom/msm8994/cpp_firmware_v1_8_0.fw",
+    sub_dir: "qcom/msm8994",
+    filename: "cpp_firmware_v1_8_0.fw",
+    vendor: true,
+}

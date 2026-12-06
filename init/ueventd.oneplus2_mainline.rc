@@ -50,3 +50,6 @@ firmware_directories /vendor/firmware_mnt/image/ /odm/firmware/
 
 # Charging control (lineage health HAL)
 /sys/devices/platform/soc@0/fc4cf000.spmi/spmi-0/0-02/fc4cf000.spmi:pmic@2:charger@1000/power_supply/qcom-smbchg-usb charge_behaviour 0664 system system
+
+# Camera post processor (CPP noise reduction)
+/dev/qcom-cpp             0660   system     camera
