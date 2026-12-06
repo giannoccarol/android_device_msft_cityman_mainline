@@ -11,3 +11,6 @@ get_prop(call_audio, vendor_audio_call_prop)
 # the call's calibration, from acdb.rc
 allow call_audio vendor_data_file:dir search;
 allow call_audio vendor_data_file:file r_file_perms;
+
+# the subscription of the call, set by the radio HAL
+get_prop(call_audio, vendor_qmiril_prop)

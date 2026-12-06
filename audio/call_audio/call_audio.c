@@ -31,6 +31,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 #include <sys/ioctl.h>
 #include <sys/system_properties.h>
 #include <unistd.h>
@@ -46,6 +47,9 @@
 #define VOICE_WAIT_MS 10000
 #define DEVICE_PROPERTY "vendor.audio.call_device"
 #define DEVICE_POLL_MS 200
+#define VSID_PROPERTY "vendor.qmiril.call_vsid"
+/* the secondary subscription's voice system id (the radio HAL's NAS 0x7C) */
+#define SECONDARY_VSID "10DC1000"
 
 enum wait_result { WAIT_STOP, WAIT_CARD_GONE, WAIT_DEVICE };
 
@@ -162,6 +166,22 @@ static struct pcm* open_stream(unsigned int device, unsigned int flags) {
     return pcm;
 }
 
+/*
+ * The ADSP has one voice session per modem subscription: attach the call to
+ * the one of the SIM it is on, which the radio HAL names before it starts us.
+ */
+static void select_subscription(struct mixer* mixer) {
+    char vsid[PROP_VALUE_MAX] = "";
+    const char* sub;
+
+    __system_property_get(VSID_PROPERTY, vsid);
+    sub = strcasecmp(vsid, SECONDARY_VSID) ? "Primary" : "Secondary";
+    if (set_ctl(mixer, "Voice Subscription", sub))
+        ALOGE("Voice Subscription=%s failed", sub);
+    else
+        ALOGI("call on the %s subscription (voice system id %s)", sub, vsid[0] ? vsid : "unset");
+}
+
 static bool is_speaker(void) {
     char value[PROP_VALUE_MAX] = "";
 
@@ -231,6 +251,7 @@ int main(int argc, char** argv) {
         bool speaker = is_speaker();
         enum wait_result result;
 
+        select_subscription(mixer);
         apply(mixer, speaker ? "speaker-on" : "on");
         rx = open_stream(device, PCM_OUT);
         tx = open_stream(device, PCM_IN);
