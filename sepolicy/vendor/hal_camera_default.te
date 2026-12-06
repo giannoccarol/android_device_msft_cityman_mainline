@@ -16,3 +16,8 @@ allow hal_camera_default self:cap_userns sys_admin;
 
 # optional ro.camera.{req,res}.fmq.size are unset here: defaults apply
 dontaudit hal_camera_default default_prop:file read;
+
+# Android 17+ platform policy no longer makes camera HALs graphics allocator
+# clients; libui needs the allocator to find the stable-C mapper.
+hal_client_domain(hal_camera_default, hal_graphics_allocator)
+get_prop(hal_camera_default, vendor_minigbm_prop)
