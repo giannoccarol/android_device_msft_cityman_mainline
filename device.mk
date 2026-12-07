@@ -10,6 +10,14 @@ TARGET_QCOM_SOC := msm8994
 TARGET_INITIAL_BRINGUP := true
 TARGET_GRAPHICS := mesa
 TARGET_GRAPHICS_VULKAN := none
+# GNSS: the modem's GNSS engine through QMI LOC
+PRODUCT_PACKAGES += \
+    android.hardware.gnss-service.oneplus2 \
+    gps_debug.conf.oneplus2
+
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.location.gps.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.location.gps.xml
+
 # Sensors: the ADSP sensor core with this device's own HAL (see Sensors below)
 TARGET_SENSORS_HAL := none
 # The real battery: the bring-up default is the Cuttlefish fake (85%, on AC)
