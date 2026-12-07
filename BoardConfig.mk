@@ -35,6 +35,10 @@ BOARD_KERNEL_CMDLINE := \
 TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
 
+# Graphics: the Adreno 4xx Vulkan driver (fd4vk) as vulkan.freedreno, in
+# place of turnip (Adreno 6xx and newer)
+BOARD_MESA3D_MESON_ARGS += -Dfreedreno-vk-a4xx=true
+
 # Kernel: Android4Lumia950's MSM8994 mainline tree with the OnePlus 2
 TARGET_KERNEL_SOURCE := kernel/oneplus/msm8994-mainline
 TARGET_KERNEL_CONFIG := defconfig
