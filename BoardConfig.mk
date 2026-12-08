@@ -29,7 +29,8 @@ BOARD_KERNEL_CMDLINE := \
     $(MAINLINE_QCOM_SOC_ANDROIDBOOT_PARAMS) \
     androidboot.hardware=oneplus2_mainline \
     androidboot.verifiedbootstate=orange \
-    console=tty0
+    console=tty0 \
+    sysctl.vm.max_map_count=1048576
 
 # Filesystem
 TARGET_USERIMAGES_USE_EXT4 := true
