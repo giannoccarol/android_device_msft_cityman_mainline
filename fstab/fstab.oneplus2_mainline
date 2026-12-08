@@ -18,4 +18,4 @@ vendor                      /vendor   ext4  ro,barrier=1  wait,logical,first_sta
 
 /dev/block/by-name/modem    /vendor/firmware_mnt vfat ro,context=u:object_r:firmware_mnt_file:s0,shortname=lower,uid=1000,gid=1000,dmask=222,fmask=333 wait
 
-/dev/block/zram0            none      swap  defaults  zramsize=50%
+/dev/block/zram0            none      swap  defaults  zramsize=75%
