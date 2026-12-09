@@ -37,6 +37,9 @@ on post-fs
     chmod 0644 /mnt/vendor/persist/.bt_nv.bin
 
     exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor/lib/modules --all=/vendor/etc/modules.load.normal
+    # Not in the list: the early loader would load it in charger mode too,
+    # where its board file (on the modem partition) is not mounted
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor/lib/modules ath10k_pci
     # The keymaster TrustZone app, which the keymaster and gatekeeper HAL
     # modules attach to once this is set
     wait /dev/qseecom 5
