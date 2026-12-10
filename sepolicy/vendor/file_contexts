@@ -25,6 +25,7 @@
 /(vendor|system/vendor)/bin/hw/android\.hardware\.vibrator-service\.oneplus2      u:object_r:hal_vibrator_default_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.gatekeeper@1\.0-service\.oneplus2 u:object_r:hal_gatekeeper_default_exec:s0
 /(vendor|system/vendor)/bin/oneplus2_call_audio                                   u:object_r:call_audio_exec:s0
+/(vendor|system/vendor)/bin/oneplus2_thermald                                    u:object_r:oneplus2_thermald_exec:s0
 /(vendor|system/vendor)/bin/oneplus2_setup_wifi                                   u:object_r:setup_wifi_exec:s0
 /(vendor|system/vendor)/bin/oneplus2_set_bdaddr                                   u:object_r:set_bdaddr_exec:s0
 /(vendor|system/vendor)/bin/qsee_listeners                                        u:object_r:tee_exec:s0

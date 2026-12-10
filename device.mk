@@ -137,6 +137,7 @@ PRODUCT_PACKAGES += \
     init.recovery.oneplus2_mainline.rc \
     oneplus2_set_bdaddr \
     oneplus2_setup_wifi \
+    oneplus2_thermald \
     ueventd.oneplus2_mainline.rc \
     zram.rc
 

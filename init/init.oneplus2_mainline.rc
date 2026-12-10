@@ -57,6 +57,14 @@ service vendor.qseecom_loader /vendor/bin/qseecom_loader kmota
     oneshot
     disabled
 
+# CPU thermal limits (frequency steps, A57/A53 hotplug) the mainline kernel
+# lacks; also in charger mode, which can go on to a full boot
+service vendor.thermald /vendor/bin/oneplus2_thermald
+    class core
+    user root
+    group root
+    seclabel u:r:oneplus2_thermald:s0
+
 # Wi-Fi: the address of the phone, once the driver has created wlan0
 service vendor.setup_wifi /vendor/bin/oneplus2_setup_wifi
     user root
