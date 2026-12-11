@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- OnePlus 2 (MSM8994) on a mainline kernel, LineageOS 23.2 -->
+<manifest>
+  <remote name="op2gh" fetch="https://github.com/" />
+  <remote name="op2gl" fetch="https://gitlab.com/" />
+
+  <!-- Device, firmware and kernel -->
+  <project path="device/oneplus/oneplus2_mainline" name="msm8994-mainline/android_device_oneplus_oneplus2_mainline" remote="op2gh" revision="lineage-23.2" />
+  <project path="vendor/oneplus/oneplus2_mainline" name="msm8994-mainline/android_vendor_oneplus_oneplus2_mainline" remote="op2gh" revision="master" />
+  <project path="kernel/oneplus/msm8994-mainline" name="msm8994-mainline/linux" remote="op2gh" revision="perf" />
+
+  <!-- LineageOS mainline common trees -->
+  <project path="device/mainline/common" name="LineageOS/android_device_mainline_common" remote="github" revision="lineage-23.2" />
+  <project path="device/mainline/qcom-common" name="msm8994-mainline/android_device_mainline_qcom-common" remote="op2gh" revision="oneplus2" />
+  <project path="hardware/mainline/common" name="LineageOS/android_hardware_mainline_common" remote="github" revision="lineage-23.2" />
+  <project path="hardware/mainline/qcom" name="LineageOS/android_hardware_mainline_qcom" remote="github" revision="lineage-23.2" />
+  <project path="kernel/mainline/configs" name="LineageOS/android_kernel_mainline_configs" remote="github" revision="lineage-23.2" />
+  <project path="hardware/sony/timekeep" name="LineageOS/android_hardware_sony_timekeep" remote="github" revision="lineage-23.2" />
+  <project path="external/drm_hwcomposer-upstream" name="LineageOS/android_external_drm_hwcomposer-upstream" remote="github" revision="lineage-23.2" />
+  <project path="external/linux-firmware-mainline" name="LineageOS/android_external_linux-firmware-mainline" remote="github" revision="lineage-23.2" />
+  <project path="external/libdisplay-info-upstream" name="LineageOS/android_external_libdisplay-info-upstream" remote="github" revision="lineage-23.2" />
+  <project path="prebuilts/mesa-build-dep" name="LineageOS/android_prebuilts_mesa-build-dep" remote="github" revision="lineage-23.2" />
+  <project path="hardware/intel/sensors-iio" name="LineageOS/android_hardware_intel_sensors-iio" remote="github" revision="lineage-23.2" />
+
+  <!-- Bootloader, graphics, camera, audio and media -->
+  <project path="external/lk2nd" name="msm8994-mainline/android_external_lk2nd" remote="op2gh" revision="oneplus2" />
+  <project path="external/mesa" name="msm8994-mainline/android_external_mesa" remote="op2gh" revision="gles-a4xx" />
+  <project path="external/minigbm-upstream" name="msm8994-mainline/android_external_minigbm-upstream" remote="op2gh" revision="oneplus2" />
+  <project path="external/tinyhal" name="msm8994-mainline/android_external_tinyhal" remote="op2gh" revision="op2-stereo-speaker" />
+  <remove-project name="platform/external/libcamera" />
+  <project path="external/libcamera" name="msm8994-mainline/android_external_libcamera" remote="op2gh" revision="op2-camera" />
+  <remove-project name="LineageOS/android_external_v4l2_codec2" />
+  <project path="external/v4l2_codec2" name="msm8994-mainline/android_external_v4l2_codec2" remote="op2gh" revision="oneplus2" groups="pdk" />
+  <remove-project name="LineageOS/android_frameworks_av" />
+  <project path="frameworks/av" name="msm8994-mainline/android_frameworks_av" remote="op2gh" revision="oneplus2" groups="pdk,sysui-studio" />
+  <remove-project name="LineageOS/android_hardware_lineage_interfaces" />
+  <project path="hardware/lineage/interfaces" name="msm8994-mainline/android_hardware_lineage_interfaces" remote="op2gh" revision="oneplus2" />
+
+  <!-- Reference device -->
+  <project path="device/xiaomi/mi89xx-mainline" name="LineageOS/android_device_xiaomi_mi89xx-mainline" remote="github" revision="lineage-23.2" />
+
+  <!-- Sensor registry server for the ADSP sensor core -->
+  <project path="external/sns-reg" name="msm8996-mainline/sns-reg" remote="op2gl" revision="master" />
+
+  <!-- QMI radio HAL dependencies -->
+  <project path="external/glib" name="me-cafebabe-aosp-mainline/android_external_glib" remote="op2gh" revision="main" />
+  <project path="external/libqmi" name="me-cafebabe-aosp-mainline/android_external_libqmi" remote="op2gh" revision="main" />
+  <project path="external/libqrtr-glib" name="me-cafebabe-aosp-mainline/android_external_libqrtr-glib" remote="op2gh" revision="main" />
+
+  <!-- IMS: AOSP Android 17 IMS stack on Android 16 -->
+  <remove-project name="LineageOS/android_frameworks_opt_telephony" />
+  <project path="frameworks/opt/telephony" name="msm8994-mainline/android_frameworks_opt_telephony" remote="op2gh" revision="op2-a16" groups="pdk,sysui-studio" />
+  <remove-project name="platform/packages/modules/ImsMedia" />
+  <project path="packages/modules/ImsMedia" name="msm8994-mainline/android_packages_modules_ImsMedia" remote="op2gh" revision="op2-a16" />
+  <project path="packages/modules/ImsStack" name="msm8994-mainline/android_packages_modules_ImsStack" remote="op2gh" revision="op2-a16" />
+</manifest>
