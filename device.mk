@@ -281,6 +281,10 @@ PRODUCT_PACKAGES += \
     acdb.rc \
     acdbtool
 
+# Stereo speakers settings (Settings > Sound)
+PRODUCT_PACKAGES += \
+    OnePlus2Parts
+
 # Scoped Storage
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 
