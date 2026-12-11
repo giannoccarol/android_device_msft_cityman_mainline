@@ -8,18 +8,12 @@ DEVICE_PATH := device/oneplus/oneplus2_mainline
 # Inherit from mainline/qcom-common
 include device/mainline/qcom-common/BoardConfigMainlineQcomCommon.mk
 
-# Graphics allocator: minigbm for msm only (initial bring-up enables every
-# platform, whose Intel backend does not build for arm64)
+# Graphics allocator: minigbm for msm only (the Intel backend does not
+# build for arm64)
 $(call soong_config_set,minigbm_upstream,platform,msm)
 
 # A/B
 AB_OTA_UPDATER := false
-
-# SELinux enforcing (the common bring-up flag would make it permissive)
-MAINLINE_COMMON_ANDROIDBOOT_PARAMS := $(filter-out androidboot.selinux=permissive,$(MAINLINE_COMMON_ANDROIDBOOT_PARAMS))
-# Only the eMMC (MAINLINE_QCOM_SOC_ANDROIDBOOT_PARAMS names it): ueventd takes the
-# first androidboot.boot_devices, and stock ueventd does not know "any"
-MAINLINE_COMMON_ANDROIDBOOT_PARAMS := $(filter-out androidboot.boot_devices=any,$(MAINLINE_COMMON_ANDROIDBOOT_PARAMS))
 
 # Boot parameters (no UART console: the phone has none, and printing to it
 # slows the boot down; the emulator adds its own)
@@ -30,6 +24,7 @@ BOARD_KERNEL_CMDLINE := \
     androidboot.hardware=oneplus2_mainline \
     androidboot.verifiedbootstate=orange \
     console=tty0 \
+    panic=-1 \
     sysctl.vm.max_map_count=1048576 \
     sysctl.kernel.panic_on_rcu_stall=1
 

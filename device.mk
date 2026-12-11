@@ -7,7 +7,6 @@ DEVICE_PATH := device/oneplus/oneplus2_mainline
 
 # Inherit options from mainline/qcom-common
 TARGET_QCOM_SOC := msm8994
-TARGET_INITIAL_BRINGUP := true
 TARGET_GRAPHICS := mesa
 # GNSS: the modem's GNSS engine through QMI LOC
 PRODUCT_PACKAGES += \
@@ -19,7 +18,7 @@ PRODUCT_COPY_FILES += \
 
 # Sensors: the ADSP sensor core with this device's own HAL (see Sensors below)
 TARGET_SENSORS_HAL := none
-# The real battery: the bring-up default is the Cuttlefish fake (85%, on AC)
+# Health: AIDL health HAL reading the real battery
 TARGET_HEALTH_HAL := default-aidl
 TARGET_SUPPORTS_SUSPEND := true
 # Audio: tinyhal with a 64-bit HAL service, installed here for arm64 only
@@ -39,8 +38,7 @@ TARGET_CAMERA_PROVIDER_HAL := libcamera
 TARGET_PROVIDES_MEDIA_PROFILES := true
 # Security: keymaster, gatekeeper and fingerprint run as TrustZone apps
 TARGET_SUPPORTS_HARDWARE_BACKED_SECURITY := true
-# Display: drm_hwcomposer on atomic KMS.  The bring-up default, drmfb-composer,
-# blocks SurfaceFlinger in every present until the GPU and the last flip are done
+# Display: drm_hwcomposer on atomic KMS
 TARGET_GRAPHICS_COMPOSER_HAL := drm_hwcomposer
 # Power: libperfmgr power HAL (boosts on touch and app launch, CPU limits in
 # low power and sustained performance modes; stock used Qualcomm's perfd)
