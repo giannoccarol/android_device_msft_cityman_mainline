@@ -362,8 +362,3 @@ $(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,tru
 $(call soong_config_set_bool,lineage_health,charging_control_supports_toggle,true)
 $(call soong_config_set_bool,lineage_health,charging_control_supports_deadline,false)
 $(call soong_config_set_bool,lineage_health,charging_control_supports_limit,false)
-
-# memfd instead of ashmem (no /dev/ashmem in the mainline kernel); set by
-# init from the system build.prop, vendor_init may not set it
-PRODUCT_SYSTEM_PROPERTIES += \
-    sys.use_memfd=true
