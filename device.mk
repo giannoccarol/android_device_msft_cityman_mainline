@@ -39,6 +39,16 @@ TARGET_BOOTANIMATION_HALF_RES := true
 # Dalvik heap
 $(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
 
+# Firmware (prebuilt/firmware: linux-firmware, not kept in git). ath10k is built
+# in and asks for its files before /vendor is mounted, so they go in the
+# ramdisk; board.bin is the calibration of the Lumia's module. Bluetooth asks
+# when the HAL opens the controller.
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/prebuilt/firmware/ath10k/QCA6174/hw3.0/firmware-6.bin:$(TARGET_COPY_OUT_RAMDISK)/lib/firmware/ath10k/QCA6174/hw3.0/firmware-6.bin \
+    vendor/msft/cityman/proprietary/vendor/firmware/bdwlan30.bin:$(TARGET_COPY_OUT_RAMDISK)/lib/firmware/ath10k/QCA6174/hw3.0/board.bin \
+    $(DEVICE_PATH)/prebuilt/firmware/qca/nvm_00440302.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/qca/nvm_00440302.bin \
+    $(DEVICE_PATH)/prebuilt/firmware/qca/rampatch_00440302.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/qca/rampatch_00440302.bin
+
 # HIDL
 PRODUCT_PACKAGES += \
     vndservicemanager
