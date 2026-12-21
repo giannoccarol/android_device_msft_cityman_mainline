@@ -16,3 +16,14 @@ on fs
 on late-fs
     # Mount RW partitions which need run fsck
     mount_all --late
+
+# Bring-up only: a boot that hangs without USB restarts by itself
+service vendor.cityman_bootguard /vendor/bin/cityman_bootguard.sh
+    user root
+    group root system
+    seclabel u:r:su:s0
+    oneshot
+    disabled
+
+on fs && property:ro.debuggable=1
+    start vendor.cityman_bootguard

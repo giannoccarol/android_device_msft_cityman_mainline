@@ -15,3 +15,10 @@ prebuilt_etc {
     src: "ueventd.cityman_mainline.rc",
     vendor: true,
 }
+
+sh_binary {
+    name: "cityman_bootguard",
+    src: "cityman_bootguard.sh",
+    filename: "cityman_bootguard.sh",
+    vendor: true,
+}

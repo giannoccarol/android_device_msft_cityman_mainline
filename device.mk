@@ -55,6 +55,7 @@ PRODUCT_PACKAGES += \
 
 # Init
 PRODUCT_PACKAGES += \
+    cityman_bootguard \
     fstab.cityman_mainline \
     fstab.cityman_mainline.ramdisk \
     init.cityman_mainline.rc \
