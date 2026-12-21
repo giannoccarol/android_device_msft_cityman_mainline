@@ -1,4 +1,0 @@
-service vendor.gnss-qmi /vendor/bin/hw/android.hardware.gnss-service.oneplus2
-    class hal
-    user gps
-    group gps system

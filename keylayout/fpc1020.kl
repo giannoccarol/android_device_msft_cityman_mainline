@@ -1,5 +1,0 @@
-# SPDX-FileCopyrightText: The LineageOS Project
-# SPDX-License-Identifier: Apache-2.0
-
-# Fingerprint sensor: a touch while it is idle is the home button
-key 102   HOME

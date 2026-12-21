@@ -1,9 +1,0 @@
-# Storage for TrustZone apps (the fingerprint app keeps its templates through it)
-service vendor.qsee_listeners /vendor/bin/qsee_listeners
-    class core
-    user system
-    group system drmrpc
-    disabled
-
-on post-fs-data
-    start vendor.qsee_listeners

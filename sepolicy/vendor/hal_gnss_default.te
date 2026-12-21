@@ -1,2 +1,0 @@
-# The QMI LOC GNSS HAL: the modem GNSS engine over QRTR
-allow hal_gnss_default self:qipcrtr_socket create_socket_perms_no_ioctl;

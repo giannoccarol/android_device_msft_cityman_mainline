@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="stereo_speaker_settings_title">Stereo speakers</string>
-    <string name="stereo_speaker_summary">Use the earpiece as a second speaker for stereo sound</string>
-    <string name="stereo_speaker_enable_title">Use stereo speakers</string>
-    <string name="stereo_speaker_gain_title">Earpiece boost</string>
-    <string name="stereo_speaker_gain_footer">A higher boost is louder but can distort loud audio</string>
-    <string name="stereo_speaker_gain_off">Off</string>
-</resources>

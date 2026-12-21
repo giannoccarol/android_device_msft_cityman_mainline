@@ -1,3 +1,0 @@
-# charging control: charge_behaviour of the charger
-r_dir_file(hal_lineage_health_default, sysfs_batteryinfo)
-allow hal_lineage_health_default sysfs_batteryinfo:file w_file_perms;

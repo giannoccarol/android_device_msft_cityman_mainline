@@ -1,4 +1,0 @@
-service vendor.vibrator-oneplus2 /vendor/bin/hw/android.hardware.vibrator-service.oneplus2
-    class hal
-    user system
-    group system input

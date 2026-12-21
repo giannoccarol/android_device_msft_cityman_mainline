@@ -4,8 +4,8 @@
 //
 
 prebuilt_etc {
-    name: "fstab.oneplus2_mainline",
-    src: "fstab.oneplus2_mainline",
+    name: "fstab.cityman_mainline",
+    src: "fstab.cityman_mainline",
     vendor: true,
     ramdisk_available: true,
 }

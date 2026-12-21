@@ -1,4 +1,0 @@
-# gestures and the capacitive keys
-allow hal_lineage_touch_default sysfs_touchpanel:dir search;
-allow hal_lineage_touch_default sysfs_touchpanel:lnk_file read;
-allow hal_lineage_touch_default sysfs_touchpanel:file rw_file_perms;

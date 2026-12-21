@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- SPDX-License-Identifier: Apache-2.0 -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="org.lineageos.oneplus2.keyhandler"
-    android:sharedUserId="android.uid.system">
-
-    <application android:label="OnePlus2KeyHandler" />
-</manifest>

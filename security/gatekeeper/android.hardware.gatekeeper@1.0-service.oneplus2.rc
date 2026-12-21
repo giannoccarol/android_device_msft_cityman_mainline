@@ -1,8 +1,0 @@
-service vendor.gatekeeper-1-0 /vendor/bin/hw/android.hardware.gatekeeper@1.0-service.oneplus2
-    interface android.hardware.gatekeeper@1.0::IGatekeeper default
-    class hal
-    user system
-    group system drmrpc
-
-on post-fs-data
-    mkdir /data/vendor/gatekeeper 0700 system system

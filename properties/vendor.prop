@@ -5,22 +5,5 @@ persist.sys.zram_enabled=1
 # mangled opcodes, which the stack treats as fatal
 bluetooth.core.le.vendor_capabilities.enabled=false
 
-# Modem: rmtfs, pd-mapper and tqftpserv from mainline/qcom-common. rmtfs
-# starts and stops the modem itself (-s), so start_all_remoteproc leaves it
-ro.vendor.qcom.soc.enable_modem_services=1
-vendor.remoteproc.fc880000_remoteproc.ignore=1
-
-# Telephony: LTE/GSM/WCDMA
-ro.telephony.default_network=9
-
-# SurfaceFlinger: start composition 20 ms before present
-debug.sf.use_phase_offsets_as_durations=1
-debug.sf.late.app.duration=27000000
-debug.sf.late.sf.duration=20000000
-debug.sf.early.app.duration=27000000
-debug.sf.early.sf.duration=20000000
-debug.sf.earlyGl.app.duration=27000000
-debug.sf.earlyGl.sf.duration=20000000
-
-# Dual SIM dual standby: the modem runs both subscriptions
-persist.radio.multisim.config=dsds
+# Modem: not started yet
+ro.vendor.qcom.soc.enable_modem_services=0

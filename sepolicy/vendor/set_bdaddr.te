@@ -1,2 +1,0 @@
-allow set_bdaddr persist_vendor_file:dir search;
-allow set_bdaddr persist_vendor_file:file r_file_perms;

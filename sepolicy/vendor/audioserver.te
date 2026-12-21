@@ -1,3 +1,0 @@
-
-# platform audio libraries probe vendor.* properties that are unset here
-dontaudit audioserver vendor_default_prop:file read;

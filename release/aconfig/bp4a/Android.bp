@@ -1,6 +1,0 @@
-aconfig_value_set {
-    name: "aconfig_value_set-oneplus2_mainline-bp4a",
-    srcs: [
-        "*/Android.bp",
-    ],
-}
