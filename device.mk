@@ -54,6 +54,11 @@ PRODUCT_PACKAGES += \
 # Kernel: built apart (kernels/k6/build.sh, VARIANT=android), DTB appended
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 
+# Page size: the kernel uses 4 KB pages. Same values as device/msft/cityman, see
+# TARGET_CPU_VARIANT
+PRODUCT_MAX_PAGE_SIZE_SUPPORTED := 4096
+PRODUCT_NO_BIONIC_PAGE_SIZE_MACRO := false
+
 # Permissions
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.touchscreen.multitouch.jazzhand.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.touchscreen.multitouch.jazzhand.xml

@@ -14,6 +14,10 @@ $(call soong_config_set,minigbm_upstream,platform,msm)
 # A/B
 AB_OTA_UPDATER := false
 
+# Architecture: same CPU variant as device/msft/cityman, so both products share
+# their native objects when they are built in one tree
+TARGET_CPU_VARIANT := cortex-a53
+
 # Boot parameters. binder.impl=c overrides the common tree: this kernel is
 # built without Rust. No UART on the phone.
 BOARD_KERNEL_CMDLINE := \
