@@ -22,6 +22,9 @@ TARGET_SENSORS_HAL := none
 TARGET_HAS_VIBRATOR := false
 TARGET_SUPPORTS_SUSPEND := false
 TARGET_USES_TIMEKEEP := false
+# Power: libperfmgr power HAL (boosts on touch and app launch, CPU limits in low
+# power and sustained performance modes)
+TARGET_POWER_HAL := perfmgr-lineage
 include device/mainline/qcom-common/optional/options.mk
 
 # Inherit from mainline/qcom-common
@@ -48,6 +51,16 @@ PRODUCT_COPY_FILES += \
     vendor/msft/cityman/proprietary/vendor/firmware/bdwlan30.bin:$(TARGET_COPY_OUT_RAMDISK)/lib/firmware/ath10k/QCA6174/hw3.0/board.bin \
     $(DEVICE_PATH)/prebuilt/firmware/qca/nvm_00440302.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/qca/nvm_00440302.bin \
     $(DEVICE_PATH)/prebuilt/firmware/qca/rampatch_00440302.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/qca/rampatch_00440302.bin
+
+# Overlays
+DEVICE_PACKAGE_OVERLAYS += \
+    $(DEVICE_PATH)/overlays/overlay
+
+# IRQ balancing: device interrupts spread over the Cortex-A53 cores
+PRODUCT_PACKAGES += \
+    rebalance_interrupts-vendor
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/init/rebalance_interrupts-vendor.cityman.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/rebalance_interrupts-vendor.cityman.rc
 
 # HIDL
 PRODUCT_PACKAGES += \

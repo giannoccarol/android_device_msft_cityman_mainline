@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Whether a software navigation bar should be shown. -->
+    <bool name="config_showNavigationBar">true</bool>
+
+    <!-- Cached processes kept alive with 3 GB of RAM -->
+    <integer name="config_customizedMaxCachedProcesses">32</integer>
+
+    <!-- Scrolling text without faded edges: each edge costs a framebuffer copy per frame -->
+    <bool name="config_ui_enableFadingMarquee">false</bool>
+
+    <!-- Screen brightness, 1 to 255 -->
+    <integer name="config_screenBrightnessDim">5</integer>
+    <integer name="config_screenBrightnessSettingDefault">78</integer>
+    <integer name="config_screenBrightnessSettingMinimum">1</integer>
+</resources>
