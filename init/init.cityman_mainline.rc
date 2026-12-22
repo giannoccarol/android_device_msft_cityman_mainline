@@ -17,6 +17,11 @@ on late-fs
     # Mount RW partitions which need run fsck
     mount_all --late
 
+on early-boot
+    # The composer sets the brightness of the panel
+    chown system system /sys/class/backlight/fd998000.dsi.0/bl_power
+    chown system system /sys/class/backlight/fd998000.dsi.0/brightness
+
 on post-fs-data
     # Magnetometer and gyroscope calibration, found by the sensors HAL itself
     mkdir /data/vendor/sensors 0770 system system
