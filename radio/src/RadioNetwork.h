@@ -42,12 +42,15 @@ class RadioNetwork : public ::android::hardware::radio::minimal::RadioNetwork {
         uint32_t cid = 0;
         uint16_t lac = 0, tac = 0;
         bool imsVoice = false; /* LTE: IMS voice over PS supported (VoPS) */
+        bool limited = false;  /* camped without registration: emergency calls only */
     };
     Serving queryServing();
+    void queryLimited(Serving& s);
     ::aidl::android::hardware::radio::network::RegStateResult toRegState(const Serving& s,
                                                                         bool data);
     ::aidl::android::hardware::radio::network::SignalStrength querySignal();
 
+    std::string mLastServing; /* last state logged, only touched from mExec */
     SerialExecutor mExec{"qmiril-net"};
 };
 

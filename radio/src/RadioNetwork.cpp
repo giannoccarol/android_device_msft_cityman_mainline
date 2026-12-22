@@ -87,6 +87,34 @@ void RadioNetwork::setupIndications() {
     indicate()->networkStateChanged(RadioIndicationType::UNSOLICITED);
 }
 
+/* Not registered: does the modem camp on a cell that takes emergency calls? */
+void RadioNetwork::queryLimited(Serving& s) {
+    g_autoptr(GError) err = nullptr;
+    auto info = QMI_SYNC(nas, get_system_info, nas(), nullptr, &err);
+    if (!info) return;
+    auto isLimited = [](QmiNasServiceStatus v) {
+        return v == QMI_NAS_SERVICE_STATUS_LIMITED || v == QMI_NAS_SERVICE_STATUS_LIMITED_REGIONAL;
+    };
+    QmiNasServiceStatus status, trueStatus;
+    gboolean preferred;
+    if (qmi_message_nas_get_system_info_output_get_lte_service_status(info.get(), &status, &trueStatus,
+                                                                      &preferred, nullptr) &&
+        isLimited(status)) {
+        s.limited = true;
+        s.rat = QMI_NAS_RADIO_INTERFACE_LTE;
+    } else if (qmi_message_nas_get_system_info_output_get_wcdma_service_status(
+                       info.get(), &status, &trueStatus, &preferred, nullptr) &&
+               isLimited(status)) {
+        s.limited = true;
+        s.rat = QMI_NAS_RADIO_INTERFACE_UMTS;
+    } else if (qmi_message_nas_get_system_info_output_get_gsm_service_status(
+                       info.get(), &status, &trueStatus, &preferred, nullptr) &&
+               isLimited(status)) {
+        s.limited = true;
+        s.rat = QMI_NAS_RADIO_INTERFACE_GSM;
+    }
+}
+
 RadioNetwork::Serving RadioNetwork::queryServing() {
     Serving s;
     g_autoptr(GError) err = nullptr;
@@ -136,6 +164,15 @@ RadioNetwork::Serving RadioNetwork::queryServing() {
                                                                                  nullptr))
             s.imsVoice = vops;
     }
+    if (s.reg != QMI_NAS_REGISTRATION_STATE_REGISTERED) queryLimited(s);
+
+    auto state = std::format("registration {} cs {} ps {} rat {}{}", static_cast<int>(s.reg),
+                             static_cast<int>(s.cs), static_cast<int>(s.ps),
+                             static_cast<int>(s.rat), s.limited ? ", emergency only" : "");
+    if (state != mLastServing) {
+        LOG(INFO) << "slot " << sub() + 1 << " " << state;
+        mLastServing = state;
+    }
     return s;
 }
 
@@ -148,16 +185,18 @@ aidl::RegStateResult RadioNetwork::toRegState(const Serving& s, bool data) {
             r.regState = s.roaming ? aidl::RegState::REG_ROAMING : aidl::RegState::REG_HOME;
             break;
         case QMI_NAS_REGISTRATION_STATE_NOT_REGISTERED_SEARCHING:
-            r.regState = aidl::RegState::NOT_REG_MT_SEARCHING_OP;
+            r.regState = s.limited ? aidl::RegState::NOT_REG_MT_SEARCHING_OP_EM
+                                   : aidl::RegState::NOT_REG_MT_SEARCHING_OP;
             break;
         case QMI_NAS_REGISTRATION_STATE_REGISTRATION_DENIED:
-            r.regState = aidl::RegState::REG_DENIED;
+            r.regState = s.limited ? aidl::RegState::REG_DENIED_EM : aidl::RegState::REG_DENIED;
             break;
         case QMI_NAS_REGISTRATION_STATE_NOT_REGISTERED:
-            r.regState = aidl::RegState::NOT_REG_MT_NOT_SEARCHING_OP;
+            r.regState = s.limited ? aidl::RegState::NOT_REG_MT_NOT_SEARCHING_OP_EM
+                                   : aidl::RegState::NOT_REG_MT_NOT_SEARCHING_OP;
             break;
         default:
-            r.regState = aidl::RegState::UNKNOWN;
+            r.regState = s.limited ? aidl::RegState::UNKNOWN_EM : aidl::RegState::UNKNOWN;
     }
     /* Domain specific: not attached to the PS/CS domain -> not registered there */
     auto attach = data ? s.ps : s.cs;
