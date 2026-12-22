@@ -23,7 +23,8 @@ TARGET_AUDIO_HAL := tinyhal-64
 TARGET_AUDIO_HAL_TYPE := hidl
 TARGET_AUDIO_POLICY := common-handheld-7.0
 TARGET_SENSORS_HAL := none
-TARGET_HAS_VIBRATOR := false
+# Vibrator: the PMI8994 haptics, with davigamer987's HAL (see Vibrator below)
+TARGET_VIBRATOR_HAL := pmi8994
 TARGET_SUPPORTS_SUSPEND := false
 TARGET_USES_TIMEKEEP := false
 # Power: libperfmgr power HAL (boosts on touch and app launch, CPU limits in low
@@ -160,3 +161,10 @@ PRODUCT_BUILD_SUPER_PARTITION := true
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(DEVICE_PATH)
+
+# Vibrator
+PRODUCT_PACKAGES += \
+    android.hardware.vibrator-service.pmi8994
+
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/vibrator/haptic_feedback_customization.xml:$(TARGET_COPY_OUT_VENDOR)/etc/haptic_feedback_customization.xml

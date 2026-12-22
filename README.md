@@ -33,7 +33,8 @@ This tree is mostly the work of others:
   changes to Mesa for the Adreno 4xx (`gles-a4xx`), qcom-common, minigbm,
   v4l2_codec2, tinyhal and the LineageOS interfaces used by the build. The
   audio of this tree is also theirs: the sound drivers of the WCD9330 and the
-  MSM8994, `acdbtool` and the layout of the audio routes.
+  MSM8994, `acdbtool` and the layout of the audio routes. So is the vibration:
+  the PMI8994 haptics driver and the HAL in `vibrator`.
 - **LineageOS Mainline**: Yumi Yukimura (0xCAFEBABE), Aaron Kling, Sebastiano
   Barezzi, Azkali Manad, Oliver Scott and the other authors of
   [common](https://github.com/LineageOS/android_device_mainline_common),
