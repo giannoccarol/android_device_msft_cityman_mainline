@@ -154,5 +154,5 @@
         <enable path="pcm_on"/>
         <disable path="pcm_off"/>
     </stream>
-    <stream type="pcm" dir="in" card="0" device="1" period_size="512" period_count="4"/>
+    <stream type="pcm" dir="in" card="0" device="1" rate="48000" period_size="512" period_count="4"/>
 </audiohal>
