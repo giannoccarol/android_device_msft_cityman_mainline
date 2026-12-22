@@ -9,11 +9,12 @@ what a first boot needs.
 Work in progress: Android boots to the home screen with display, touch, GPU,
 Wi-Fi, CPU scaling, audio, sensors, vibration, charging at 1.5 A from USB-C, NFC,
 hardware video decoding and encoding, thermal limits, double tap to wake, the
-always-on display, system suspend and the microSD card. The
-Wi-Fi drops while the phone sleeps. The modem starts and the GPS hears
-satellites; calls, data and messages have not been tried yet, and neither has
-Bluetooth past turning it on. No cameras, no USB host, no video out. There is
-nothing to install here.
+always-on display, system suspend and the microSD card. Both cameras take
+pictures and videos, with colours still to be judged in good light. The Wi-Fi
+stays connected while the phone sleeps, and works as a hotspot. The modem
+starts and the GPS gets a fix outdoors; calls, data and messages have not been
+tried yet, and neither has Bluetooth past turning it on. USB host is in, not
+tried with a device. No video out. There is nothing to install here.
 
 The remote storage of the modem (the EFS partitions) is opened read only.
 

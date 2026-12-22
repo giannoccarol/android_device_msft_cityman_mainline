@@ -19,26 +19,91 @@ algorithms:
       # The exposure grows to 1/30 s, the gain to 8x, then the exposure to 1/15 s
       # when the frame rate range allows it
       AeExposureMode:
-        ExposureNormal:
+        Normal:
           exposureTime: [ 33333, 66667 ]
           gain: [ 8.0, 8.0 ]
   - Awb:
       algorithm: grey
       # Digital gain past the analogue maximum, through the WB gains
       maxDigitalGain: 2.0
+      # From the calibration file of the module: gen-calibration.py whites
       colourGains:
-        - ct: 2300   # Horizon
-          gains: [ 0.8300, 3.3200 ]
-        - ct: 2850   # A
-          gains: [ 1.1200, 2.3800 ]
-        - ct: 4000   # TL84
-          gains: [ 1.3150, 1.9300 ]
-        - ct: 5000   # D50
-          gains: [ 1.7000, 1.6000 ]
-        - ct: 6500   # D65
-          gains: [ 1.9600, 1.3350 ]
-        - ct: 7500   # D75
-          gains: [ 2.1100, 1.2620 ]
+        - ct: 2000
+          gains: [ 0.5517, 3.2000 ]
+        - ct: 2500
+          gains: [ 0.6615, 2.4857 ]
+        - ct: 2833
+          gains: [ 0.7574, 2.0812 ]
+        - ct: 3333
+          gains: [ 0.8920, 1.6731 ]
+        - ct: 4000
+          gains: [ 1.0000, 1.3990 ]
+        - ct: 5000
+          gains: [ 1.0535, 1.2865 ]
+        - ct: 6500
+          gains: [ 1.2133, 0.9961 ]
+        - ct: 7500
+          gains: [ 1.2610, 0.9209 ]
+        - ct: 10000
+          gains: [ 1.3264, 0.8339 ]
+      # R/G and B/G of white, then of the limits of the greys (magenta, green)
+      whites:
+        - ct: 1887
+          ratios: [ 1.9531, 0.2812, 1.9648, 0.3320, 1.9453, 0.2461 ]
+        - ct: 2000
+          ratios: [ 1.8125, 0.3125, 1.8320, 0.3906, 1.8008, 0.2656 ]
+        - ct: 2167
+          ratios: [ 1.6992, 0.3438, 1.7227, 0.4258, 1.6758, 0.2617 ]
+        - ct: 2333
+          ratios: [ 1.6055, 0.3711, 1.6289, 0.4453, 1.5586, 0.2188 ]
+        - ct: 2500
+          ratios: [ 1.5117, 0.4023, 1.5352, 0.4688, 1.4492, 0.2227 ]
+        - ct: 2667
+          ratios: [ 1.4062, 0.4414, 1.4297, 0.5000, 1.3320, 0.2578 ]
+        - ct: 2833
+          ratios: [ 1.3203, 0.4805, 1.3438, 0.5273, 1.2344, 0.2969 ]
+        - ct: 3000
+          ratios: [ 1.2109, 0.5391, 1.2383, 0.5820, 1.1133, 0.3750 ]
+        - ct: 3167
+          ratios: [ 1.1562, 0.5742, 1.1836, 0.6133, 1.0508, 0.4219 ]
+        - ct: 3333
+          ratios: [ 1.1211, 0.5977, 1.1523, 0.6406, 1.0078, 0.4531 ]
+        - ct: 3500
+          ratios: [ 1.0781, 0.6328, 1.1094, 0.6719, 0.9531, 0.4922 ]
+        - ct: 3750
+          ratios: [ 1.0312, 0.6797, 1.0781, 0.7266, 0.8750, 0.5273 ]
+        - ct: 4000
+          ratios: [ 1.0000, 0.7148, 1.0742, 0.7773, 0.7812, 0.5234 ]
+        - ct: 4250
+          ratios: [ 0.9844, 0.7305, 1.0664, 0.8008, 0.7500, 0.5391 ]
+        - ct: 4500
+          ratios: [ 0.9688, 0.7500, 1.0625, 0.8242, 0.7734, 0.6016 ]
+        - ct: 5000
+          ratios: [ 0.9492, 0.7773, 1.0508, 0.8516, 0.7969, 0.6680 ]
+        - ct: 5500
+          ratios: [ 0.8945, 0.8633, 1.0039, 0.9258, 0.7734, 0.7930 ]
+        - ct: 6000
+          ratios: [ 0.8555, 0.9375, 0.9609, 0.9883, 0.7500, 0.8867 ]
+        - ct: 6500
+          ratios: [ 0.8242, 1.0039, 0.9297, 1.0508, 0.7305, 0.9648 ]
+        - ct: 7000
+          ratios: [ 0.8086, 1.0430, 0.9141, 1.0859, 0.7227, 1.0078 ]
+        - ct: 7500
+          ratios: [ 0.7930, 1.0859, 0.8984, 1.1250, 0.7070, 1.0508 ]
+        - ct: 8000
+          ratios: [ 0.7812, 1.1172, 0.8828, 1.1523, 0.7109, 1.0938 ]
+        - ct: 9000
+          ratios: [ 0.7695, 1.1523, 0.8555, 1.1797, 0.7109, 1.1328 ]
+        - ct: 10000
+          ratios: [ 0.7539, 1.1992, 0.8203, 1.2227, 0.7109, 1.1875 ]
+        - ct: 11500
+          ratios: [ 0.7461, 1.2266, 0.8008, 1.2422, 0.7070, 1.2148 ]
+        - ct: 13500
+          ratios: [ 0.7383, 1.2539, 0.7852, 1.2656, 0.6992, 1.2422 ]
+        - ct: 17500
+          ratios: [ 0.7305, 1.2812, 0.7695, 1.2930, 0.6914, 1.2695 ]
+        - ct: 25000
+          ratios: [ 0.7227, 1.3086, 0.7617, 1.3203, 0.6836, 1.3008 ]
   - Ccm:
       # The matrices of the module, from its Windows calibration file
       ccms:
@@ -57,6 +122,11 @@ algorithms:
         - ct: 7500   # D75
           ccm: [ 1.896896, -0.578598, -0.318298, -0.412994, 1.591995, -0.179001, -0.016098, -0.692902, 1.709000 ]
           offsets: [ 0, 0, 0 ]
+  # The falloff of the lens and its colour, by colour temperature. The tables
+  # of the warm lights are those of the fluorescent and LED lamps of today's
+  # homes: under a filament bulb the corners come out a little red.
+  - Lsc:
+      tables: vs6955.lsc
   # Adaptive Bayer filter and chroma suppression per gain region: the ones of the
   # rear camera of the OnePlus 2, to start from
   - Denoise:
