@@ -234,6 +234,17 @@ PRODUCT_BUILD_SUPER_PARTITION := true
 PRODUCT_SOONG_NAMESPACES += \
     $(DEVICE_PATH)
 
+# Thermal: the Pixel thermal HAL only reports, with the thresholds of the 3.10
+# build, and lets Android shut down; the limits are in the kernel's device tree
+PRODUCT_PACKAGES += \
+    android.hardware.thermal-service.pixel
+PRODUCT_SOONG_NAMESPACES += \
+    hardware/google/pixel/pixelstats \
+    hardware/google/pixel/thermal
+
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/thermal/thermal_info_config.json:$(TARGET_COPY_OUT_VENDOR)/etc/thermal_info_config.json
+
 # Vibrator
 PRODUCT_PACKAGES += \
     android.hardware.vibrator-service.pmi8994

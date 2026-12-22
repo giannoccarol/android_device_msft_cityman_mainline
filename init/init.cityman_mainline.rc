@@ -67,6 +67,9 @@ on fs
     write /sys/block/dm-1/queue/read_ahead_kb 2048
 
 on boot
+    # thermal HAL: the thermal zones are all registered by now
+    setprop vendor.thermal.link_ready 1
+
     # Background work stays on the Cortex-A53 cluster
     write /dev/cpuset/top-app/cpus 0-7
     write /dev/cpuset/foreground/cpus 0-2,4-7

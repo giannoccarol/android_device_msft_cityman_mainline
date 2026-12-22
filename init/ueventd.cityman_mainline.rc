@@ -11,5 +11,8 @@ firmware_directories /vendor/firmware/
 # The radio HAL opens the QMI control port of the modem
 /dev/wwan0qmi*            0660   radio      radio
 
+# Thermal HAL: CPU and GPU cooling states
+/sys/devices/virtual/thermal/cooling_device* cur_state 0664 system system
+
 # The NFC HAL talks NCI with the PN547
 /dev/pn54x                0660   nfc        nfc
