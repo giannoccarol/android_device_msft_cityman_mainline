@@ -7,3 +7,6 @@ firmware_directories /vendor/firmware/
 
 # The sensors HAL reads its chips over i2c-dev
 /dev/i2c-*                0660   system     system
+
+# The radio HAL opens the QMI control port of the modem
+/dev/wwan0qmi*            0660   radio      radio
