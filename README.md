@@ -8,7 +8,8 @@ what a first boot needs.
 
 Work in progress: Android boots to the home screen with display, touch, GPU,
 Wi-Fi, CPU scaling, audio, sensors, vibration, charging at 1.5 A from USB-C, NFC,
-hardware video decoding, thermal limits, system suspend and the microSD card. The
+hardware video decoding and encoding, thermal limits, double tap to wake, the
+always-on display, system suspend and the microSD card. The
 Wi-Fi drops while the phone sleeps. The modem starts and the GPS hears
 satellites; calls, data and messages have not been tried yet, and neither has
 Bluetooth past turning it on. No cameras, no USB host, no video out. There is
