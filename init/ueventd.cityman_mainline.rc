@@ -11,6 +11,12 @@ firmware_directories /vendor/firmware/
 # The radio HAL opens the QMI control port of the modem
 /dev/wwan0qmi*            0660   radio      radio
 
+# Double tap to wake, switched by the power HAL
+/sys/devices/platform/soc@0/f9923000.i2c/i2c-0/0-004b/rmi4-*/rmi4-*.fn12 gestures/double_tap 0664 system system
+
+# Charging control (lineage health HAL)
+/sys/devices/platform/soc@0/fc4cf000.spmi/spmi-0/0-02/fc4cf000.spmi:pmic@2:charger@1000/power_supply/qcom-smbchg-usb charge_behaviour 0664 system system
+
 # Thermal HAL: CPU and GPU cooling states
 /sys/devices/virtual/thermal/cooling_device* cur_state 0664 system system
 

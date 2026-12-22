@@ -76,6 +76,9 @@
         <item>255</item>  <!-- 12000+ -->
     </integer-array>
 
+    <!-- The touchscreen wakes the phone on a double tap (power HAL mode DOUBLE_TAP_TO_WAKE) -->
+    <bool name="config_supportDoubleTapWake">true</bool>
+
     <!-- The front hall sensor is the lid switch; the proximity sensor wakes the phone -->
     <bool name="config_lidControlsSleep">true</bool>
     <bool name="config_suspendWhenScreenOffDueToProximity">true</bool>

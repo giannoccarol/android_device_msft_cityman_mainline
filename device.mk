@@ -90,6 +90,19 @@ TARGET_SCREEN_HEIGHT := 2560
 TARGET_SCREEN_WIDTH := 1440
 TARGET_BOOTANIMATION_HALF_RES := true
 
+# Charging control (lineage_health): charge_behaviour on the charger;
+# inhibit-charge keeps the phone running from USB with the battery idle
+PRODUCT_PACKAGES += \
+    vendor.lineage.health-service.default
+
+$(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class/power_supply/qcom-smbchg-usb/charge_behaviour)
+$(call soong_config_set,lineage_health,charging_control_charging_enabled,auto)
+$(call soong_config_set,lineage_health,charging_control_charging_disabled,inhibit-charge)
+$(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,true)
+$(call soong_config_set_bool,lineage_health,charging_control_supports_toggle,true)
+$(call soong_config_set_bool,lineage_health,charging_control_supports_deadline,false)
+$(call soong_config_set_bool,lineage_health,charging_control_supports_limit,false)
+
 # Dalvik heap
 $(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
 
