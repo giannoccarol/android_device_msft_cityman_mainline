@@ -7,13 +7,12 @@ starts from davigamer987's OnePlus 2 tree, the same SoC (MSM8994), cut down to
 what a first boot needs.
 
 Work in progress: Android boots to the home screen with display, touch, GPU,
-Wi-Fi, CPU scaling, audio, sensors, vibration, charging at 1.5 A from USB-C, NFC
-and the microSD card. The modem starts and the GPS hears satellites; calls, data
-and messages have not been tried yet, and neither has Bluetooth past turning it
-on. Hardware video, the charging limit and the always-on display are in the tree
-but not tried on the phone. System suspend is off, because the kernel hangs in
-its last stage. No cameras, no USB host, no video out. There is nothing to
-install here.
+Wi-Fi, CPU scaling, audio, sensors, vibration, charging at 1.5 A from USB-C, NFC,
+hardware video decoding, thermal limits, system suspend and the microSD card. The
+Wi-Fi drops while the phone sleeps. The modem starts and the GPS hears
+satellites; calls, data and messages have not been tried yet, and neither has
+Bluetooth past turning it on. No cameras, no USB host, no video out. There is
+nothing to install here.
 
 The remote storage of the modem (the EFS partitions) is opened read only.
 
