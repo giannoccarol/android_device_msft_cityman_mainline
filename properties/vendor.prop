@@ -8,8 +8,13 @@ bluetooth.core.le.vendor_capabilities.enabled=false
 # ADSP: the firmware of the 3.10 build, split in segments
 vendor.remoteproc.adsp.firmware=adsp.mdt
 
-# Modem: not started yet
-ro.vendor.qcom.soc.enable_modem_services=0
+# Modem: rmtfs starts and stops the modem itself (-s), so start_all_remoteproc
+# leaves it
+ro.vendor.qcom.soc.enable_modem_services=1
+vendor.remoteproc.fc880000_remoteproc.ignore=1
+
+# Telephony: LTE/GSM/WCDMA
+ro.telephony.default_network=9
 
 # Dalvik heap for 3 GB of RAM and a 1440p screen; dex2oat on the Cortex-A53s
 dalvik.vm.heapstartsize=16m
