@@ -22,6 +22,7 @@ TARGET_HEALTH_HAL := default-aidl
 TARGET_AUDIO_HAL := tinyhal-64
 TARGET_AUDIO_HAL_TYPE := hidl
 TARGET_AUDIO_POLICY := common-handheld-7.0
+# Sensors: this device's own HAL over i2c-dev (see Sensors below)
 TARGET_SENSORS_HAL := none
 # Vibrator: the PMI8994 haptics, with davigamer987's HAL (see Vibrator below)
 TARGET_VIBRATOR_HAL := pmi8994
@@ -149,6 +150,23 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 # Screen density: 1440x2560 at 5.7"
 PRODUCT_VENDOR_PROPERTIES += \
     ro.sf.lcd_density=560
+
+# Sensors: the HAL of the 3.10 build, with its thresholds and calibration, behind
+# the AIDL multihal
+PRODUCT_PACKAGES += \
+    android.hardware.sensors-service.multihal \
+    android.hardware.sensors@2.0-subhal-impl-1.0 \
+    sensors.cityman_mainline
+
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/sensors/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf \
+    frameworks/native/data/etc/android.hardware.sensor.accelerometer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.accelerometer.xml \
+    frameworks/native/data/etc/android.hardware.sensor.ambient_temperature.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.ambient_temperature.xml \
+    frameworks/native/data/etc/android.hardware.sensor.barometer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.barometer.xml \
+    frameworks/native/data/etc/android.hardware.sensor.compass.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.compass.xml \
+    frameworks/native/data/etc/android.hardware.sensor.gyroscope.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.gyroscope.xml \
+    frameworks/native/data/etc/android.hardware.sensor.light.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.light.xml \
+    frameworks/native/data/etc/android.hardware.sensor.proximity.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.proximity.xml
 
 # Shipping API level: the last one with a HIDL audio HAL, see vintf/manifest.xml
 PRODUCT_SHIPPING_API_LEVEL := 33

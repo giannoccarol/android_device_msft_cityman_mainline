@@ -48,4 +48,35 @@
         <item>0.6</item>
         <item>1.0</item>
     </string-array>
+
+    <!-- Automatic brightness, as on the 3.10 build: the lux to nits table of the
+         panel (11, 25, 60, 90, 130, 160, 180, 225, 300, 400 nits), 400 nits at 255 -->
+    <bool name="config_automatic_brightness_available">true</bool>
+    <integer-array name="config_autoBrightnessLevels">
+        <item>2</item>
+        <item>10</item>
+        <item>40</item>
+        <item>100</item>
+        <item>250</item>
+        <item>500</item>
+        <item>1000</item>
+        <item>3000</item>
+        <item>12000</item>
+    </integer-array>
+    <integer-array name="config_autoBrightnessLcdBacklightValues">
+        <item>7</item>    <!-- 0-2 -->
+        <item>16</item>   <!-- 2-10 -->
+        <item>38</item>   <!-- 10-40 -->
+        <item>57</item>   <!-- 40-100 -->
+        <item>83</item>   <!-- 100-250 -->
+        <item>102</item>  <!-- 250-500 -->
+        <item>115</item>  <!-- 500-1000 -->
+        <item>143</item>  <!-- 1000-3000 -->
+        <item>191</item>  <!-- 3000-12000 -->
+        <item>255</item>  <!-- 12000+ -->
+    </integer-array>
+
+    <!-- The front hall sensor is the lid switch; the proximity sensor wakes the phone -->
+    <bool name="config_lidControlsSleep">true</bool>
+    <bool name="config_suspendWhenScreenOffDueToProximity">true</bool>
 </resources>

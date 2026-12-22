@@ -4,3 +4,6 @@
 #
 
 firmware_directories /vendor/firmware/
+
+# The sensors HAL reads its chips over i2c-dev
+/dev/i2c-*                0660   system     system

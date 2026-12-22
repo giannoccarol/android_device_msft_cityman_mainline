@@ -17,6 +17,10 @@ on late-fs
     # Mount RW partitions which need run fsck
     mount_all --late
 
+on post-fs-data
+    # Magnetometer and gyroscope calibration, found by the sensors HAL itself
+    mkdir /data/vendor/sensors 0770 system system
+
 # The ADSP (audio): built in, it asks for its firmware before /vendor is mounted
 on post-fs
     trigger start_all_remoteproc
