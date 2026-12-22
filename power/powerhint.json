@@ -180,6 +180,24 @@
             "Node": "TouchInteractive",
             "Duration": 0,
             "Value": "1"
+        },
+        {
+            "PowerHint": "INTERACTIVE",
+            "Node": "CPULittleClusterMinFreq",
+            "Duration": 800,
+            "Value": "1344000"
+        },
+        {
+            "PowerHint": "INTERACTIVE",
+            "Node": "CPUBigClusterMinFreq",
+            "Duration": 800,
+            "Value": "1248000"
+        },
+        {
+            "PowerHint": "INTERACTIVE",
+            "Node": "GPUMinFreq",
+            "Duration": 800,
+            "Value": "450000000"
         }
     ],
     "AdpfConfig": [
