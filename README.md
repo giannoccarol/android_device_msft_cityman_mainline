@@ -6,8 +6,9 @@ kernel, separate from the
 starts from davigamer987's OnePlus 2 tree, the same SoC (MSM8994), cut down to
 what a first boot needs.
 
-Work in progress: the kernel runs on the phone, Android has not booted on it
-yet. There is nothing to install here.
+Work in progress: Android boots to the home screen with display, touch, GPU,
+Wi-Fi, CPU scaling and audio. Bluetooth turns on but has not been used yet. No
+modem, sensors, cameras or suspend. There is nothing to install here.
 
 ## How it is built
 
@@ -18,7 +19,8 @@ yet. There is nothing to install here.
   `qca/{nvm,rampatch}_00440302.bin` from
   [linux-firmware](https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git).
   Neither is kept in this repository.
-- `vendor/msft/cityman` for the calibration of the Wi-Fi module.
+- `vendor/msft/cityman` for the calibration of the Wi-Fi module, the ADSP
+  firmware and the audio calibration databases.
 - `system` and `vendor` are logical partitions in a `super` written over the
   `system` partition. The partition table does not change.
 
@@ -29,7 +31,9 @@ This tree is mostly the work of others:
 - **davigamer987** (`dvg987`), [msm8994-mainline](https://github.com/msm8994-mainline):
   the OnePlus 2 device tree this one is a fork of, the kernel base, and the
   changes to Mesa for the Adreno 4xx (`gles-a4xx`), qcom-common, minigbm,
-  v4l2_codec2, tinyhal and the LineageOS interfaces used by the build.
+  v4l2_codec2, tinyhal and the LineageOS interfaces used by the build. The
+  audio of this tree is also theirs: the sound drivers of the WCD9330 and the
+  MSM8994, `acdbtool` and the layout of the audio routes.
 - **LineageOS Mainline**: Yumi Yukimura (0xCAFEBABE), Aaron Kling, Sebastiano
   Barezzi, Azkali Manad, Oliver Scott and the other authors of
   [common](https://github.com/LineageOS/android_device_mainline_common),
