@@ -7,8 +7,11 @@ starts from davigamer987's OnePlus 2 tree, the same SoC (MSM8994), cut down to
 what a first boot needs.
 
 Work in progress: Android boots to the home screen with display, touch, GPU,
-Wi-Fi, CPU scaling and audio. Bluetooth turns on but has not been used yet. No
-modem, sensors, cameras or suspend. There is nothing to install here.
+Wi-Fi, CPU scaling, audio and charging at 1.5 A from USB-C. Bluetooth turns on
+but has not been used yet. Vibration, sensors and automatic brightness are in
+the tree and have not been tried on a phone. No cameras or suspend. The modem
+(calls, data, GPS) is in the branch `wip-modem`: it builds and has never been
+started. There is nothing to install here.
 
 ## How it is built
 
