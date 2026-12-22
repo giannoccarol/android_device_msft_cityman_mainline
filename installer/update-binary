@@ -1,0 +1,126 @@
+#!/sbin/sh
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+# Installs the mainline build on a Lumia 950 XL from the recovery. Called as
+# update-binary <version> <output fd> <zip>. The zip is made by make-zip.py.
+#
+#   super.NN.gz   pieces of super.img (raw, without the empty end)
+#   boot.img      kernel with its device tree, and ramdisk
+#   bootchain.sh, emmc_appsboot.mbn, twrp.img   LK and recovery
+#   install.conf  sizes, checksums and the oldest LK this kernel starts from
+
+FD=$2
+ZIP=$3
+T=${CITYMAN_TMP:-/tmp/cityman}
+BLK=${CITYMAN_BLK:-/dev/block/platform/soc.0/f9824900.sdhci/by-name}
+
+ui() { printf 'ui_print %s\nui_print\n' "$*" >&"$FD"; }
+progress() { printf 'set_progress %s\n' "$1" >&"$FD"; }
+fail() { ui "ERROR: $*"; ui "$WRITTEN"; exit 1; }
+sha() { sha256sum | cut -d' ' -f1; }
+size_of() {
+	[ -b "$1" ] || { wc -c < "$1" | tr -d ' '; return; }
+	n=$(basename "$(readlink -f "$1")")
+	echo $(($(cat "/sys/class/block/$n/size") * 512))
+}
+
+WRITTEN="Nothing was written."
+rm -rf "$T"; mkdir -p "$T" || exit 1
+unzip -o -q "$ZIP" install.conf bootchain.sh boot.img emmc_appsboot.mbn twrp.img -d "$T" ||
+	fail "the zip cannot be read"
+. "$T/install.conf"
+
+ui "LineageOS $VERSION on the mainline kernel"
+ui "for the Lumia 950 XL"
+
+# --- Checks: the right phone, the right partitions, no data of another ROM
+
+[ -e "$BLK/DPP" ] || fail "this is not a Lumia (no DPP partition)"
+soc=$(cat "${CITYMAN_SOC:-/sys/devices/soc0/soc_id}" 2>/dev/null)
+[ "$soc" = 207 ] || fail "this zip is for the Lumia 950 XL only (SoC ${soc:-unknown}, expected 207)"
+[ "$(size_of "$BLK/system")" = "$SYSTEM_SIZE" ] ||
+	fail "the system partition is not $SYSTEM_SIZE bytes"
+[ "$(size_of "$BLK/boot")" -ge "$(size_of "$T/boot.img")" ] || fail "the boot partition is too small"
+[ "$(sha < "$T/boot.img")" = "$BOOT_SHA256" ] || fail "boot.img in the zip is damaged"
+
+# A super partition starts with its geometry ("gDla") at 4096
+magic=$(dd if="$BLK/system" bs=4096 skip=1 count=1 2>/dev/null | head -c 4)
+if [ "$magic" != gDla ]; then
+	d=${CITYMAN_DATA:-/data}
+	if [ -z "$CITYMAN_DATA" ] && ! grep -q ' /data ' /proc/mounts; then
+		d=$T/data; mkdir -p "$d"
+		mount -o ro "$BLK/userdata" "$d" 2>/dev/null || d=
+	fi
+	old=
+	[ -n "$d" ] && [ -e "$d/system/packages.xml" ] && old=1
+	[ "$d" = "$T/data" ] && umount "$d"
+	[ -z "$old" ] || fail "the phone still has the data of another ROM. Do Wipe > Format Data, then install this zip again."
+	ui "First installation of the mainline build."
+else
+	ui "Updating the mainline build, the data stays."
+fi
+
+# --- System and vendor, in the super partition inside "system"
+
+umount /system 2>/dev/null; umount /system_root 2>/dev/null; umount /mnt/system 2>/dev/null
+umount /vendor 2>/dev/null
+WRITTEN="The installation is not complete: install the zip again before you restart."
+ui "Writing system and vendor..."
+i=0
+while [ $i -lt "$PIECES" ]; do
+	n=$(printf %02d $i)
+	unzip -p "$ZIP" "super.$n.gz" | gzip -dc | dd of="$BLK/system" bs=1048576 seek=$((i * PIECE_MB)) conv=notrunc 2>/dev/null
+	i=$((i + 1))
+	progress "$(awk "BEGIN { print 0.7 * $i / $PIECES }")"
+done
+sync
+[ -b "$BLK/system" ] && blockdev --flushbufs "$BLK/system" 2>/dev/null
+echo 3 > /proc/sys/vm/drop_caches 2>/dev/null
+
+ui "Checking..."
+i=0
+while [ $i -lt "$PIECES" ]; do
+	eval "want=\$PIECE_$i bytes=\$BYTES_$i"
+	got=$(dd if="$BLK/system" bs=1048576 skip=$((i * PIECE_MB)) count=$PIECE_MB 2>/dev/null | head -c "$bytes" | sha)
+	[ "$got" = "$want" ] || fail "piece $i of the system does not match"
+	i=$((i + 1))
+	progress "$(awk "BEGIN { print 0.7 + 0.2 * $i / $PIECES }")"
+done
+
+# --- LK and recovery: brought up to date only when they are older
+
+ui "Checking the bootloader (LK)..."
+sh "$T/bootchain.sh" lk "$T/emmc_appsboot.mbn" "$LK_SHA256" "$LK_DATE" "$T/lk"
+case "$(cat "$T/lk" 2>/dev/null)" in
+updated)  ui "Bootloader updated. The old one is kept in aboot when there is room." ;;
+current)  ui "Bootloader already up to date." ;;
+unknown)  ui "Bootloader not recognised: left as it is. If the phone does not start, update the LK." ;;
+restored) fail "the bootloader could not be written, the old one is back in place" ;;
+broken)   fail "the bootloader could not be written or put back. DO NOT RESTART: copy a good emmc_appsboot.mbn to the aboot partition first." ;;
+*)        ui "Bootloader left as it is (aboot not usable)." ;;
+esac
+
+ui "Checking the recovery..."
+sh "$T/bootchain.sh" recovery "$T/twrp.img" "$TWRP_SHA256" "$TWRP_OLD_SHA256" "$TWRP_OLD_SIZE" "$T/rec"
+case "$(cat "$T/rec" 2>/dev/null)" in
+updated) ui "Recovery: TWRP written." ;;
+current) ui "Recovery: already up to date." ;;
+failed)  ui "Recovery: writing TWRP failed, flash it from fastboot." ;;
+*)       ui "Recovery: left as it is." ;;
+esac
+
+# --- Kernel last: a phone with a new kernel always has its system
+
+ui "Writing the kernel..."
+dd if="$T/boot.img" of="$BLK/boot" bs=1048576 conv=notrunc 2>/dev/null
+sync
+[ -b "$BLK/boot" ] && blockdev --flushbufs "$BLK/boot" 2>/dev/null
+echo 3 > /proc/sys/vm/drop_caches 2>/dev/null
+got=$(head -c "$(size_of "$T/boot.img")" "$BLK/boot" | sha)
+[ "$got" = "$BOOT_SHA256" ] || fail "the kernel was not written correctly"
+progress 1
+rm -rf "$T"
+ui "Done."
+exit 0
