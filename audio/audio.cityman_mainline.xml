@@ -6,8 +6,9 @@
     tinyhal: MultiMedia1 (PCM 0) plays through QUAT MI2S into the TAS2553
     (loudspeaker) or through SLIMbus into the WCD9330 (headset jack on RX1 and
     RX2, earpiece on RX1). MultiMedia2 (PCM 1) records from the WCD9330 through
-    SLIMbus TX7: digital microphone 1 is the one of the handset, 3 the one of
-    the speakerphone and camcorder, analog microphone 2 the headset's.
+    SLIMbus TX7: digital microphone 1 is the one of the handset, analog
+    microphone 2 the headset's. The camcorder uses digital microphones 3 and 1,
+    on TX7 and TX8.
     The gains are the ones of the 3.10 build. "ADM Calibration" and "ASM
     Calibration" are generated at boot from the phone's databases by acdbtool.
 -->
@@ -123,6 +124,8 @@
     -->
     <device name="mic">
         <path name="on">
+            <ctl name="AIF1_CAP Mixer SLIM TX8" val="0"/>
+            <ctl name="SLIM_0_TX Channels" val="One"/>
             <ctl name="SLIM TX7 MUX" val="DEC1"/>
             <ctl name="ADM Calibration" file="/data/vendor/audio/acdb/mic.bin"/>
         </path>
@@ -131,12 +134,17 @@
     <device name="back mic">
         <path name="on">
             <ctl name="SLIM TX7 MUX" val="DEC3"/>
-            <ctl name="ADM Calibration" file="/data/vendor/audio/acdb/speaker-mic.bin"/>
+            <ctl name="SLIM TX8 MUX" val="DEC1"/>
+            <ctl name="AIF1_CAP Mixer SLIM TX8" val="1"/>
+            <ctl name="SLIM_0_TX Channels" val="Two"/>
+            <ctl name="ADM Calibration" file="/data/vendor/audio/acdb/camcorder.bin"/>
         </path>
         <path name="off"/>
     </device>
     <device name="headset_in">
         <path name="on">
+            <ctl name="AIF1_CAP Mixer SLIM TX8" val="0"/>
+            <ctl name="SLIM_0_TX Channels" val="One"/>
             <ctl name="SLIM TX7 MUX" val="DEC5"/>
             <ctl name="ADM Calibration" file="/data/vendor/audio/acdb/headset-mic.bin"/>
         </path>
