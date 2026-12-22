@@ -50,6 +50,7 @@ PRODUCT_COPY_FILES += \
         $(DEVICE_PATH)/camera/ipa/$(f):$(TARGET_COPY_OUT_VENDOR)/etc/libcamera/ipa/camss/$(f)) \
     $(DEVICE_PATH)/camera/ipa/ov13860-cpp-wnr.bin:$(TARGET_COPY_OUT_VENDOR)/etc/libcamera/ipa/camss/imx230-cpp-wnr.bin \
     $(DEVICE_PATH)/camera/ipa/ov13860-cpp-wnr.bin:$(TARGET_COPY_OUT_VENDOR)/etc/libcamera/ipa/camss/vs6955-cpp-wnr.bin \
+    $(DEVICE_PATH)/camera/cityman-camera-features.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/cityman-camera-features.xml \
     frameworks/native/data/etc/android.hardware.camera.flash-autofocus.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.flash-autofocus.xml \
     vendor/msft/cityman/proprietary/vendor/firmware/cpp_firmware_v1_8_0.fw:$(TARGET_COPY_OUT_VENDOR)/firmware/qcom/msm8994/cpp_firmware_v1_8_0.fw
 
