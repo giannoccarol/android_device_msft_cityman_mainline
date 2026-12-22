@@ -312,6 +312,39 @@ bool RadioSim::provision(guint16 gw1, guint16 gw2, GArray* cards) {
     return true;
 }
 
+bool RadioSim::acceptSubscription(guint16 gw, GArray* cards) {
+    using Card = QmiMessageUimGetCardStatusOutputCardStatusCardsElement;
+    using App = QmiMessageUimGetCardStatusOutputCardStatusCardsElementApplicationsElementV2;
+    constexpr guint16 kUimSubscriptionOk = 0x0040;
+    const int me = slot();
+    if (gw == 0xFFFF || (gw >> 8) != me || !cards || static_cast<int>(cards->len) <= me) {
+        mAcceptAttempts = 0;
+        return false;
+    }
+    auto& card = g_array_index(cards, Card, me);
+    const guint index = gw & 0xFF;
+    if (!card.applications || index >= card.applications->len) return false;
+    auto& app = g_array_index(card.applications, App, index);
+    if (app.state != QMI_UIM_CARD_APPLICATION_STATE_CHECK_PERSONALIZATION_STATE) {
+        mAcceptAttempts = 0;
+        return false;
+    }
+    if (app.personalization_state != QMI_UIM_CARD_APPLICATION_PERSONALIZATION_STATE_READY ||
+        (app.pin1_state != QMI_UIM_PIN_STATE_ENABLED_VERIFIED &&
+         app.pin1_state != QMI_UIM_PIN_STATE_DISABLED) ||
+        mAcceptAttempts >= 3)
+        return false;
+    mAcceptAttempts++;
+    /* TLV 0x01: session type, no AID. TLV 0x02: the subscription is accepted. */
+    g_autoptr(GError) err = nullptr;
+    QmiMessage* r = QmiModem::get().rawCommand(
+            QMI_CLIENT(QmiModem::get().uim), kUimSubscriptionOk,
+            {{0x01, {static_cast<uint8_t>(gwSession()), 0}}, {0x02, {1}}}, &err);
+    LOG(INFO) << "slot " << me + 1 << ": subscription OK: " << (r ? "ok" : err->message);
+    if (r) qmi_message_unref(r);
+    return r != nullptr;
+}
+
 void RadioSim::refreshCardStatus(bool notify) {
     /* both slots read and change the one UIM's sessions: one at a time */
     static std::mutex uimLock;
@@ -327,7 +360,8 @@ void RadioSim::refreshCardStatus(bool notify) {
     GArray* cards = nullptr;
     qmi_message_uim_get_card_status_output_get_card_status(out.get(), &gw1, &x1, &gw2, &x2,
                                                             &cards, nullptr);
-    if (provision(gw1, gw2, cards)) {
+    const bool provisioned = provision(gw1, gw2, cards);
+    if (acceptSubscription(slot() == 0 ? gw1 : gw2, cards) || provisioned) {
         /* the modem switches sessions in the background; its card status
          * indication refreshes again once it is done */
         std::this_thread::sleep_for(std::chrono::milliseconds(500));

@@ -59,6 +59,13 @@ class RadioSim : public ::android::hardware::radio::minimal::RadioSim {
     /* true when a session was changed (card status is stale then) */
     bool provision(guint16 gwPrimary, guint16 gwSecondary, GArray* cards);
     int mProvisionAttempts = 0;
+    /*
+     * The Lumia's modem holds the GW app at the personalization check until a
+     * client accepts the subscription (UIM Subscription OK). Returns true when
+     * it was sent.
+     */
+    bool acceptSubscription(guint16 gw, GArray* cards);
+    int mAcceptAttempts = 0;
 
     struct PinResult {
         ::aidl::android::hardware::radio::RadioError error;
