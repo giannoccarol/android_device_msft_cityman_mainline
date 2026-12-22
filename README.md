@@ -8,9 +8,13 @@ what a first boot needs.
 
 Work in progress: Android boots to the home screen with display, touch, GPU,
 Wi-Fi, CPU scaling, audio, sensors, vibration and charging at 1.5 A from USB-C.
-Bluetooth turns on but has not been used yet. No cameras or suspend. The modem
-(calls, data, GPS) is in the branch `wip-modem`: it builds and has never been
-started. There is nothing to install here.
+Bluetooth turns on but has not been used yet. No cameras or suspend. There is
+nothing to install here.
+
+**This branch adds the modem** (calls, data, messages, GPS). It builds and has
+never been started: do not flash it. It needs the kernel branch `wip-modem` and
+the options of the modem in the kernel configuration. The remote storage of the
+modem is opened read only.
 
 ## How it is built
 
@@ -36,7 +40,12 @@ This tree is mostly the work of others:
   v4l2_codec2, tinyhal and the LineageOS interfaces used by the build. The
   audio of this tree is also theirs: the sound drivers of the WCD9330 and the
   MSM8994, `acdbtool` and the layout of the audio routes. So is the vibration:
-  the PMI8994 haptics driver and the HAL in `vibrator`.
+  the PMI8994 haptics driver and the HAL in `vibrator`. The QMI radio HAL
+  (`radio`), the GNSS HAL (`gnss`) and the call audio (`audio/call_audio`) of
+  this branch are theirs as well.
+- **Yumi Yukimura** (me-cafebabe) for the Android builds of `glib`, `libqmi` and
+  `libqrtr-glib`; the **libqmi** authors (Aleksander Morgado and contributors);
+  **Bjorn Andersson** and Linaro for `rmtfs` and QRTR; **AOSP** for libminradio.
 - **LineageOS Mainline**: Yumi Yukimura (0xCAFEBABE), Aaron Kling, Sebastiano
   Barezzi, Azkali Manad, Oliver Scott and the other authors of
   [common](https://github.com/LineageOS/android_device_mainline_common),
