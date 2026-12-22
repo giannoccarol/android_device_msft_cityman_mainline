@@ -1,2 +1,4 @@
 # Modem control ports (rpmsg_wwan_ctrl)
 /dev/wwan[0-9]+(at|qmi)[0-9]+    u:object_r:radio_device:s0
+# PN547 (pn54x_dev)
+/dev/pn54x                       u:object_r:nfc_device:s0

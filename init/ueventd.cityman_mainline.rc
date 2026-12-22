@@ -10,3 +10,6 @@ firmware_directories /vendor/firmware/
 
 # The radio HAL opens the QMI control port of the modem
 /dev/wwan0qmi*            0660   radio      radio
+
+# The NFC HAL talks NCI with the PN547
+/dev/pn54x                0660   nfc        nfc
