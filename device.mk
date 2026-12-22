@@ -59,6 +59,8 @@ DEVICE_PACKAGE_OVERLAYS += \
 # IRQ balancing: device interrupts spread over the Cortex-A53 cores
 PRODUCT_PACKAGES += \
     rebalance_interrupts-vendor
+PRODUCT_SOONG_NAMESPACES += \
+    hardware/google/pixel
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/init/rebalance_interrupts-vendor.cityman.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/rebalance_interrupts-vendor.cityman.rc
 
