@@ -45,7 +45,13 @@ This tree is mostly the work of others:
   the PMI8994 haptics driver and the HAL in `vibrator`. The QMI radio HAL
   (`radio`), the GNSS HAL (`gnss`), the call audio (`audio/call_audio`), the list
   of video codecs, the double tap setup and most of the SELinux rules are theirs
-  as well.
+  as well. So are the cameras: the CAMSS drivers with the hardware image
+  processor and the CPP, the libcamera pipeline and algorithms, and the tuning
+  ours starts from (see [camera](camera/README.md)).
+- The **libcamera** project (Laurent Pinchart, Jacopo Mondi, Kieran Bingham and
+  contributors) and its Android camera HAL.
+- **hraj9258** for the IMX230 register tables and the lens protocol of the
+  3.10 work, which the mainline sensor and lens drivers start from.
 - **Yumi Yukimura** (me-cafebabe) for the Android builds of `glib`, `libqmi` and
   `libqrtr-glib`; the **libqmi** authors (Aleksander Morgado and contributors);
   **Bjorn Andersson** and Linaro for `rmtfs` and QRTR; **AOSP** for libminradio.
