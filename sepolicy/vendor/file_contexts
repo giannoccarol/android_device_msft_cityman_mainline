@@ -18,6 +18,7 @@
 
 # Services
 /(vendor|system/vendor)/bin/acdbtool                                               u:object_r:acdbtool_exec:s0
+/(vendor|system/vendor)/bin/cityman_bootguard\.sh                                  u:object_r:cityman_bootguard_exec:s0
 /(vendor|system/vendor)/bin/cityman_call_audio                                     u:object_r:call_audio_exec:s0
 /(vendor|system/vendor)/bin/rebalance_interrupts-vendor                            u:object_r:rebalance_interrupts_vendor_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.gnss-service\.qmi                u:object_r:hal_gnss_default_exec:s0

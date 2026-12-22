@@ -1,0 +1,6 @@
+# This kernel has process_madvise(): compact the cached apps
+ro.config.app_compaction=true
+
+# Graphics
+ro.launcher.depth.overview=false
+ro.launcher.depth.widget=false

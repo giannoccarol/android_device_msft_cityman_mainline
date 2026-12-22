@@ -46,7 +46,6 @@ on property:vendor.qmiril.call_audio=0
 service vendor.cityman_bootguard /vendor/bin/cityman_bootguard.sh
     user root
     group root system
-    seclabel u:r:su:s0
     oneshot
     disabled
 

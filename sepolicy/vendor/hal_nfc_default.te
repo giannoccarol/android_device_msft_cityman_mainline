@@ -1,0 +1,7 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# The service looks for the extensions of the vendor, which nobody serves
+dontaudit hal_nfc_default default_android_hwservice:hwservice_manager find;

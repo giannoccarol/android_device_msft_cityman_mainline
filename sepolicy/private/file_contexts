@@ -1,0 +1,2 @@
+# Event log and storage of the NFC service
+/data/nfc(/.*)?         u:object_r:nfc_data_file:s0

@@ -4,5 +4,9 @@
 #
 
 allow init persist_vendor_file:dir mounton;
+# The writable overlay on top of persist (mainline/qcom-common)
+allow init unlabeled:dir mounton;
+allow init mnt_vendor_file:file rename;
+allow init mnt_vendor_file:chr_file unlink;
 allow init sysfs_devices_block:file w_file_perms;
 dontaudit init debugfs_bootreceiver_tracing:dir write;

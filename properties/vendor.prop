@@ -36,8 +36,6 @@ debug.hwui.app_memory_policy=lowram
 debug.hwui.use_hint_manager=true
 debug.renderengine.backend=skiaglthreaded
 debug.sf.use_phase_offsets_as_durations=1
-ro.launcher.depth.overview=false
-ro.launcher.depth.widget=false
 ro.surface_flinger.max_frame_buffer_acquired_buffers=3
 ro.surface_flinger.supports_background_blur=0
 
@@ -51,9 +49,6 @@ ro.lmk.psi_complete_stall_ms=400
 ro.lmk.psi_partial_stall_ms=70
 ro.lmk.swap_free_low_percentage=20
 ro.lmk.use_minfree_levels=false
-
-# This kernel has process_madvise(): compact the cached apps
-ro.config.app_compaction=true
 
 # Logs
 persist.log.tag.CompatibilityChangeReporter=S

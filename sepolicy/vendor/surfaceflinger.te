@@ -1,0 +1,7 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Mesa looks for its vendor.mesa.* options, none is set
+dontaudit surfaceflinger vendor_default_prop:file r_file_perms;
