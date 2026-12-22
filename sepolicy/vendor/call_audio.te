@@ -1,0 +1,16 @@
+# Holds the CS-Voice streams on the ADSP during a call
+type call_audio, domain;
+type call_audio_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(call_audio)
+
+allow call_audio audio_device:dir r_dir_perms;
+allow call_audio audio_device:chr_file rw_file_perms;
+get_prop(call_audio, vendor_audio_call_prop)
+
+# the call's calibration, from acdb.rc
+allow call_audio vendor_data_file:dir search;
+allow call_audio vendor_data_file:file r_file_perms;
+
+# the subscription of the call, set by the radio HAL
+get_prop(call_audio, vendor_qmiril_prop)

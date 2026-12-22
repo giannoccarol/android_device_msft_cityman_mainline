@@ -1,0 +1,10 @@
+# The audio HAL keeps its settings (stereo speakers) in /data/vendor/audio/hal
+allow hal_audio_default audio_hal_data_file:dir rw_dir_perms;
+allow hal_audio_default audio_hal_data_file:file create_file_perms;
+
+# and tells the call audio service where a call plays
+set_prop(hal_audio_default, vendor_audio_call_prop)
+
+# calibration blobs built by acdbtool
+allow hal_audio_default audio_acdb_data_file:dir r_dir_perms;
+allow hal_audio_default audio_acdb_data_file:file r_file_perms;

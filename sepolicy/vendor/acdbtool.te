@@ -1,0 +1,8 @@
+# Builds the audio calibration blobs from the stock ACDB at boot
+type acdbtool, domain;
+type acdbtool_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(acdbtool)
+
+allow acdbtool audio_acdb_data_file:dir create_dir_perms;
+allow acdbtool audio_acdb_data_file:file create_file_perms;
+allow acdbtool vendor_data_file:dir search;

@@ -1,0 +1,3 @@
+vendor.qmiril.            u:object_r:vendor_qmiril_prop:s0
+persist.vendor.qmiril.    u:object_r:vendor_qmiril_prop:s0
+vendor.audio.call_device  u:object_r:vendor_audio_call_prop:s0 exact string

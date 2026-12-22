@@ -1,0 +1,8 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+allow init persist_vendor_file:dir mounton;
+allow init sysfs_devices_block:file w_file_perms;
+dontaudit init debugfs_bootreceiver_tracing:dir write;

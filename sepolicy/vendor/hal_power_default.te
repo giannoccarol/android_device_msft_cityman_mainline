@@ -1,0 +1,11 @@
+# double tap to wake: the touchscreen's double tap gesture
+allow hal_power_default sysfs_touchpanel:dir search;
+allow hal_power_default sysfs_touchpanel:lnk_file read;
+allow hal_power_default sysfs_touchpanel:file rw_file_perms;
+
+# ADPF: boosts and uclamp on the threads of hint sessions
+allow hal_power_default self:capability sys_nice;
+allow hal_power_default appdomain:process setsched;
+
+# boosts reach app threads of every category
+typeattribute hal_power_default mlstrustedsubject;

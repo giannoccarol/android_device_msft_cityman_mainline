@@ -1,0 +1,11 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# The HAL of the 3.10 build reads its chips over i2c-dev and keeps the
+# magnetometer and gyroscope calibration in /data/vendor/sensors
+allow hal_sensors_default sensors_i2c_device:chr_file rw_file_perms;
+allow hal_sensors_default vendor_data_file:dir search;
+allow hal_sensors_default sensors_cal_data_file:dir rw_dir_perms;
+allow hal_sensors_default sensors_cal_data_file:file create_file_perms;

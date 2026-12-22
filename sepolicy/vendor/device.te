@@ -1,0 +1,10 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# QMI control ports of the modem
+type wwan_device, dev_type;
+# Sensor chips on the I2C buses
+type sensors_i2c_device, dev_type;
+type persist_block_device, dev_type;
