@@ -85,3 +85,6 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 
 # VINTF
 DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/vintf/manifest.xml
+
+# venus.mbn is firmware, and an ELF file: not for this check
+BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true

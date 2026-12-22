@@ -26,8 +26,11 @@ TARGET_AUDIO_POLICY := common-handheld-7.0
 TARGET_SENSORS_HAL := none
 # Vibrator: the PMI8994 haptics, with davigamer987's HAL (see Vibrator below)
 TARGET_VIBRATOR_HAL := pmi8994
+# Off for now: the kernel hangs in the late stage of a suspend
 TARGET_SUPPORTS_SUSPEND := false
-TARGET_USES_TIMEKEEP := false
+# Video: Venus through the V4L2 Codec2 HAL, with this SoC's codec list
+TARGET_MEDIA_C2_HAL := v4l2_codec2
+TARGET_V4L2_CODEC2_USE_EXAMPLE_CONFIGURATION := false
 # Power: libperfmgr power HAL (boosts on touch and app launch, CPU limits in low
 # power and sustained performance modes)
 TARGET_POWER_HAL := perfmgr-lineage
@@ -108,11 +111,12 @@ $(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
 
 # Firmware (prebuilt/firmware: linux-firmware, not kept in git). ath10k is built
 # in and asks for its files before /vendor is mounted, so they go in the
-# ramdisk; board.bin is the calibration of the Lumia's module. Bluetooth asks
-# when the HAL opens the controller.
+# ramdisk, and so does Venus; board.bin is the calibration of the Lumia's module.
+# Bluetooth asks when the HAL opens the controller.
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/prebuilt/firmware/ath10k/QCA6174/hw3.0/firmware-6.bin:$(TARGET_COPY_OUT_RAMDISK)/lib/firmware/ath10k/QCA6174/hw3.0/firmware-6.bin \
     vendor/msft/cityman/proprietary/vendor/firmware/bdwlan30.bin:$(TARGET_COPY_OUT_RAMDISK)/lib/firmware/ath10k/QCA6174/hw3.0/board.bin \
+    vendor/msft/cityman/proprietary/vendor/firmware/venus.mbn:$(TARGET_COPY_OUT_RAMDISK)/lib/firmware/venus.mbn \
     $(DEVICE_PATH)/prebuilt/firmware/qca/nvm_00440302.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/qca/nvm_00440302.bin \
     $(DEVICE_PATH)/prebuilt/firmware/qca/rampatch_00440302.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/qca/rampatch_00440302.bin
 
@@ -264,3 +268,17 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/vibrator/haptic_feedback_customization.xml:$(TARGET_COPY_OUT_VENDOR)/etc/haptic_feedback_customization.xml
+
+# Video
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/media/media_codecs_c2.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_c2.xml
+
+PRODUCT_VENDOR_PROPERTIES += \
+    debug.stagefright.c2-poolmask=0xf50000 \
+    ro.vendor.v4l2_codec2.decode_concurrent_instances=4 \
+    ro.vendor.v4l2_codec2.encode_concurrent_instances=4 \
+    ro.vendor.v4l2_codec2.decoder.merge_csd=true \
+    ro.vendor.v4l2_codec2.decoder.supported.h264=true \
+    ro.vendor.v4l2_codec2.decoder.supported.hevc=true \
+    ro.vendor.v4l2_codec2.decoder.supported.vp8=true \
+    ro.vendor.v4l2_codec2.encoder.supported.h264=true
