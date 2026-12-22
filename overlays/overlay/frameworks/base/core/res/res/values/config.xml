@@ -82,4 +82,52 @@
     <!-- The front hall sensor is the lid switch; the proximity sensor wakes the phone -->
     <bool name="config_lidControlsSleep">true</bool>
     <bool name="config_suspendWhenScreenOffDueToProximity">true</bool>
+
+    <!-- Always-on display and doze, as on the 3.10 build: available, off by default -->
+    <string name="config_dozeComponent">com.android.systemui/com.android.systemui.doze.DozeService</string>
+    <bool name="config_dozeAlwaysOnDisplayAvailable">true</bool>
+    <bool name="config_dozeAlwaysOnEnabled">false</bool>
+    <bool name="config_displayBlanksAfterDoze">true</bool>
+    <bool name="config_enableBurnInProtection">true</bool>
+    <bool name="config_dozeAfterScreenOffByDefault">true</bool>
+    <bool name="config_dozePulsePickup">true</bool>
+    <integer name="config_screenBrightnessDoze">17</integer>
+    <bool name="config_powerDecoupleAutoSuspendModeFromDisplay">true</bool>
+    <bool name="config_powerDecoupleInteractiveModeFromDisplay">true</bool>
+
+    <!-- Deep doze without a significant motion sensor -->
+    <bool name="config_enableAutoPowerModes">true</bool>
+    <bool name="config_autoPowerModeUseMotionSensor">false</bool>
+
+    <!-- Shut down at 60 C of the battery -->
+    <integer name="config_shutdownBatteryTemperature">600</integer>
+
+    <!-- Screen and power -->
+    <bool name="config_unplugTurnsOnScreen">true</bool>
+    <bool name="config_animateScreenLights">false</bool>
+   <bool name="config_setColorTransformAccelerated">true</bool>
+   <bool name="config_supportSystemNavigationKeys">true</bool>
+
+    <!-- Memory: wallpaper no larger than the screen, small 16 bit app snapshots -->
+    <item name="config_wallpaperMaxScale" format="float" type="dimen">1.00</item>
+    <item name="config_highResTaskSnapshotScale" format="float" type="dimen">0.6</item>
+    <item name="config_lowResTaskSnapshotScale" format="float" type="dimen">0.3</item>
+    <bool name="config_use16BitTaskSnapshotPixelFormat">true</bool>
+    <bool name="config_batterySdCardAccessibility">true</bool>
+
+    <!-- Users, headphone volume warning, mobile data buffers -->
+    <bool name="config_enableMultiUserUI">true</bool>
+    <integer name="config_multiuserMaximumUsers">4</integer>
+    <integer name="config_safe_media_volume_index">5</integer>
+    <string-array name="config_mobile_tcp_buffers">
+        <item>"lte:2097152,4194304,8388608,262144,524288,1048576"</item>
+        <item>"umts:4094,87380,1220608,4096,16384,1220608"</item>
+        <item>"hspa:4094,87380,1220608,4096,16384,1220608"</item>
+        <item>"hsupa:4094,87380,1220608,4096,16384,1220608"</item>
+        <item>"hsdpa:4094,87380,1220608,4096,16384,1220608"</item>
+        <item>"hspap:4094,87380,1220608,4096,16384,1220608"</item>
+        <item>"edge:4093,26280,35040,4096,16384,35040"</item>
+        <item>"gprs:4092,8760,11680,4096,8760,11680"</item>
+        <item>"evdo:4094,87380,524288,4096,16384,262144"</item>
+    </string-array>
 </resources>

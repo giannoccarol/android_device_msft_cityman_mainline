@@ -2,6 +2,7 @@
 genfscon sysfs /devices/platform/soc@0/fd900000.mdss u:object_r:sysfs_gpu:s0
 genfscon sysfs /devices/platform/soc@0/fdb00000.gpu u:object_r:sysfs_gpu:s0
 genfscon sysfs /devices/platform/soc@0/fd900000.mdss/fd998000.dsi/fd998000.dsi.0/backlight u:object_r:vendor_sysfs_backlight:s0
+genfscon sysfs /devices/platform/soc@0/fd900000.mdss/fd998000.dsi/fd998000.dsi.0/idle_mode u:object_r:vendor_sysfs_backlight:s0
 
 # Battery and charger
 genfscon sysfs /devices/platform/soc@0/fc4cf000.spmi/spmi-0/0-02/fc4cf000.spmi:pmic@2:fuel-gauge@4000/power_supply u:object_r:sysfs_batteryinfo:s0

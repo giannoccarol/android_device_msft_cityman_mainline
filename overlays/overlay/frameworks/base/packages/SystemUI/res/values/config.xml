@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- The composer supports the doze states; tiles and network icons as on the 3.10 build -->
+    <bool name="doze_display_state_supported">true</bool>
+    <bool name="doze_pickup_performs_proximity_check">true</bool>
+    <bool name="config_hspa_data_distinguishable">true</bool>
+    <bool name="config_show4GForLTE">false</bool>
+    <string name="quick_settings_tiles_default" translatable="false">
+        wifi,bt,nfc,rotation,location,cell,dnd,airplane,flashlight
+    </string>
+</resources>

@@ -22,3 +22,6 @@ firmware_directories /vendor/firmware/
 
 # The NFC HAL talks NCI with the PN547
 /dev/pn54x                0660   nfc        nfc
+
+# Always-on display: the composer puts the panel in its idle mode
+/sys/devices/platform/soc@0/fd900000.mdss/fd998000.dsi/fd998000.dsi.0 idle_mode 0664 system graphics

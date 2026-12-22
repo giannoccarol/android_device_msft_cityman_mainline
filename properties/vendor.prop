@@ -41,6 +41,9 @@ ro.launcher.depth.widget=false
 ro.surface_flinger.max_frame_buffer_acquired_buffers=3
 ro.surface_flinger.supports_background_blur=0
 
+# Always-on display: idle mode of the panel, switched by the composer
+ro.vendor.hwc.drm.doze_mode_path=/sys/devices/platform/soc@0/fd900000.mdss/fd998000.dsi/fd998000.dsi.0/idle_mode
+
 # Low memory killer: the values of the 3.10 build
 ro.lmk.kill_heaviest_task=true
 ro.lmk.kill_timeout_ms=100
