@@ -115,6 +115,14 @@ PRODUCT_SOONG_NAMESPACES += \
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/init/rebalance_interrupts-vendor.cityman.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/rebalance_interrupts-vendor.cityman.rc
 
+# GNSS: the modem's GNSS engine through QMI LOC
+PRODUCT_PACKAGES += \
+    android.hardware.gnss-service.qmi \
+    gps_debug.conf.cityman
+
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.location.gps.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.location.gps.xml
+
 # HIDL
 PRODUCT_PACKAGES += \
     vndservicemanager
@@ -131,6 +139,35 @@ PRODUCT_PACKAGES += \
 # Kernel: built apart (kernels/k6/build.sh, VARIANT=android), DTB appended
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 
+# Modem: the firmware of the 3.10 build and the remote EFS storage, read only
+# (mainline/qcom-common installs none for msm8994)
+PRODUCT_PACKAGES += \
+    qrtr-cfg \
+    rmtfs \
+    rmtfs.rc
+
+PRODUCT_COPY_FILES += \
+    vendor/msft/cityman/proprietary/system/etc/firmware/mba.b00:$(TARGET_COPY_OUT_VENDOR)/firmware/mba.b00 \
+    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b00:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b00 \
+    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b01:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b01 \
+    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b03:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b03 \
+    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b04:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b04 \
+    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b05:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b05 \
+    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b06:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b06 \
+    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b07:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b07 \
+    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b08:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b08 \
+    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b09:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b09 \
+    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b10:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b10 \
+    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b11:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b11 \
+    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b12:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b12 \
+    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b13:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b13 \
+    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b14:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b14 \
+    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b18:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b18 \
+    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b19:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b19 \
+    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b20:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b20 \
+    vendor/msft/cityman/proprietary/system/etc/firmware/modem.b22:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b22 \
+    vendor/msft/cityman/proprietary/system/etc/firmware/modem.mdt:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.mdt
+
 # Page size: the kernel uses 4 KB pages. Same values as device/msft/cityman, see
 # TARGET_CPU_VARIANT
 PRODUCT_MAX_PAGE_SIZE_SUPPORTED := 4096
@@ -139,10 +176,6 @@ PRODUCT_NO_BIONIC_PAGE_SIZE_MACRO := false
 # Permissions
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.touchscreen.multitouch.jazzhand.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.touchscreen.multitouch.jazzhand.xml
-
-# No radio HAL yet
-PRODUCT_VENDOR_PROPERTIES += \
-    ro.radio.noril=1
 
 # Scoped Storage
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
@@ -170,6 +203,15 @@ PRODUCT_COPY_FILES += \
 
 # Shipping API level: the last one with a HIDL audio HAL, see vintf/manifest.xml
 PRODUCT_SHIPPING_API_LEVEL := 33
+
+# Telephony: the QMI radio HAL, and the call audio on the ADSP
+PRODUCT_PACKAGES += \
+    android.hardware.radio-service.qmi \
+    call_audio.conf \
+    cityman_call_audio
+
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.telephony.gsm.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.gsm.xml
 
 # Dynamic partitions inside the system partition (no A/B); super.img is
 # written over the system partition, the 3.10 ROM's vendor stays untouched

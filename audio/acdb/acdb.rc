@@ -21,6 +21,9 @@ on post-fs-data
     exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/cityman adm-cal 3 4 48000 0x11132 /data/vendor/audio/acdb/mic.bin
     exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/cityman adm-cal 3 35 48000 0x11132 /data/vendor/audio/acdb/camcorder.bin
     exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/cityman adm-cal 3 8 48000 0x11132 /data/vendor/audio/acdb/headset-mic.bin
+    # calls: earpiece (7) and loudspeaker (14), both with two microphones (41, 43)
+    exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/cityman voice-cal 41 7 0 /data/vendor/audio/acdb/voice-handset.bin
+    exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/cityman voice-cal 43 14 0 /data/vendor/audio/acdb/voice-speaker.bin
     # streams: playback on MultiMedia1 (front end 0), recording on MultiMedia2 (1)
     exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/cityman asm-topologies /data/vendor/audio/acdb/asm-topologies.bin
     exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/cityman asm-cal 0 0x11130 /data/vendor/audio/acdb/asm-playback.bin
