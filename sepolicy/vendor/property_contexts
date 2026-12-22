@@ -3,3 +3,4 @@ persist.vendor.qmiril.    u:object_r:vendor_qmiril_prop:s0
 vendor.audio.call_device  u:object_r:vendor_audio_call_prop:s0 exact string
 vendor.wlan.driver.version    u:object_r:vendor_wlan_version_prop:s0 exact string
 vendor.wlan.firmware.version  u:object_r:vendor_wlan_version_prop:s0 exact string
+persist.vendor.v4l2_codec2.   u:object_r:vendor_v4l2_codec2_prop:s0
