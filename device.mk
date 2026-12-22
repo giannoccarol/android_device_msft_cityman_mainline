@@ -309,7 +309,7 @@ PRODUCT_COPY_FILES += \
 
 # Camcorder profiles, under their own name: the common ones stop at 720p
 PRODUCT_VENDOR_PROPERTIES += \
-    media.settings.xml=/vendor/etc/media_profiles_cityman.xml
+    ro.media.xml_variant.profiles=_cityman
 
 PRODUCT_VENDOR_PROPERTIES += \
     debug.stagefright.c2-poolmask=0xf50000 \

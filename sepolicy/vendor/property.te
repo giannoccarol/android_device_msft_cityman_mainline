@@ -5,3 +5,4 @@
 
 vendor_internal_prop(vendor_qmiril_prop)
 vendor_internal_prop(vendor_audio_call_prop)
+vendor_internal_prop(vendor_wlan_version_prop)

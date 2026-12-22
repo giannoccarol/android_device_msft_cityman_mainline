@@ -4,3 +4,6 @@
 #
 
 allow hal_wifi_default self:netlink_route_socket { create bind write read nlmsg_read nlmsg_readpriv };
+
+# Driver and firmware versions, for the bug reports
+set_prop(hal_wifi_default, vendor_wlan_version_prop)

@@ -1,0 +1,7 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# It allocates the preview buffers: the layout to give them
+get_prop(cameraserver, vendor_minigbm_prop)
