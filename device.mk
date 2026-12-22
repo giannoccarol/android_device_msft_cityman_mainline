@@ -26,8 +26,7 @@ TARGET_AUDIO_POLICY := common-handheld-7.0
 TARGET_SENSORS_HAL := none
 # Vibrator: the PMI8994 haptics, with davigamer987's HAL (see Vibrator below)
 TARGET_VIBRATOR_HAL := pmi8994
-# Off for now: the kernel hangs in the late stage of a suspend
-TARGET_SUPPORTS_SUSPEND := false
+TARGET_SUPPORTS_SUSPEND := true
 # Video: Venus through the V4L2 Codec2 HAL, with this SoC's codec list
 TARGET_MEDIA_C2_HAL := v4l2_codec2
 TARGET_V4L2_CODEC2_USE_EXAMPLE_CONFIGURATION := false
