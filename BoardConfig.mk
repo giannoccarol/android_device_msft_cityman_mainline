@@ -18,18 +18,21 @@ AB_OTA_UPDATER := false
 # their native objects when they are built in one tree
 TARGET_CPU_VARIANT := cortex-a53
 
-# Boot parameters. binder.impl=c overrides the common tree: this kernel is
-# built without Rust. No UART on the phone.
+# Boot parameters. The LK reads 512 characters: what the lines below replace in
+# the common tree is left out (this kernel is built without Rust). No UART on
+# the phone; the watchdog starts with the kernel and resets a phone that hangs.
 BOARD_KERNEL_CMDLINE := \
-    $(MAINLINE_COMMON_ANDROIDBOOT_PARAMS) \
-    $(MAINLINE_COMMON_KERNEL_PARAMS) \
+    $(filter-out androidboot.boot_devices=any,$(MAINLINE_COMMON_ANDROIDBOOT_PARAMS)) \
+    $(filter-out binder.impl=rust,$(MAINLINE_COMMON_KERNEL_PARAMS)) \
     $(MAINLINE_QCOM_SOC_ANDROIDBOOT_PARAMS) \
     androidboot.hardware=cityman_mainline \
     androidboot.verifiedbootstate=orange \
     binder.impl=c \
     clk_ignore_unused \
     pd_ignore_unused \
-    console=tty0
+    console=tty0 \
+    loglevel=4 \
+    qcom_wdt.start_at_probe=1
 
 # Filesystem
 TARGET_USERIMAGES_USE_EXT4 := true
