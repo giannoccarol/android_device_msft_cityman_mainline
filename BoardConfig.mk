@@ -76,3 +76,9 @@ BOARD_RAMDISK_USE_LZ4 := true
 # Recovery: TWRP stays in its partition
 TARGET_NO_RECOVERY := true
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/fstab/fstab.cityman_mainline
+
+# SELinux
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+
+# VINTF
+DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/vintf/manifest.xml

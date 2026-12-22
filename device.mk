@@ -6,7 +6,7 @@
 DEVICE_PATH := device/msft/cityman_mainline
 
 # First bring-up on the mainline kernel: permissive, root console. Parts of the
-# OnePlus 2 tree this one starts from (camera, modem, sensors, audio, trusted
+# OnePlus 2 tree this one starts from (camera, modem, sensors, trusted
 # apps) come back one at a time, with the Lumia's own hardware.
 TARGET_INITIAL_BRINGUP := true
 TARGET_ENABLE_FBKEYBOARD := false
@@ -17,7 +17,11 @@ TARGET_SUPPORTS_32_BIT_APPS := false
 TARGET_GRAPHICS := mesa
 TARGET_GRAPHICS_COMPOSER_HAL := drm_hwcomposer
 TARGET_HEALTH_HAL := default-aidl
-TARGET_AUDIO_HAL := default-aidl
+# Audio: tinyhal with a 64-bit HAL service, installed here for arm64 only (see
+# Audio below), so not mainline/common's tinyhal option
+TARGET_AUDIO_HAL := tinyhal-64
+TARGET_AUDIO_HAL_TYPE := hidl
+TARGET_AUDIO_POLICY := common-handheld-7.0
 TARGET_SENSORS_HAL := none
 TARGET_HAS_VIBRATOR := false
 TARGET_SUPPORTS_SUSPEND := false
@@ -33,6 +37,51 @@ $(call inherit-product, device/mainline/qcom-common/mainline_qcom-common.mk)
 # AAPT
 PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := 560dpi
+
+# Audio: the ADSP firmware and the calibration databases are the ones of the
+# 3.10 build
+PRODUCT_PACKAGES += \
+    acdb.rc \
+    acdbtool \
+    android.hardware.audio.service \
+    android.hardware.audio.effect@7.0-impl:64 \
+    android.hardware.audio@7.1-impl:64 \
+    audio.primary.tinyhal:64 \
+    manifest_mainline_common_audio-hal_tinyhal.xml
+
+$(call soong_config_set,android_hardware_audio,run_64bit,true)
+
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.hardware.audio.primary=tinyhal
+
+PRODUCT_SOONG_NAMESPACES += \
+    external/tinyhal
+
+PRODUCT_COPY_FILES += \
+    frameworks/av/media/libeffects/data/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml \
+    $(DEVICE_PATH)/audio/audio.cityman_mainline.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio.cityman_mainline.xml \
+    vendor/msft/cityman/proprietary/vendor/firmware/adsp.mdt:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.mdt \
+    vendor/msft/cityman/proprietary/vendor/firmware/adsp.b00:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b00 \
+    vendor/msft/cityman/proprietary/vendor/firmware/adsp.b01:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b01 \
+    vendor/msft/cityman/proprietary/vendor/firmware/adsp.b02:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b02 \
+    vendor/msft/cityman/proprietary/vendor/firmware/adsp.b03:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b03 \
+    vendor/msft/cityman/proprietary/vendor/firmware/adsp.b04:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b04 \
+    vendor/msft/cityman/proprietary/vendor/firmware/adsp.b06:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b06 \
+    vendor/msft/cityman/proprietary/vendor/firmware/adsp.b08:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b08 \
+    vendor/msft/cityman/proprietary/vendor/firmware/adsp.b09:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b09 \
+    vendor/msft/cityman/proprietary/vendor/firmware/adsp.b10:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b10 \
+    vendor/msft/cityman/proprietary/vendor/firmware/adsp.b11:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b11 \
+    vendor/msft/cityman/proprietary/vendor/firmware/adsp.b12:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b12 \
+    vendor/msft/cityman/proprietary/vendor/firmware/adsp.b14:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b14 \
+    vendor/msft/cityman/proprietary/vendor/firmware/adsp.b16:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b16 \
+    vendor/msft/cityman/proprietary/vendor/firmware/adsp.b17:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b17 \
+    vendor/msft/cityman/proprietary/vendor/etc/acdbdata/cityman/Cityman_Bluetooth_cal.acdb:$(TARGET_COPY_OUT_VENDOR)/etc/acdbdata/cityman/Cityman_Bluetooth_cal.acdb \
+    vendor/msft/cityman/proprietary/vendor/etc/acdbdata/cityman/Cityman_General_cal.acdb:$(TARGET_COPY_OUT_VENDOR)/etc/acdbdata/cityman/Cityman_General_cal.acdb \
+    vendor/msft/cityman/proprietary/vendor/etc/acdbdata/cityman/Cityman_Global_cal.acdb:$(TARGET_COPY_OUT_VENDOR)/etc/acdbdata/cityman/Cityman_Global_cal.acdb \
+    vendor/msft/cityman/proprietary/vendor/etc/acdbdata/cityman/Cityman_Handset_cal.acdb:$(TARGET_COPY_OUT_VENDOR)/etc/acdbdata/cityman/Cityman_Handset_cal.acdb \
+    vendor/msft/cityman/proprietary/vendor/etc/acdbdata/cityman/Cityman_Hdmi_cal.acdb:$(TARGET_COPY_OUT_VENDOR)/etc/acdbdata/cityman/Cityman_Hdmi_cal.acdb \
+    vendor/msft/cityman/proprietary/vendor/etc/acdbdata/cityman/Cityman_Headset_cal.acdb:$(TARGET_COPY_OUT_VENDOR)/etc/acdbdata/cityman/Cityman_Headset_cal.acdb \
+    vendor/msft/cityman/proprietary/vendor/etc/acdbdata/cityman/Cityman_Speaker_cal.acdb:$(TARGET_COPY_OUT_VENDOR)/etc/acdbdata/cityman/Cityman_Speaker_cal.acdb
 
 # Boot animation
 TARGET_SCREEN_HEIGHT := 2560
@@ -100,9 +149,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 PRODUCT_VENDOR_PROPERTIES += \
     ro.sf.lcd_density=560
 
-# Shipping API level and VINTF target level
-TARGET_FOLLOWS_LATEST_SHIPPING_API_LEVEL := true
-TARGET_FOLLOWS_LATEST_VINTF_TARGET_LEVEL := true
+# Shipping API level: the last one with a HIDL audio HAL, see vintf/manifest.xml
+PRODUCT_SHIPPING_API_LEVEL := 33
 
 # Dynamic partitions inside the system partition (no A/B); super.img is
 # written over the system partition, the 3.10 ROM's vendor stays untouched

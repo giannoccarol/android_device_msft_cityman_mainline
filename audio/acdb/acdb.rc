@@ -1,0 +1,27 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+# Audio calibration from the phone's own databases, for the audio HAL's device
+# paths: the topology and parameters of each device's COPP (ACDB device, app
+# type, rate) and of the playback and recording streams. Without the databases
+# nothing is written and the paths leave the calibration alone.
+#
+on post-fs-data
+    mkdir /data/vendor/audio 0770 audioserver audio
+    mkdir /data/vendor/audio/acdb 0750 audioserver audio
+    # the audio HAL's own state
+    mkdir /data/vendor/audio/hal 0770 audioserver audio
+    exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/cityman adm-topologies /data/vendor/audio/acdb/adm-topologies.bin
+    # playback (app 0x11130): speaker on QUAT MI2S (22), earpiece and headphones on SLIMbus 0 RX (2)
+    exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/cityman adm-cal 22 14 48000 0x11130 /data/vendor/audio/acdb/speaker.bin
+    exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/cityman adm-cal 2 7 48000 0x11130 /data/vendor/audio/acdb/earpiece.bin
+    exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/cityman adm-cal 2 10 48000 0x11130 /data/vendor/audio/acdb/headphones.bin
+    # recording (app 0x11132) on SLIMbus 0 TX (3): handset, speakerphone and headset microphones
+    exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/cityman adm-cal 3 4 48000 0x11132 /data/vendor/audio/acdb/mic.bin
+    exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/cityman adm-cal 3 11 48000 0x11132 /data/vendor/audio/acdb/speaker-mic.bin
+    exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/cityman adm-cal 3 8 48000 0x11132 /data/vendor/audio/acdb/headset-mic.bin
+    # streams: playback on MultiMedia1 (front end 0), recording on MultiMedia2 (1)
+    exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/cityman asm-topologies /data/vendor/audio/acdb/asm-topologies.bin
+    exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/cityman asm-cal 0 0x11130 /data/vendor/audio/acdb/asm-playback.bin
+    exec - audioserver audio -- /vendor/bin/acdbtool /vendor/etc/acdbdata/cityman asm-cal 1 0x11132 /data/vendor/audio/acdb/asm-record.bin

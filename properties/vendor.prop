@@ -5,6 +5,9 @@ persist.sys.zram_enabled=1
 # mangled opcodes, which the stack treats as fatal
 bluetooth.core.le.vendor_capabilities.enabled=false
 
+# ADSP: the firmware of the 3.10 build, split in segments
+vendor.remoteproc.adsp.firmware=adsp.mdt
+
 # Modem: not started yet
 ro.vendor.qcom.soc.enable_modem_services=0
 

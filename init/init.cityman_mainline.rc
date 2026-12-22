@@ -17,6 +17,10 @@ on late-fs
     # Mount RW partitions which need run fsck
     mount_all --late
 
+# The ADSP (audio): built in, it asks for its firmware before /vendor is mounted
+on post-fs
+    trigger start_all_remoteproc
+
 # Bring-up only: a boot that hangs without USB restarts by itself
 service vendor.cityman_bootguard /vendor/bin/cityman_bootguard.sh
     user root

@@ -1,0 +1,150 @@
+<!--
+    SPDX-FileCopyrightText: The LineageOS Project
+    SPDX-License-Identifier: Apache-2.0
+-->
+<!--
+    tinyhal: MultiMedia1 (PCM 0) plays through QUAT MI2S into the TAS2553
+    (loudspeaker) or through SLIMbus into the WCD9330 (headset jack on RX1 and
+    RX2, earpiece on RX1). MultiMedia2 (PCM 1) records from the WCD9330 through
+    SLIMbus TX7: digital microphone 1 is the one of the handset, 3 the one of
+    the speakerphone and camcorder, analog microphone 2 the headset's.
+    The gains are the ones of the 3.10 build. "ADM Calibration" and "ASM
+    Calibration" are generated at boot from the phone's databases by acdbtool.
+-->
+<audiohal>
+    <mixer card="0">
+        <init>
+            <ctl name="SLIM RX1 MUX" val="AIF1_PB"/>
+            <ctl name="SLIM RX2 MUX" val="AIF1_PB"/>
+            <ctl name="RX1 MIX1 INP1" val="RX1"/>
+            <ctl name="RX1 INTERP" val="RX1 MIX2"/>
+            <ctl name="RX2 INTERP" val="RX2 MIX2"/>
+            <ctl name="CLASS_H_DSM MUX" val="DSM_HPHL_RX1"/>
+            <!-- The amplifier takes both channels, at +8 dB: do not raise it,
+                 with an old battery it can switch the phone off -->
+            <ctl name="DIN source" val="Left + Right average"/>
+            <ctl name="Speaker Driver Playback Volume" val="15"/>
+            <ctl name="MultiMedia2 Mixer SLIMBUS_0_TX" val="1"/>
+            <ctl name="AIF1_CAP Mixer SLIM TX7" val="1"/>
+            <ctl name="DEC1 MUX" val="DMIC1"/>
+            <ctl name="DEC3 MUX" val="DMIC3"/>
+            <ctl name="DEC5 MUX" val="ADC2"/>
+            <ctl name="SLIM TX7 MUX" val="DEC1"/>
+            <ctl name="DEC1 Volume" val="98"/>
+            <ctl name="DEC3 Volume" val="98"/>
+            <ctl name="DEC5 Volume" val="84"/>
+            <ctl name="ADC2 Volume" val="12"/>
+            <ctl name="ADM Custom Topologies" file="/data/vendor/audio/acdb/adm-topologies.bin"/>
+            <ctl name="ASM Custom Topologies" file="/data/vendor/audio/acdb/asm-topologies.bin"/>
+            <ctl name="ASM Calibration" file="/data/vendor/audio/acdb/asm-playback.bin"/>
+            <ctl name="ASM Calibration" file="/data/vendor/audio/acdb/asm-record.bin"/>
+        </init>
+    </mixer>
+    <device name="speaker">
+        <path name="on">
+            <ctl name="ADM Calibration" file="/data/vendor/audio/acdb/speaker.bin"/>
+        </path>
+        <path name="pcm_on">
+            <ctl name="QUAT_MI2S_RX Audio Mixer MultiMedia1" val="1"/>
+        </path>
+        <path name="pcm_off">
+            <ctl name="QUAT_MI2S_RX Audio Mixer MultiMedia1" val="0"/>
+        </path>
+    </device>
+    <device name="headphone">
+        <path name="on">
+            <ctl name="ADM Calibration" file="/data/vendor/audio/acdb/headphones.bin"/>
+            <ctl name="RX1 Digital Volume" val="75"/>
+            <ctl name="RX2 Digital Volume" val="75"/>
+            <ctl name="HPHL Volume" val="20"/>
+            <ctl name="HPHR Volume" val="20"/>
+            <ctl name="RX2 MIX1 INP1" val="RX2"/>
+            <ctl name="HPHL DAC Switch" val="1"/>
+        </path>
+        <path name="off">
+            <ctl name="HPHL DAC Switch" val="0"/>
+            <ctl name="RX2 MIX1 INP1" val="ZERO"/>
+        </path>
+        <path name="pcm_on">
+            <ctl name="SLIMBUS_0_RX Audio Mixer MultiMedia1" val="1"/>
+        </path>
+        <path name="pcm_off">
+            <ctl name="SLIMBUS_0_RX Audio Mixer MultiMedia1" val="0"/>
+        </path>
+    </device>
+    <device name="headset">
+        <path name="on">
+            <ctl name="ADM Calibration" file="/data/vendor/audio/acdb/headphones.bin"/>
+            <ctl name="RX1 Digital Volume" val="75"/>
+            <ctl name="RX2 Digital Volume" val="75"/>
+            <ctl name="HPHL Volume" val="20"/>
+            <ctl name="HPHR Volume" val="20"/>
+            <ctl name="RX2 MIX1 INP1" val="RX2"/>
+            <ctl name="HPHL DAC Switch" val="1"/>
+        </path>
+        <path name="off">
+            <ctl name="HPHL DAC Switch" val="0"/>
+            <ctl name="RX2 MIX1 INP1" val="ZERO"/>
+        </path>
+        <path name="pcm_on">
+            <ctl name="SLIMBUS_0_RX Audio Mixer MultiMedia1" val="1"/>
+        </path>
+        <path name="pcm_off">
+            <ctl name="SLIMBUS_0_RX Audio Mixer MultiMedia1" val="0"/>
+        </path>
+    </device>
+    <!--
+        Both channels go into RX1: the earpiece is mono, and a SLIMbus port
+        that nothing reads stalls the stream
+    -->
+    <device name="earpiece">
+        <path name="on">
+            <ctl name="ADM Calibration" file="/data/vendor/audio/acdb/earpiece.bin"/>
+            <ctl name="RX1 MIX1 INP2" val="RX2"/>
+            <ctl name="RX1 Digital Volume" val="84"/>
+            <ctl name="DAC1 Switch" val="1"/>
+        </path>
+        <path name="off">
+            <ctl name="DAC1 Switch" val="0"/>
+            <ctl name="RX1 MIX1 INP2" val="ZERO"/>
+        </path>
+        <path name="pcm_on">
+            <ctl name="SLIMBUS_0_RX Audio Mixer MultiMedia1" val="1"/>
+        </path>
+        <path name="pcm_off">
+            <ctl name="SLIMBUS_0_RX Audio Mixer MultiMedia1" val="0"/>
+        </path>
+    </device>
+    <!--
+        Capture always has a microphone on SLIM TX7: the handset's from init,
+        until a route picks another. The "off" paths of the input devices are
+        empty but must be there: tinyhal counts a device's users through its on
+        and off paths, and without one the "on" path runs only once.
+    -->
+    <device name="mic">
+        <path name="on">
+            <ctl name="SLIM TX7 MUX" val="DEC1"/>
+            <ctl name="ADM Calibration" file="/data/vendor/audio/acdb/mic.bin"/>
+        </path>
+        <path name="off"/>
+    </device>
+    <device name="back mic">
+        <path name="on">
+            <ctl name="SLIM TX7 MUX" val="DEC3"/>
+            <ctl name="ADM Calibration" file="/data/vendor/audio/acdb/speaker-mic.bin"/>
+        </path>
+        <path name="off"/>
+    </device>
+    <device name="headset_in">
+        <path name="on">
+            <ctl name="SLIM TX7 MUX" val="DEC5"/>
+            <ctl name="ADM Calibration" file="/data/vendor/audio/acdb/headset-mic.bin"/>
+        </path>
+        <path name="off"/>
+    </device>
+    <stream type="pcm" dir="out" card="0" device="0" period_size="960" period_count="4">
+        <enable path="pcm_on"/>
+        <disable path="pcm_off"/>
+    </stream>
+    <stream type="pcm" dir="in" card="0" device="1" period_size="512" period_count="4"/>
+</audiohal>
