@@ -13,6 +13,7 @@ firmware_directories /vendor/firmware/
 
 # Double tap to wake, switched by the power HAL
 /sys/devices/platform/soc@0/f9923000.i2c/i2c-0/0-004b/rmi4-*/rmi4-*.fn12 gestures/double_tap 0664 system system
+/sys/devices/platform/soc@0/f9923000.i2c/i2c-0/0-004b/rmi4-*/rmi4-*.fn12 gestures/interactive 0664 system system
 
 # Charging control (lineage health HAL)
 /sys/devices/platform/soc@0/fc4cf000.spmi/spmi-0/0-02/fc4cf000.spmi:pmic@2:charger@1000/power_supply/qcom-smbchg-usb charge_behaviour 0664 system system
