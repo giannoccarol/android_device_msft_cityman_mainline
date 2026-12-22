@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: CC0-1.0
+%YAML 1.1
+---
+# Lumia 950 XL front camera (VS6955) on the VFE 4.6 hardware ISP
+version: 1
+algorithms:
+  - Base:
+      modes:
+      - size: [ 2600, 1944 ]
+        bg: [ 64, 48 ]
+        records: vs6955-2600x1944.bin
+      - size: [ 1304, 972 ]
+        bg: [ 64, 48 ]
+        records: vs6955-1304x972.bin
+  - Agc:
+      # 50 Hz mains: lamps flicker at 100 Hz
+      flickerPeriod: 10000
+      relativeLuminanceTarget: [ 0, 0.196, 100000, 0.196 ]
+      # The exposure grows to 1/30 s, the gain to 8x, then the exposure to 1/15 s
+      # when the frame rate range allows it
+      AeExposureMode:
+        ExposureNormal:
+          exposureTime: [ 33333, 66667 ]
+          gain: [ 8.0, 8.0 ]
+  - Awb:
+      algorithm: grey
+      # Digital gain past the analogue maximum, through the WB gains
+      maxDigitalGain: 2.0
+      colourGains:
+        - ct: 2300   # Horizon
+          gains: [ 0.8300, 3.3200 ]
+        - ct: 2850   # A
+          gains: [ 1.1200, 2.3800 ]
+        - ct: 4000   # TL84
+          gains: [ 1.3150, 1.9300 ]
+        - ct: 5000   # D50
+          gains: [ 1.7000, 1.6000 ]
+        - ct: 6500   # D65
+          gains: [ 1.9600, 1.3350 ]
+        - ct: 7500   # D75
+          gains: [ 2.1100, 1.2620 ]
+  - Ccm:
+      # The matrices of the module, from its Windows calibration file
+      ccms:
+        - ct: 2850   # A
+          ccm: [ 1.894608, -0.420303, -0.474304, -0.522003, 1.548798, -0.026794, -0.323700, -1.355804, 2.679504 ]
+          offsets: [ 0, 0, 0 ]
+        - ct: 4000   # TL84
+          ccm: [ 2.252701, -1.092102, -0.160599, -0.535797, 1.679398, -0.143600, -0.087708, -1.244904, 2.332611 ]
+          offsets: [ 0, 0, 0 ]
+        - ct: 5000   # D50
+          ccm: [ 2.133392, -0.697800, -0.435593, -0.563904, 1.651901, -0.087997, -0.140106, -1.168396, 2.308502 ]
+          offsets: [ 0, 0, 0 ]
+        - ct: 6500   # D65
+          ccm: [ 1.952499, -0.595200, -0.357300, -0.454300, 1.586105, -0.131805, -0.031097, -0.820206, 1.851303 ]
+          offsets: [ 0, 0, 0 ]
+        - ct: 7500   # D75
+          ccm: [ 1.896896, -0.578598, -0.318298, -0.412994, 1.591995, -0.179001, -0.016098, -0.692902, 1.709000 ]
+          offsets: [ 0, 0, 0 ]
+  # Adaptive Bayer filter and chroma suppression per gain region: the ones of the
+  # rear camera of the OnePlus 2, to start from
+  - Denoise:
+      regions:
+        - gain: [ 0.0, 1.22 ]
+          records: ov13860-dn-0.bin
+        - gain: [ 1.22, 2.6 ]
+          records: ov13860-dn-1.bin
+        - gain: [ 2.6, 6.69 ]
+          records: ov13860-dn-2.bin
+        - gain: [ 6.69, 11.65 ]
+          records: ov13860-dn-3.bin
+        - gain: [ 11.65, 19.25 ]
+          records: ov13860-dn-4.bin
+        - gain: [ 19.25, 64.0 ]
+          records: ov13860-dn-5.bin

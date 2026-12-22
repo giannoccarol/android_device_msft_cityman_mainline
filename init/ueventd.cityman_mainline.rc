@@ -26,3 +26,7 @@ firmware_directories /vendor/firmware/
 
 # Always-on display: the composer puts the panel in its idle mode
 /sys/devices/platform/soc@0/fd900000.mdss/fd998000.dsi/fd998000.dsi.0 idle_mode 0664 system graphics
+
+# The camera HAL drives the flash LED as a torch, and the noise reduction
+/sys/devices/platform/soc@0/fda0c000.cci/i2c-*/*-0030/leds/white:flash brightness 0664 cameraserver camera
+/dev/qcom-cpp             0660   system     camera

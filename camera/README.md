@@ -1,0 +1,11 @@
+# Cameras
+
+libcamera with the hardware image processor of the MSM8994 (CAMSS, VFE 4.6), as made by davigamer987 for the
+OnePlus 2 (https://github.com/msm8994-mainline). The Lumia parts are the two sensors, the lens and what is here.
+
+| File | What it is | Source |
+| --- | --- | --- |
+| `ipa/imx230.yaml`, `ipa/vs6955.yaml` | exposure, white balance, colours and focus | colour matrices and white balance from the calibration of the camera modules; layout and the other values from davigamer987 |
+| `ipa/imx230-*.bin`, `ipa/vs6955-*.bin` | state of the image processor for each sensor mode | made by `generate.sh` from `ov13860-4224x3120.bin` of davigamer987, with the black level, lens shading, colour order and size of our sensors |
+| `ipa/ov13860-*.bin` | noise reduction for each gain | davigamer987, unchanged |
+| `imx230.mesh`, `vs6955.mesh` | lens shading gains, 13 rows of 17 for R, Gr, Gb, B | tuning files of the 3.10 build |

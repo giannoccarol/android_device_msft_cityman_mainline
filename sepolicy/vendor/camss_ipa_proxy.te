@@ -1,0 +1,9 @@
+# libcamera IPA module for CAMSS, isolated from the camera HAL
+type camss_ipa_proxy, domain;
+type camss_ipa_proxy_exec, exec_type, vendor_file_type, file_type;
+
+allow camss_ipa_proxy hal_camera_default:fd use;
+allow camss_ipa_proxy hal_camera_default:unix_stream_socket { read write getattr };
+allow camss_ipa_proxy dmabuf_system_heap_device:chr_file r_file_perms;
+
+allow camss_ipa_proxy hal_camera_default:unix_dgram_socket { read write };

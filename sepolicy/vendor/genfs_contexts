@@ -51,3 +51,7 @@ genfscon sysfs /devices/platform/soc@0/f9923000.i2c/i2c-0/0-004b/rmi4-00/rmi4-00
 genfscon proc /sys/vm/dirty_ratio u:object_r:proc_dirty:s0
 genfscon proc /sys/vm/swappiness u:object_r:vendor_proc_swappiness:s0
 genfscon sysfs /module/ath10k_core/parameters u:object_r:vendor_sysfs_ath10k:s0
+# Camera: the media graph, the sensors and the flash LED
+genfscon sysfs /devices/platform/soc@0/fda0ac00.camss u:object_r:vendor_sysfs_camera:s0
+genfscon sysfs /devices/platform/soc@0/fda0c000.cci u:object_r:vendor_sysfs_camera:s0
+genfscon sysfs /bus/media/devices u:object_r:vendor_sysfs_camera:s0

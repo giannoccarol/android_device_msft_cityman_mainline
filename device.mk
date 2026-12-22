@@ -33,10 +33,30 @@ TARGET_V4L2_CODEC2_USE_EXAMPLE_CONFIGURATION := false
 # Power: libperfmgr power HAL (boosts on touch and app launch, CPU limits in low
 # power and sustained performance modes)
 TARGET_POWER_HAL := perfmgr-lineage
+# Camera: libcamera on the hardware image processor (camera/README.md)
+TARGET_CAMERA_PROVIDER_HAL := libcamera
 include device/mainline/qcom-common/optional/options.mk
 
 # Inherit from mainline/qcom-common
 $(call inherit-product, device/mainline/qcom-common/mainline_qcom-common.mk)
+
+# Camera
+PRODUCT_PACKAGES += \
+    camss_ipa_proxy \
+    ipa_camss
+
+PRODUCT_COPY_FILES += \
+    $(foreach f,$(notdir $(wildcard $(DEVICE_PATH)/camera/ipa/*)),\
+        $(DEVICE_PATH)/camera/ipa/$(f):$(TARGET_COPY_OUT_VENDOR)/etc/libcamera/ipa/camss/$(f)) \
+    $(DEVICE_PATH)/camera/ipa/ov13860-cpp-wnr.bin:$(TARGET_COPY_OUT_VENDOR)/etc/libcamera/ipa/camss/imx230-cpp-wnr.bin \
+    $(DEVICE_PATH)/camera/ipa/ov13860-cpp-wnr.bin:$(TARGET_COPY_OUT_VENDOR)/etc/libcamera/ipa/camss/vs6955-cpp-wnr.bin \
+    frameworks/native/data/etc/android.hardware.camera.flash-autofocus.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.flash-autofocus.xml \
+    vendor/msft/cityman/proprietary/vendor/firmware/cpp_firmware_v1_8_0.fw:$(TARGET_COPY_OUT_VENDOR)/firmware/qcom/msm8994/cpp_firmware_v1_8_0.fw
+
+# Preview buffers take the packed layout the camera writes, so the frames are
+# not copied
+PRODUCT_VENDOR_PROPERTIES += \
+    vendor.minigbm.packed_camera_scanout=true
 
 # AAPT
 PRODUCT_AAPT_CONFIG := normal
@@ -283,7 +303,12 @@ PRODUCT_COPY_FILES += \
 
 # Video
 PRODUCT_COPY_FILES += \
-    $(DEVICE_PATH)/media/media_codecs_c2.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_c2.xml
+    $(DEVICE_PATH)/media/media_codecs_c2.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_c2.xml \
+    $(DEVICE_PATH)/media/media_profiles_cityman.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_cityman.xml
+
+# Camcorder profiles, under their own name: the common ones stop at 720p
+PRODUCT_VENDOR_PROPERTIES += \
+    media.settings.xml=/vendor/etc/media_profiles_cityman.xml
 
 PRODUCT_VENDOR_PROPERTIES += \
     debug.stagefright.c2-poolmask=0xf50000 \
