@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: The LineageOS Project
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- ath10k has no scheduled scan: with the screen off the framework looks for
+         the saved networks itself, on a timer -->
+    <bool translatable="false" name="config_wifiSwPnoEnabled">true</bool>
+</resources>

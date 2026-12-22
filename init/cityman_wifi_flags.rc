@@ -1,0 +1,9 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# ath10k has no scheduled scan. The framework can look for the saved networks
+# itself with the screen off, but asks for this flag besides the overlay.
+on property:sys.boot_completed=1
+    exec_background u:r:shell:s0 shell shell -- /system/bin/sh -c "cmd device_config put wifi software_pno_enabled true"

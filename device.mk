@@ -115,6 +115,8 @@ $(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/prebuilt/firmware/ath10k/QCA6174/hw3.0/firmware-6.bin:$(TARGET_COPY_OUT_RAMDISK)/lib/firmware/ath10k/QCA6174/hw3.0/firmware-6.bin \
     vendor/msft/cityman/proprietary/vendor/firmware/bdwlan30.bin:$(TARGET_COPY_OUT_RAMDISK)/lib/firmware/ath10k/QCA6174/hw3.0/board.bin \
+    external/wireless-regdb/regulatory.db:$(TARGET_COPY_OUT_RAMDISK)/lib/firmware/regulatory.db \
+    external/wireless-regdb/regulatory.db.p7s:$(TARGET_COPY_OUT_RAMDISK)/lib/firmware/regulatory.db.p7s \
     vendor/msft/cityman/proprietary/vendor/firmware/venus.mbn:$(TARGET_COPY_OUT_RAMDISK)/lib/firmware/venus.mbn \
     $(DEVICE_PATH)/prebuilt/firmware/qca/nvm_00440302.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/qca/nvm_00440302.bin \
     $(DEVICE_PATH)/prebuilt/firmware/qca/rampatch_00440302.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/qca/rampatch_00440302.bin
@@ -134,6 +136,17 @@ PRODUCT_COPY_FILES += \
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \
     $(DEVICE_PATH)/overlays/overlay
+
+PRODUCT_PACKAGES += \
+    CitymanWifiOverlay
+
+# Wi-Fi
+PRODUCT_PACKAGES += \
+    android.hardware.wifi-service
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/init/cityman_wifi_flags.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/cityman_wifi_flags.rc
+PRODUCT_SOONG_NAMESPACES += \
+    device/generic/goldfish
 
 # IRQ balancing: device interrupts spread over the Cortex-A53 cores
 PRODUCT_PACKAGES += \

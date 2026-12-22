@@ -86,6 +86,9 @@ on boot
     write /proc/sys/vm/dirty_ratio 15
     write /proc/sys/vm/dirty_background_ratio 1
 
+    # The Wi-Fi wakes the phone up for the traffic of its connections
+    write /sys/module/ath10k_core/parameters/wow_unicast 1
+
 on property:sys.boot_completed=1
     write /sys/block/mmcblk1/queue/read_ahead_kb 128
     write /sys/block/dm-0/queue/read_ahead_kb 128
