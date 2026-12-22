@@ -7,14 +7,12 @@ starts from davigamer987's OnePlus 2 tree, the same SoC (MSM8994), cut down to
 what a first boot needs.
 
 Work in progress: Android boots to the home screen with display, touch, GPU,
-Wi-Fi, CPU scaling, audio, sensors, vibration and charging at 1.5 A from USB-C.
-Bluetooth turns on but has not been used yet. No cameras or suspend. There is
-nothing to install here.
+Wi-Fi, CPU scaling, audio, sensors, vibration, charging at 1.5 A from USB-C and
+the microSD card. The modem starts and the GPS hears satellites; calls, data and
+messages have not been tried yet, and neither has Bluetooth past turning it on.
+No cameras. There is nothing to install here.
 
-**This branch adds the modem** (calls, data, messages, GPS). It builds and has
-never been started: do not flash it. It needs the kernel branch `wip-modem` and
-the options of the modem in the kernel configuration. The remote storage of the
-modem is opened read only.
+The remote storage of the modem (the EFS partitions) is opened read only.
 
 ## How it is built
 
@@ -41,8 +39,9 @@ This tree is mostly the work of others:
   audio of this tree is also theirs: the sound drivers of the WCD9330 and the
   MSM8994, `acdbtool` and the layout of the audio routes. So is the vibration:
   the PMI8994 haptics driver and the HAL in `vibrator`. The QMI radio HAL
-  (`radio`), the GNSS HAL (`gnss`) and the call audio (`audio/call_audio`) of
-  this branch are theirs as well.
+  (`radio`), the GNSS HAL (`gnss`), the call audio (`audio/call_audio`), the list
+  of video codecs, the double tap setup and most of the SELinux rules are theirs
+  as well.
 - **Yumi Yukimura** (me-cafebabe) for the Android builds of `glib`, `libqmi` and
   `libqrtr-glib`; the **libqmi** authors (Aleksander Morgado and contributors);
   **Bjorn Andersson** and Linaro for `rmtfs` and QRTR; **AOSP** for libminradio.
@@ -54,6 +53,8 @@ This tree is mostly the work of others:
 - **sonic011gamer**, **EpicLPer**, djokcho, j0sh1x and
   [Android4Lumia950](https://github.com/Android4Lumia950): the Lumia kernel
   bring-up, 3.10 and mainline, and the firmware package.
+- **NXP** for the NFC service of the PN547 and the interface of its kernel driver;
+  **Google** for the Pixel thermal HAL.
 - **Mesa** and freedreno (Rob Clark, Ilia Mirkin and contributors),
   **drm_hwcomposer** (Roman Stratiienko, Robert Foss and contributors),
   **minigbm** (ChromiumOS), **tinyhal** (Richard Fitzgerald, Cirrus Logic),
