@@ -56,6 +56,7 @@ void RadioNetwork::setupIndications() {
     auto* in = qmi_message_nas_register_indications_input_new();
     qmi_message_nas_register_indications_input_set_serving_system_events(in, TRUE, nullptr);
     qmi_message_nas_register_indications_input_set_signal_info(in, TRUE, nullptr);
+    qmi_message_nas_register_indications_input_set_system_info(in, TRUE, nullptr);
     auto out = QMI_SYNC(nas, register_indications, nas(), in, &err);
     qmi_message_nas_register_indications_input_unref(in);
     if (!out) LOG(WARNING) << "nas register_indications: " << err->message;
@@ -75,6 +76,11 @@ void RadioNetwork::setupIndications() {
 
     m.onIndication<QmiIndicationNasServingSystemOutput>(
             QMI_CLIENT(nas()), "serving-system", [this](QmiIndicationNasServingSystemOutput*) {
+                indicate()->networkStateChanged(RadioIndicationType::UNSOLICITED);
+            });
+    /* emergency only service comes and goes without a serving system event */
+    m.onIndication<QmiIndicationNasSystemInfoOutput>(
+            QMI_CLIENT(nas()), "system-info", [this](QmiIndicationNasSystemInfoOutput*) {
                 indicate()->networkStateChanged(RadioIndicationType::UNSOLICITED);
             });
     m.onIndication<QmiIndicationNasSignalInfoOutput>(
@@ -340,6 +346,51 @@ ScopedAStatus RadioNetwork::getSignalStrength(int32_t serial) {
     LOG_CALL;
     mExec.post([this, serial] { respond()->getSignalStrengthResponse(noError(serial), querySignal()); });
     return ok();
+}
+
+/*
+ * The base class asks this object for the registration state and wants the
+ * answer before the call returns: here the modem answers later, on mExec.
+ */
+std::vector<aidl::CellInfo> RadioNetwork::queryCells() {
+    auto state = toRegState(queryServing(), true);
+    if (state.cellIdentity.getTag() == aidl::CellIdentity::Tag::noinit) return {};
+    return {minimal::structs::makeCellInfo(state, querySignal())};
+}
+
+ScopedAStatus RadioNetwork::getCellInfoList(int32_t serial) {
+    LOG_CALL;
+    mExec.post([this, serial] {
+        if (!QmiModem::get().isReady()) {
+            respond()->getCellInfoListResponse(errorResponse(serial, RadioError::RADIO_NOT_AVAILABLE),
+                                               {});
+            return;
+        }
+        respond()->getCellInfoListResponse(noError(serial), queryCells());
+    });
+    return ok();
+}
+
+ScopedAStatus RadioNetwork::getOperator(int32_t serial) {
+    LOG_CALL;
+    mExec.post([this, serial] {
+        if (!QmiModem::get().isReady()) {
+            respond()->getOperatorResponse(errorResponse(serial, RadioError::RADIO_NOT_AVAILABLE), {},
+                                           {}, {});
+            return;
+        }
+        auto s = queryServing();
+        respond()->getOperatorResponse(noError(serial), s.name, s.name, s.mcc + s.mnc);
+    });
+    return ok();
+}
+
+void RadioNetwork::onUpdatedResponseFunctions() {
+    mExec.post([this] {
+        if (!QmiModem::get().isReady()) return;
+        indicate()->cellInfoList(RadioIndicationType::UNSOLICITED, queryCells());
+        indicate()->currentSignalStrength(RadioIndicationType::UNSOLICITED, querySignal());
+    });
 }
 
 ScopedAStatus RadioNetwork::getNetworkSelectionMode(int32_t serial) {
