@@ -11,4 +11,5 @@ userdebug_or_eng(`
     init_daemon_domain(cityman_bootguard)
     permissive cityman_bootguard;
     allow cityman_bootguard vendor_toolbox_exec:file execute_no_trans;
+    get_prop(cityman_bootguard, boot_status_prop)
 ')
