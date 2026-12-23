@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- The USB-C port changes role by itself with this kernel -->
+    <bool name="config_usb_otg_tile">false</bool>
+    <string name="config_power_profile_property" translatable="false">persist.sys.cityman.power_profile</string>
+</resources>

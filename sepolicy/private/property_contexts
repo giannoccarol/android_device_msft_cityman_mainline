@@ -1,0 +1,6 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+persist.sys.cityman.power_profile  u:object_r:cityman_power_profile_prop:s0 exact int

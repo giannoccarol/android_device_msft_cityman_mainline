@@ -87,6 +87,7 @@ TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/fstab/fstab.cityman_mainline
 # SELinux
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
+SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/public
 
 # Wi-Fi: the HAL of AOSP on plain nl80211. One station with Wi-Fi Direct, or an
 # access point, as in the 3.10 build

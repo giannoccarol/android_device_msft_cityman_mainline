@@ -1,0 +1,7 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Performance profile: chosen in Settings (system uid), read by the power HAL
+system_restricted_prop(cityman_power_profile_prop)

@@ -1,0 +1,7 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# CitymanParts stores the chosen performance profile
+set_prop(system_app, cityman_power_profile_prop)

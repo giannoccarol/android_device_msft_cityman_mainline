@@ -108,6 +108,13 @@ PRODUCT_COPY_FILES += \
     vendor/msft/cityman/proprietary/vendor/etc/acdbdata/cityman/Cityman_Headset_cal.acdb:$(TARGET_COPY_OUT_VENDOR)/etc/acdbdata/cityman/Cityman_Headset_cal.acdb \
     vendor/msft/cityman/proprietary/vendor/etc/acdbdata/cityman/Cityman_Speaker_cal.acdb:$(TARGET_COPY_OUT_VENDOR)/etc/acdbdata/cityman/Cityman_Speaker_cal.acdb
 
+# Apps of the 3.10 build: performance profiles and camera button (CitymanParts),
+# and the Arco camera app (prebuilt release, updatable from GitHub)
+PRODUCT_PACKAGES += \
+    Arco \
+    CitymanKeyHandler \
+    CitymanParts
+
 # Boot animation
 TARGET_SCREEN_HEIGHT := 2560
 TARGET_SCREEN_WIDTH := 1440
@@ -235,6 +242,9 @@ PRODUCT_COPY_FILES += \
     vendor/msft/cityman/proprietary/system/etc/firmware/modem.b20:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b20 \
     vendor/msft/cityman/proprietary/system/etc/firmware/modem.b22:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.b22 \
     vendor/msft/cityman/proprietary/system/etc/firmware/modem.mdt:$(TARGET_COPY_OUT_VENDOR)/firmware/modem.mdt
+
+# Power: the performance profiles, linked into the power HAL
+$(call soong_config_set,power_libperfmgr,mode_extension_lib,//$(DEVICE_PATH)/power:libperfmgr-ext-cityman)
 
 # Page size: the kernel uses 4 KB pages. Same values as device/msft/cityman, see
 # TARGET_CPU_VARIANT

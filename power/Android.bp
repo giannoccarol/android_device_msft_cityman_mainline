@@ -8,3 +8,27 @@ prebuilt_etc {
     vendor: true,
     src: "powerhint.json",
 }
+
+// Linked into the power HAL (power_libperfmgr/mode_extension_lib)
+cc_library_static {
+    name: "libperfmgr-ext-cityman",
+    srcs: ["PowerModeExtension.cpp"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-Wextra",
+    ],
+    shared_libs: [
+        "//hardware/google/pixel/power-libperfmgr:libperfmgr",
+        "libbase",
+        "libcutils",
+        "liblog",
+        "libutils",
+    ],
+    static_libs: [
+        "libaconfig_storage_read_api_cc",
+        "powerhal_flags-aconfig-cc",
+    ],
+    defaults: ["android.hardware.power-ndk_shared"],
+    vendor: true,
+}
