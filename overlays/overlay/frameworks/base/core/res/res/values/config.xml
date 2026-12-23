@@ -130,4 +130,24 @@
         <item>"gprs:4092,8760,11680,4096,8760,11680"</item>
         <item>"evdo:4094,87380,524288,4096,16384,262144"</item>
     </string-array>
+
+    <!-- Windows with square corners, as on the 3.10 build: rounded ones cost GPU time -->
+    <bool name="config_supportsRoundedCornersOnWindows">false</bool>
+
+    <!-- The power HAL has a sustained performance mode -->
+    <bool name="config_sustainedPerformanceModeSupported">true</bool>
+
+    <!-- Bluetooth controller, for the battery statistics (power_profile.xml) -->
+    <integer translatable="false" name="config_bluetooth_operating_voltage_mv">3300</integer>
+
+    <!-- SIM cards can be changed with the phone on -->
+    <bool name="config_hotswapCapable">true</bool>
+
+    <!-- The modem keeps the network the user has chosen -->
+    <bool translatable="false" name="skip_restoring_network_selection">true</bool>
+    <bool name="config_switch_phone_on_voice_reg_state_change">false</bool>
+
+    <!-- What the MMS servers of the operators know -->
+    <string name="config_mms_user_agent" translatable="false">Nexus5X</string>
+    <string name="config_mms_user_agent_profile_url" translatable="false">http://gsm.lge.com/html/gsm/ZTtB_KsOlQIGkFIA/Nexus5X-M3.xml</string>
 </resources>

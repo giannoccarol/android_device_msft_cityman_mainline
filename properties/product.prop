@@ -4,3 +4,12 @@ ro.config.app_compaction=true
 # Graphics
 ro.launcher.depth.overview=false
 ro.launcher.depth.widget=false
+
+# Calls: the volume has seven steps
+ro.config.vc_call_vol_steps=7
+
+# Repeated crashes never lead to erasing the data
+persist.sys.disable_rescue=true
+
+# The name of the phone in the videos
+media.recorder.show_manufacturer_and_model=true
