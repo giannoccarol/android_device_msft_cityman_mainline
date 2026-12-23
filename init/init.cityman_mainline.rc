@@ -53,6 +53,10 @@ on fs && property:ro.debuggable=1
     start vendor.cityman_bootguard
 
 on init
+    # A clock goes up at once and down after 40 ms, as with the interactive
+    # governor of the 3.10 build: each change costs 1 to 3 ms here
+    write /sys/devices/system/cpu/cpufreq/schedutil/down_rate_limit_us 40000
+
     # Swap goes to zram: one page at a time, as eagerly as the file cache
     write /proc/sys/vm/page-cluster 0
     write /proc/sys/vm/swappiness 100
