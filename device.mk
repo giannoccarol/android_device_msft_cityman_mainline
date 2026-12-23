@@ -163,7 +163,8 @@ PRODUCT_PACKAGES += \
 # NFC: NXP's own service for the PN547, with the settings of the 3.10 build. No
 # firmware library is installed, so the service never writes the chip.
 PRODUCT_PACKAGES += \
-    android.hardware.nfc@1.2-service
+    android.hardware.nfc@1.2-service \
+    Tag
 
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/nfc/libnfc-nci.conf:$(TARGET_COPY_OUT_VENDOR)/etc/libnfc-nci.conf \
