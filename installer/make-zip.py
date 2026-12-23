@@ -11,12 +11,16 @@ Takes super.img (sparse), boot.img and system/build.prop from the product
 directory, the LK and the TWRP from the 3.10 device tree. Pieces of 256 MiB,
 each compressed on its own: the busybox of the recovery cannot read zip files
 past 4 GiB.
+
+The zip is signed with the test keys, like the builds, and says what it holds:
+the Updater application asks for both.
 """
 import gzip
 import hashlib
 import os
 import re
 import struct
+import subprocess
 import sys
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
@@ -88,6 +92,48 @@ def pack_all(pieces, jobs=4):
             yield job.result()
 
 
+def proto(field, value):
+    """One field of a protocol buffers message."""
+    def varint(n):
+        data = bytearray()
+        while n > 127:
+            data.append(n & 127 | 128)
+            n >>= 7
+        return bytes(data) + bytes([n])
+    if isinstance(value, int):
+        return varint(field << 3) + varint(value)
+    value = value.encode() if isinstance(value, str) else value
+    return varint(field << 3 | 2) + varint(len(value)) + value
+
+
+def metadata(props):
+    """What the zip holds, as text and as an OtaMetadata message."""
+    devices = ["cityman", "cityman_mainline"]
+    build, incremental, date, sdk, patch = (props["ro." + name] for name in (
+        "system.build.fingerprint", "build.version.incremental", "build.date.utc",
+        "build.version.sdk", "build.version.security_patch"))
+    text = "".join(f"{key}={value}\n" for key, value in (
+        ("ota-required-cache", 0), ("ota-type", "BLOCK"), ("post-build", build),
+        ("post-build-incremental", incremental), ("post-sdk-level", sdk),
+        ("post-security-patch-level", patch), ("post-timestamp", date),
+        ("pre-device", ",".join(devices))))
+    before = b"".join(proto(1, device) for device in devices)
+    after = (proto(1, "cityman_mainline") + proto(2, build) + proto(3, incremental) +
+             proto(4, int(date)) + proto(5, sdk) + proto(6, patch))
+    return text, proto(1, 2) + proto(5, before) + proto(6, after)
+
+
+def sign(out, unsigned, target):
+    """Signs the whole file, with the tool and the keys of the build tree."""
+    top = os.path.join(out, "..", "..", "..", "..")
+    host = os.path.join(top, "out", "host", "linux-x86")
+    key = os.path.join(top, "build", "make", "target", "product", "security", "testkey")
+    subprocess.run([os.path.join(top, "prebuilts/jdk/jdk21/linux-x86/bin/java"),
+                    "-Djava.library.path=" + os.path.join(host, "lib64"), "-jar",
+                    os.path.join(host, "framework", "signapk.jar"), "-w",
+                    key + ".x509.pem", key + ".pk8", unsigned, target], check=True)
+
+
 def main():
     out, bootchain, version, target = sys.argv[1:5]
     here = os.path.dirname(os.path.abspath(__file__))
@@ -96,26 +142,31 @@ def main():
     lk = read(bootchain, "emmc_appsboot.mbn")
     twrp = read(bootchain, "twrp-cityman-a16.img")
     assert boot[:8] == twrp[:8] == b"ANDROID!"
-    sdk = re.search(rb"^ro.build.version.sdk=(\d+)$", read(out, "system", "build.prop"),
-                    re.M).group(1).decode()
+    props = dict(line.split("=", 1) for line in
+                 read(out, "system", "build.prop").decode().splitlines()
+                 if "=" in line and not line.startswith("#"))
     date = re.search(rb"next-[0-9a-f]+-(20\d{6})\0", lk).group(1).decode()
     sha = lambda b: hashlib.sha256(b).hexdigest()
 
     pieces = list(pack_all(unsparse(os.path.join(out, "super.img"))))
     conf = [f"VERSION='{version}'", f"SYSTEM_SIZE={SYSTEM_SIZE}",
-            f"SDK={sdk}", f"PIECE_MB={PIECE_MB}", f"PIECES={len(pieces)}",
+            f"SDK={props['ro.build.version.sdk']}", f"PIECE_MB={PIECE_MB}", f"PIECES={len(pieces)}",
             f"BOOT_SHA256={sha(boot)}", f"LK_SHA256={sha(lk)}", f"LK_DATE={date}",
             f"TWRP_SHA256={sha(twrp)}", f"TWRP_OLD_SHA256={TWRP_OLD[0]}",
             f"TWRP_OLD_SIZE={TWRP_OLD[1]}"]
     for i, (digest, size, _) in enumerate(pieces):
         conf += [f"PIECE_{i}={digest}", f"BYTES_{i}={size}"]
 
-    with zipfile.ZipFile(target, "w", allowZip64=False) as z:
-        def add(name, data, method=zipfile.ZIP_DEFLATED):
+    # Nothing gets smaller, and the unzip of the recovery can read it once signed
+    unsigned = target + ".unsigned"
+    with zipfile.ZipFile(unsigned, "w", zipfile.ZIP_STORED, allowZip64=False) as z:
+        def add(name, data):
             info = zipfile.ZipInfo(name, (2009, 1, 1, 0, 0, 0))
-            info.compress_type = method
             info.external_attr = 0o755 << 16
             z.writestr(info, data)
+        text, message = metadata(props)
+        add("META-INF/com/android/metadata", text)
+        add("META-INF/com/android/metadata.pb", message)
         base = "META-INF/com/google/android/"
         add(base + "update-binary", read(here, "update-binary"))
         add(base + "updater-script", b"# update-binary does everything\n")
@@ -125,7 +176,11 @@ def main():
         add("emmc_appsboot.mbn", lk)
         add("twrp.img", twrp)
         for i, (_, _, data) in enumerate(pieces):
-            add(f"super.{i:02d}.gz", data, zipfile.ZIP_STORED)
+            add(f"super.{i:02d}.gz", data)
+    try:
+        sign(out, unsigned, target)
+    finally:
+        os.remove(unsigned)
     print(target, os.path.getsize(target), "LK", date, len(pieces), "pieces")
 
 
