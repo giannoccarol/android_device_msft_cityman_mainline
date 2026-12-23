@@ -8,7 +8,7 @@
 The records of the OnePlus 2's rear camera (davigamer987,
 msm8994-mainline/android_device_oneplus_oneplus2_mainline, camera/ov13860-*.bin)
 hold every static register and table of the ISP. What depends on the sensor is
-replaced here: black level (linearisation), lens shading mesh, frame geometry.
+replaced here: black level (linearisation), tone curve, lens shading mesh, frame geometry.
 The geometry is the one of libcamera's Base::writeGeometry().
 
   gen-isp-records.py BASE.bin OUT.bin WIDTHxHEIGHT ORDER BLACK WB MESH.txt [CROP]
@@ -109,6 +109,33 @@ def white_balance(regs, red, blue):
                        int(round(128 / blue)) << 15 | int(round(128 / red))])
 
 
+# Tone curve: linear light in, output of 255. Above the middle as the 3.10 build;
+# the one of the base falls to black below 4 % and hides whatever is in the shade.
+TONE = [(0, 0), (.005, 6), (.01, 13), (.02, 26), (.04, 47), (.08, 78), (.18, 122),
+        (.35, 171), (.5, 199), (.7, 227), (.85, 243), (1, 255)]
+
+
+def tone_curve(regs):
+    """512 steps of value | (next - value) << 14, the same for the three colours
+    and both banks. Monotone cubic (Fritsch-Carlson) through the points."""
+    x, y = zip(*TONE)
+    n = len(x)
+    h = [b - a for a, b in zip(x, x[1:])]
+    d = [(b - a) / w for a, b, w in zip(y, y[1:], h)]
+    m = [d[0]] + [3 * (h[i - 1] + h[i]) / ((2 * h[i] + h[i - 1]) / d[i - 1] + (h[i] + 2 * h[i - 1]) / d[i])
+                  for i in range(1, n - 1)] + [d[-1]]
+    out = []
+    for step in range(513):
+        v = step / 512
+        i = next(k for k in range(n - 1) if v <= x[k + 1])
+        t = (v - x[i]) / h[i]
+        out.append(round(((2 * t**3 - 3 * t * t + 1) * y[i] + (t**3 - 2 * t * t + t) * h[i] * m[i] +
+                          (3 * t * t - 2 * t**3) * y[i + 1] + (t**3 - t * t) * h[i] * m[i + 1]) / 255 * 16383))
+    assert all(b >= a for a, b in zip(out, out[1:]))
+    for bank in range(0x2f, 0x35):
+        regs.table(bank, [a | (b - a) << 14 for a, b in zip(out, out[1:])])
+
+
 def shading(regs, mesh, crop):
     def at(ch, x, y):
         x, y = min(max(x, 0), 16), min(max(y, 0), 12)
@@ -192,6 +219,7 @@ def main():
     geometry(regs, w, h)
     colour_order(regs, order)
     linearisation(regs, [int(x) for x in black.split(",")])
+    tone_curve(regs)
     white_balance(regs, *[float(x) for x in wb.split(",")])
     v = [float(x) for x in open(mesh).read().split()]
     assert len(v) == 4 * 221

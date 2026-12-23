@@ -18,7 +18,15 @@ algorithms:
   - Agc:
       # 50 Hz mains: lamps flicker at 100 Hz
       flickerPeriod: 10000
-      relativeLuminanceTarget: [ 0, 0.176, 100000, 0.176 ]
+      # The targets of the 3.10 build: 52 of 255
+      relativeLuminanceTarget: [ 0, 0.204, 100000, 0.204 ]
+      # Against a window or a lamp, expose for the darker part of the picture
+      AeConstraintMode:
+        Normal:
+          lower:
+            qLo: 0.0
+            qHi: 0.6
+            yTarget: [ 0, 0.07, 100000, 0.07 ]
       # The exposure grows to 1/30 s, the gain to 8x, then the exposure to 1/15 s
       # when the frame rate range allows it
       AeExposureMode:
@@ -28,7 +36,7 @@ algorithms:
   - Awb:
       algorithm: grey
       # Digital gain past the analogue maximum, through the WB gains
-      maxDigitalGain: 2.0
+      maxDigitalGain: 4.0
       # From the calibration file of the module: gen-calibration.py whites
       colourGains:
         - ct: 2000

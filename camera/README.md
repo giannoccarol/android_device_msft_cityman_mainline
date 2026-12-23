@@ -6,7 +6,7 @@ OnePlus 2 (https://github.com/msm8994-mainline). The Lumia parts are the two sen
 | File | What it is | Source |
 | --- | --- | --- |
 | `ipa/imx230.yaml`, `ipa/vs6955.yaml` | exposure, white balance, colours and focus | colour matrices, colours of white and limits of the greys from the calibration of the camera modules; layout and the other values from davigamer987 |
-| `ipa/imx230-*.bin`, `ipa/vs6955-*.bin` | state of the image processor for each sensor mode | made by `generate.sh` from `ov13860-4224x3120.bin` of davigamer987, with the black level, lens shading, colour order and size of our sensors |
+| `ipa/imx230-*.bin`, `ipa/vs6955-*.bin` | state of the image processor for each sensor mode | made by `generate.sh` from `ov13860-4224x3120.bin` of davigamer987, with the black level, lens shading, colour order and size of our sensors, and a tone curve that keeps the shadows |
 | `ipa/ov13860-*.bin` | noise reduction for each gain | davigamer987, unchanged |
 | `ipa/imx230.lsc`, `ipa/vs6955.lsc` | lens shading for each colour temperature | made by `generate.sh` from the calibration of the camera modules (`camera-dcc/` in `android_vendor_msft_cityman`) |
 | `imx230.falloff` | falloff of the rear module, measured at the factory | read from the memory of one module |
