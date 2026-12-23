@@ -8,6 +8,7 @@ type cityman_addresses, domain;
 type cityman_addresses_exec, exec_type, vendor_file_type, file_type;
 
 init_daemon_domain(cityman_addresses)
+allow cityman_addresses kmsg_device:chr_file w_file_perms;
 
 allow cityman_addresses mnt_vendor_file:dir search;
 allow cityman_addresses vendor_dpp_file:dir search;

@@ -135,6 +135,11 @@ algorithms:
   # homes: under a filament bulb the corners come out a little red.
   - Lsc:
       tables: vs6955.lsc
+  # The curve of gen-isp-records.py, for when an application stops using its own:
+  # light and output, from black to white
+  - Tone:
+      curve: [ 0, 0, 0.005, 0.02353, 0.01, 0.05098, 0.02, 0.102, 0.04, 0.1843, 0.08, 0.3059,
+               0.18, 0.4784, 0.35, 0.6706, 0.5, 0.7804, 0.7, 0.8902, 0.85, 0.9529, 1, 1 ]
   # Adaptive Bayer filter and chroma suppression per gain region: the ones of the
   # rear camera of the OnePlus 2, to start from
   - Denoise:

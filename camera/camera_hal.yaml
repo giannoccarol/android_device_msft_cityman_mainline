@@ -5,13 +5,37 @@
 # sensor's device tree path). "flash" names the LED class device of the
 # torch. "rotation" is the Android orientation, clockwise; libcamera
 # reports the device tree rotation counter-clockwise (rear: DT 90 = 270 here).
+#
+# The focal lengths are what the field of view makes them: 26 mm (rear) and
+# 24 mm (front) on a 35 mm frame. "colours" is for the raw frames, made by
+# gen-colours.py from the tuning files.
 
 cameras:
   "/base/soc@0/cci@fda0c000/i2c-bus@1/camera@10":
     location: back
     rotation: 270
     flash: white:flash
+    focalLength: 4.5
+    aperture: 1.9
+    blackLevel: 64
+    colours:
+      - illuminant: 17
+        transform: [ 1.0873, -0.4271, 0.0908, -0.1438, 1.0538, 0.2926, 0.0392, 0.1792, 0.5152 ]
+        forward: [ 0.6609, 0.2084, 0.0950, 0.0537, 1.1487, -0.2024, -0.2339, -1.1053, 2.1645 ]
+      - illuminant: 21
+        transform: [ 0.7362, -0.1219, -0.0573, -0.2474, 1.0947, 0.1290, -0.0610, 0.3501, 0.4209 ]
+        forward: [ 0.7655, 0.1771, 0.0216, 0.1884, 1.0450, -0.2334, -0.0302, -0.6227, 1.4781 ]
 
   "/base/soc@0/cci@fda0c000/i2c-bus@0/camera@10":
     location: front
     rotation: 90
+    focalLength: 2.0
+    aperture: 2.4
+    blackLevel: 64
+    colours:
+      - illuminant: 17
+        transform: [ 2.0104, -0.9278, 0.0789, -0.1715, 1.1750, 0.0376, 0.0769, 0.1795, 0.6243 ]
+        forward: [ 0.5789, 0.2191, 0.1662, 0.0277, 0.9346, 0.0377, -0.2555, -0.8237, 1.9044 ]
+      - illuminant: 21
+        transform: [ 1.3285, -0.3152, -0.1134, -0.1501, 1.1042, 0.0354, -0.0094, 0.3742, 0.5869 ]
+        forward: [ 0.6721, 0.2338, 0.0583, 0.1069, 0.9549, -0.0618, -0.0391, -0.4400, 1.3044 ]
