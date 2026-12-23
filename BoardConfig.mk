@@ -21,6 +21,9 @@ TARGET_CPU_VARIANT := cortex-a53
 # Boot parameters. The LK reads 512 characters: what the lines below replace in
 # the common tree is left out (this kernel is built without Rust). No UART on
 # the phone; the watchdog starts with the kernel and resets a phone that hangs.
+# The screen shows the boot logo in place of the kernel messages, which stay in
+# dmesg and pstore: no console on tty0, and the kernel skips the logo with a
+# loglevel of 4 or less.
 BOARD_KERNEL_CMDLINE := \
     $(filter-out androidboot.boot_devices=any,$(MAINLINE_COMMON_ANDROIDBOOT_PARAMS)) \
     $(filter-out binder.impl=rust,$(MAINLINE_COMMON_KERNEL_PARAMS)) \
@@ -30,8 +33,8 @@ BOARD_KERNEL_CMDLINE := \
     binder.impl=c \
     clk_ignore_unused \
     pd_ignore_unused \
-    console=tty0 \
-    loglevel=4 \
+    fbcon=logo-pos:center,logo-count:1 \
+    loglevel=5 \
     qcom_wdt.start_at_probe=1
 
 # Filesystem
