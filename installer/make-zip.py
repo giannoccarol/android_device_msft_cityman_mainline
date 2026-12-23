@@ -8,12 +8,13 @@
 make-zip.py <product out> <bootchain of device/msft/cityman> <version> <zip>
 
 Takes super.img (sparse), boot.img and system/build.prop from the product
-directory, the LK and the TWRP from the 3.10 device tree. Pieces of 256 MiB,
-each compressed on its own: the busybox of the recovery cannot read zip files
-past 4 GiB.
+directory, the LK from the 3.10 device tree, the TWRP from recovery/. Pieces of
+256 MiB, each compressed on its own: the busybox of the recovery cannot read
+zip files past 4 GiB.
 
 The zip is signed with the test keys, like the builds, and says what it holds:
-the Updater application asks for both.
+the Updater application asks for both. With <product out> somewhere else, set
+ANDROID_BUILD_TOP to the build tree.
 """
 import gzip
 import hashlib
@@ -27,9 +28,10 @@ from concurrent.futures import ThreadPoolExecutor
 
 PIECE_MB = 256
 SYSTEM_SIZE = 3221225472
-# twrp.img of the official installer, the only recovery that gets replaced
-TWRP_OLD = ("02a9c3105f50033dbb72b9948befe9be74299ee2ca1b09ea594e40ad168b9704",
-            35651584)
+# The recoveries that get replaced, <size>:<sha256>: twrp.img of the official
+# installer and twrp-cityman-a16.img of the 3.10 builds
+TWRP_OLD = ("35651584:02a9c3105f50033dbb72b9948befe9be74299ee2ca1b09ea594e40ad168b9704",
+            "18530304:35f4cd822caec6b5cd8b981b86f6e78169c318bca470d2e1b6bb4c5b319d8233")
 
 
 def chunks_of(path):
@@ -125,7 +127,7 @@ def metadata(props):
 
 def sign(out, unsigned, target):
     """Signs the whole file, with the tool and the keys of the build tree."""
-    top = os.path.join(out, "..", "..", "..", "..")
+    top = os.environ.get("ANDROID_BUILD_TOP", os.path.join(out, "..", "..", "..", ".."))
     host = os.path.join(top, "out", "host", "linux-x86")
     key = os.path.join(top, "build", "make", "target", "product", "security", "testkey")
     subprocess.run([os.path.join(top, "prebuilts/jdk/jdk21/linux-x86/bin/java"),
@@ -140,7 +142,7 @@ def main():
     read = lambda *p: open(os.path.join(*p), "rb").read()
     boot = read(out, "boot.img")
     lk = read(bootchain, "emmc_appsboot.mbn")
-    twrp = read(bootchain, "twrp-cityman-a16.img")
+    twrp = read(here, "..", "recovery", "twrp-cityman.img")
     assert boot[:8] == twrp[:8] == b"ANDROID!"
     props = dict(line.split("=", 1) for line in
                  read(out, "system", "build.prop").decode().splitlines()
@@ -152,8 +154,7 @@ def main():
     conf = [f"VERSION='{version}'", f"SYSTEM_SIZE={SYSTEM_SIZE}",
             f"SDK={props['ro.build.version.sdk']}", f"PIECE_MB={PIECE_MB}", f"PIECES={len(pieces)}",
             f"BOOT_SHA256={sha(boot)}", f"LK_SHA256={sha(lk)}", f"LK_DATE={date}",
-            f"TWRP_SHA256={sha(twrp)}", f"TWRP_OLD_SHA256={TWRP_OLD[0]}",
-            f"TWRP_OLD_SIZE={TWRP_OLD[1]}"]
+            f"TWRP_SHA256={sha(twrp)}", f"TWRP_OLD='{' '.join(TWRP_OLD)}'"]
     for i, (digest, size, _) in enumerate(pieces):
         conf += [f"PIECE_{i}={digest}", f"BYTES_{i}={size}"]
 
@@ -172,6 +173,7 @@ def main():
         add(base + "updater-script", b"# update-binary does everything\n")
         add("install.conf", "\n".join(conf) + "\n")
         add("bootchain.sh", read(here, "bootchain.sh"))
+        add("map-super.sh", read(here, "..", "recovery", "map-super.sh"))
         add("boot.img", boot)
         add("emmc_appsboot.mbn", lk)
         add("twrp.img", twrp)

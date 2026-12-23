@@ -9,6 +9,7 @@
 #   super.NN.gz   pieces of super.img (raw, without the empty end)
 #   boot.img      kernel with its device tree, and ramdisk
 #   bootchain.sh, emmc_appsboot.mbn, twrp.img   LK and recovery
+#   map-super.sh  how the recovery finds system and vendor
 #   install.conf  sizes, checksums and the oldest LK this kernel starts from
 
 FD=$2
@@ -28,7 +29,7 @@ size_of() {
 
 WRITTEN="Nothing was written."
 rm -rf "$T"; mkdir -p "$T" || exit 1
-unzip -o -q "$ZIP" install.conf bootchain.sh boot.img emmc_appsboot.mbn twrp.img -d "$T" ||
+unzip -o -q "$ZIP" install.conf bootchain.sh map-super.sh boot.img emmc_appsboot.mbn twrp.img -d "$T" ||
 	fail "the zip cannot be read"
 . "$T/install.conf"
 
@@ -132,7 +133,7 @@ broken)   fail "the bootloader could not be written or put back. DO NOT RESTART:
 esac
 
 ui "Checking the recovery..."
-sh "$T/bootchain.sh" recovery "$T/twrp.img" "$TWRP_SHA256" "$TWRP_OLD_SHA256" "$TWRP_OLD_SIZE" "$T/rec"
+sh "$T/bootchain.sh" recovery "$T/twrp.img" "$TWRP_SHA256" "$T/rec" $TWRP_OLD
 case "$(cat "$T/rec" 2>/dev/null)" in
 updated) ui "Recovery: TWRP written." ;;
 current) ui "Recovery: already up to date." ;;
@@ -149,6 +150,16 @@ sync
 echo 3 > /proc/sys/vm/drop_caches 2>/dev/null
 got=$(head -c "$(size_of "$T/boot.img")" "$BLK/boot" | sha)
 [ "$got" = "$BOOT_SHA256" ] || fail "the kernel was not written correctly"
+
+# The recovery looks at the system partition when this ends. The older ones know
+# nothing of a super partition and would report errors: leave something mounted
+root=/system
+grep -q ' /system_root ' /etc/fstab 2>/dev/null && root=/system_root
+if [ -b "$BLK/system" ]; then
+	sh "$T/map-super.sh"
+	mount -t ext4 -o ro /dev/block/mapper/system $root 2>/dev/null ||
+		mount -t tmpfs -o ro,size=4k tmpfs $root 2>/dev/null
+fi
 progress 1
 rm -rf "$T"
 ui "Done."

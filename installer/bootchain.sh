@@ -8,7 +8,8 @@
 # here whenever its build date is older than the one this kernel needs.
 #
 #   bootchain.sh lk <new LK> <sha256> <date needed, YYYYMMDD> <status file>
-#   bootchain.sh recovery <new image> <sha256> <old sha256> <old size> <status file>
+#   bootchain.sh recovery <new image> <sha256> <status file> <size>:<sha256>...
+#                         (the last ones: the recoveries that it replaces)
 #
 # The status file gets one word:
 #   updated   written and checked
@@ -75,7 +76,8 @@ update_lk() {
 }
 
 update_recovery() {
-	new=$1 new_sha=$2 old_sha=$3 old_size=$4 status=$5
+	new=$1 new_sha=$2 status=$3
+	shift 3
 	dev=$BLK/recovery
 
 	[ "$(sha "$new")" = "$new_sha" ] || { say badfile; return; }
@@ -91,8 +93,11 @@ update_recovery() {
 	cur=$(head -c "$size" "$dev" | sha256sum | cut -d' ' -f1)
 	if [ "$cur" = "$new_sha" ]; then say current; return; fi
 	if [ "$(head -c 8 "$dev" | tr -d '\0')" = "ANDROID!" ]; then
-		old=$(head -c "$old_size" "$dev" | sha256sum | cut -d' ' -f1)
-		[ "$old" = "$old_sha" ] || { say other; return; }
+		known=
+		for old in "$@"; do
+			[ "$(head -c "${old%%:*}" "$dev" | sha256sum | cut -d' ' -f1)" != "${old#*:}" ] || known=1
+		done
+		[ -n "$known" ] || { say other; return; }
 	fi
 
 	dd if="$new" of="$dev" bs=1048576 conv=notrunc 2>/dev/null
