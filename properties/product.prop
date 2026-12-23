@@ -1,6 +1,10 @@
 # This kernel has process_madvise(): compact the cached apps
 ro.config.app_compaction=true
 
+# Bluetooth: the battery of the accessories. The common vendor properties have it
+# off, these come after them
+bluetooth.profile.bas.client.enabled=true
+
 # Graphics
 ro.launcher.depth.overview=false
 ro.launcher.depth.widget=false

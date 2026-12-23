@@ -4,9 +4,8 @@ persist.sys.zram_enabled=1
 # Bluetooth: the QCA6174 firmware answers the Android vendor commands with
 # mangled opcodes, which the stack treats as fatal
 bluetooth.core.le.vendor_capabilities.enabled=false
-# It presents itself as a smartphone, and shows the battery of the accessories
+# It presents itself as a smartphone
 bluetooth.device.class_of_device=90,2,12
-bluetooth.profile.bas.client.enabled=true
 
 # ADSP: the firmware of the 3.10 build, split in segments
 vendor.remoteproc.adsp.firmware=adsp.mdt
