@@ -17,6 +17,7 @@ AB_OTA_UPDATER := false
 # Architecture: same CPU variant as device/msft/cityman, so both products share
 # their native objects when they are built in one tree
 TARGET_CPU_VARIANT := cortex-a53
+TARGET_2ND_CPU_VARIANT := cortex-a53
 
 # Boot parameters. The LK reads 512 characters: what the lines below replace in
 # the common tree is left out (this kernel is built without Rust). No UART on

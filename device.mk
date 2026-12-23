@@ -13,7 +13,8 @@ TARGET_ENABLE_FBKEYBOARD := false
 
 # Inherit options from mainline/qcom-common
 TARGET_QCOM_SOC := msm8994
-TARGET_SUPPORTS_32_BIT_APPS := false
+TARGET_SUPPORTS_32_BIT_APPS := true
+TARGET_SUPPORTS_OMX_SERVICE := false
 TARGET_GRAPHICS := mesa
 TARGET_GRAPHICS_COMPOSER_HAL := drm_hwcomposer
 TARGET_HEALTH_HAL := default-aidl

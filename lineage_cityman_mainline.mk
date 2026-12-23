@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# 64-bit only: no 32-bit blobs on the mainline kernel
-$(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
+# 64-bit system and HALs; 32-bit apps run too, as on the 3.10 build
+$(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
 # Inherit some common Lineage stuff.
