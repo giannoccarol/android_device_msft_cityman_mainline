@@ -220,6 +220,11 @@ PRODUCT_PACKAGES += \
 # Kernel: built apart (kernels/k6/build.sh, VARIANT=android), DTB appended
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 
+# The modules of the system as they are: compressed they save 230 MB of the
+# system partition, but every update unpacks them to 380 MB of the user's data,
+# which takes the first start 45 seconds
+PRODUCT_COMPRESSED_APEX := false
+
 # Keystore: the software Keymaster of the 3.10 build. After an update from that
 # build its keys can still be used, first of all the one behind the PIN
 PRODUCT_PACKAGES += \
