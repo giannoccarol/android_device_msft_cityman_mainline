@@ -4,14 +4,14 @@
 # libcamera Android HAL configuration. Keys are libcamera camera IDs (the
 # sensor's device tree path). "flash" names the LED class device of the
 # torch. "rotation" is the Android orientation, clockwise; libcamera
-# reports the device tree rotation counter-clockwise (rear: DT 270 = 90 here).
+# reports the device tree rotation counter-clockwise (rear: DT 90 = 270 here).
 
 cameras:
   "/base/soc@0/cci@fda0c000/i2c-bus@1/camera@10":
     location: back
-    rotation: 90
+    rotation: 270
     flash: white:flash
 
   "/base/soc@0/cci@fda0c000/i2c-bus@0/camera@10":
     location: front
-    rotation: 270
+    rotation: 90
