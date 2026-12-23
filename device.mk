@@ -35,6 +35,8 @@ TARGET_V4L2_CODEC2_USE_EXAMPLE_CONFIGURATION := false
 TARGET_POWER_HAL := perfmgr-lineage
 # Camera: libcamera on the hardware image processor (camera/README.md)
 TARGET_CAMERA_PROVIDER_HAL := libcamera
+# Keystore: the software Keymaster of the 3.10 build (see Keystore below)
+TARGET_SECURITY_KEYMINT_HAL := none
 include device/mainline/qcom-common/optional/options.mk
 
 # Inherit from mainline/qcom-common
@@ -215,6 +217,12 @@ PRODUCT_PACKAGES += \
 
 # Kernel: built apart (kernels/k6/build.sh, VARIANT=android), DTB appended
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+
+# Keystore: the software Keymaster of the 3.10 build. After an update from that
+# build its keys can still be used, first of all the one behind the PIN
+PRODUCT_PACKAGES += \
+    android.hardware.keymaster@3.0-impl \
+    android.hardware.keymaster@3.0-service
 
 # Modem: the firmware of the 3.10 build and the remote EFS storage, read only
 # (mainline/qcom-common installs none for msm8994)
