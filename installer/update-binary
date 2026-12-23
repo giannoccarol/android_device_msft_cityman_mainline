@@ -45,27 +45,44 @@ soc=$(cat "${CITYMAN_SOC:-/sys/devices/soc0/soc_id}" 2>/dev/null)
 [ "$(size_of "$BLK/boot")" -ge "$(size_of "$T/boot.img")" ] || fail "the boot partition is too small"
 [ "$(sha < "$T/boot.img")" = "$BOOT_SHA256" ] || fail "boot.img in the zip is damaged"
 
-# A super partition starts with its geometry ("gDla") at 4096
-magic=$(dd if="$BLK/system" bs=4096 skip=1 count=1 2>/dev/null | head -c 4)
-if [ "$magic" != gDla ]; then
+umount /system 2>/dev/null; umount /system_root 2>/dev/null; umount /mnt/system 2>/dev/null
+umount /vendor 2>/dev/null
+
+# old_prop <name>: a property of the ROM in the system partition
+old_prop() {
+	d=${CITYMAN_OLD:-$T/old}
+	mkdir -p "$d"
+	[ -n "$CITYMAN_OLD" ] || mount -t ext4 -o ro "$BLK/system" "$d" 2>/dev/null
+	cat "$d/system/build.prop" "$d/build.prop" 2>/dev/null | sed -n "s/^$1=//p" | head -n 1
+	[ -n "$CITYMAN_OLD" ] || umount "$d" 2>/dev/null
+}
+
+has_data() {
 	d=${CITYMAN_DATA:-/data}
 	if [ -z "$CITYMAN_DATA" ] && ! grep -q ' /data ' /proc/mounts; then
 		d=$T/data; mkdir -p "$d"
-		mount -o ro "$BLK/userdata" "$d" 2>/dev/null || d=
+		mount -o ro "$BLK/userdata" "$d" 2>/dev/null || return 1
 	fi
-	old=
-	[ -n "$d" ] && [ -e "$d/system/packages.xml" ] && old=1
-	[ "$d" = "$T/data" ] && umount "$d"
-	[ -z "$old" ] || fail "the phone still has the data of another ROM. Do Wipe > Format Data, then install this zip again."
-	ui "First installation of the mainline build."
-else
+	[ -e "$d/system/packages.xml" ]; found=$?
+	[ "$d" != "$T/data" ] || umount "$d"
+	return $found
+}
+
+# A super partition starts with its geometry ("gDla") at 4096
+magic=$(dd if="$BLK/system" bs=4096 skip=1 count=1 2>/dev/null | head -c 4)
+if [ "$magic" = gDla ]; then
 	ui "Updating the mainline build, the data stays."
+elif has_data; then
+	# The 3.10 build of the same Android has the same keys and data
+	old=$(old_prop ro.build.version.sdk)
+	[ "$old" = "$SDK" ] || fail "the phone has the data of another ROM (SDK ${old:-unknown}, this one is $SDK). Do Wipe > Format Data, then install this zip again."
+	ui "Updating from the build with the 3.10 kernel, the data stays."
+else
+	ui "First installation of the mainline build."
 fi
 
 # --- System and vendor, in the super partition inside "system"
 
-umount /system 2>/dev/null; umount /system_root 2>/dev/null; umount /mnt/system 2>/dev/null
-umount /vendor 2>/dev/null
 WRITTEN="The installation is not complete: install the zip again before you restart."
 ui "Writing system and vendor..."
 i=0
@@ -80,13 +97,25 @@ sync
 echo 3 > /proc/sys/vm/drop_caches 2>/dev/null
 
 ui "Checking..."
+check_piece() {
+	eval "want=\$PIECE_$1 bytes=\$BYTES_$1"
+	got=$(dd if="$BLK/system" bs=1048576 skip=$(($1 * PIECE_MB)) count=$PIECE_MB 2>/dev/null | head -c "$bytes" | sha)
+	[ "$got" = "$want" ] && : > "$T/good.$1"
+}
+rm -f "$T"/good.*
 i=0
 while [ $i -lt "$PIECES" ]; do
-	eval "want=\$PIECE_$i bytes=\$BYTES_$i"
-	got=$(dd if="$BLK/system" bs=1048576 skip=$((i * PIECE_MB)) count=$PIECE_MB 2>/dev/null | head -c "$bytes" | sha)
-	[ "$got" = "$want" ] || fail "piece $i of the system does not match"
+	# Four at a time, one for each of the small cores
+	check_piece $i &
 	i=$((i + 1))
+	[ $((i % 4)) -ne 0 ] || wait
 	progress "$(awk "BEGIN { print 0.7 + 0.2 * $i / $PIECES }")"
+done
+wait
+i=0
+while [ $i -lt "$PIECES" ]; do
+	[ -e "$T/good.$i" ] || fail "piece $i of the system does not match"
+	i=$((i + 1))
 done
 
 # --- LK and recovery: brought up to date only when they are older
