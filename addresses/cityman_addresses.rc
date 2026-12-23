@@ -1,0 +1,9 @@
+service vendor.cityman_addresses /vendor/bin/cityman_addresses ${ro.serialno:-unknown}
+    user root
+    group root
+    capabilities NET_ADMIN
+    oneshot
+    disabled
+
+on post-fs
+    start vendor.cityman_addresses

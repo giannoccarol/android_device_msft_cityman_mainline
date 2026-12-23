@@ -1,0 +1,25 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Wi-Fi and Bluetooth addresses of this phone, from the DPP partition
+type cityman_addresses, domain;
+type cityman_addresses_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(cityman_addresses)
+
+allow cityman_addresses mnt_vendor_file:dir search;
+allow cityman_addresses vendor_dpp_file:dir search;
+allow cityman_addresses vendor_dpp_file:file r_file_perms;
+
+# The Wi-Fi driver takes the address when it probes
+allow cityman_addresses vendor_sysfs_ath10k:dir r_dir_perms;
+allow cityman_addresses vendor_sysfs_ath10k:file rw_file_perms;
+allow cityman_addresses vendor_sysfs_ath10k:lnk_file r_file_perms;
+allow cityman_addresses sysfs_net:dir search;
+allow cityman_addresses sysfs_net:file r_file_perms;
+
+# Bluetooth management interface
+allow cityman_addresses self:bluetooth_socket { bind create read write };
+allow cityman_addresses self:global_capability_class_set net_admin;

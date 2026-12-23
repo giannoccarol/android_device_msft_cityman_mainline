@@ -13,6 +13,7 @@ vendor                      /vendor   ext4  ro,barrier=1  wait,logical,first_sta
 
 # Never written here: persist holds the phone's own calibration and addresses
 /dev/block/by-name/persist  /mnt/vendor/persist ext4 ro,nosuid,nodev,noatime wait,nofail
+/dev/block/by-name/DPP      /mnt/vendor/dpp vfat  ro,nosuid,nodev,noexec,shortname=lower,uid=0,gid=0,dmask=277,fmask=377,context=u:object_r:vendor_dpp_file:s0 nofail
 
 /dev/block/by-name/userdata /data     ext4  nosuid,nodev,noatime,noauto_da_alloc  latemount,wait,check,formattable,quota
 

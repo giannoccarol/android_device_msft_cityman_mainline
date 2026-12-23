@@ -132,15 +132,21 @@ $(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
 # Firmware (prebuilt/firmware: linux-firmware, not kept in git). ath10k is built
 # in and asks for its files before /vendor is mounted, so they go in the
 # ramdisk, and so does Venus; board.bin is the calibration of the Lumia's module.
-# Bluetooth asks when the HAL opens the controller.
+# Bluetooth asks when the HAL opens the controller, and once at boot: with the
+# files in the ramdisk the driver sees that the address is a placeholder.
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/prebuilt/firmware/ath10k/QCA6174/hw3.0/firmware-6.bin:$(TARGET_COPY_OUT_RAMDISK)/lib/firmware/ath10k/QCA6174/hw3.0/firmware-6.bin \
     vendor/msft/cityman/proprietary/vendor/firmware/bdwlan30.bin:$(TARGET_COPY_OUT_RAMDISK)/lib/firmware/ath10k/QCA6174/hw3.0/board.bin \
     external/wireless-regdb/regulatory.db:$(TARGET_COPY_OUT_RAMDISK)/lib/firmware/regulatory.db \
     external/wireless-regdb/regulatory.db.p7s:$(TARGET_COPY_OUT_RAMDISK)/lib/firmware/regulatory.db.p7s \
     vendor/msft/cityman/proprietary/vendor/firmware/venus.mbn:$(TARGET_COPY_OUT_RAMDISK)/lib/firmware/venus.mbn \
-    $(DEVICE_PATH)/prebuilt/firmware/qca/nvm_00440302.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/qca/nvm_00440302.bin \
-    $(DEVICE_PATH)/prebuilt/firmware/qca/rampatch_00440302.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/qca/rampatch_00440302.bin
+    $(foreach f,nvm_00440302.bin rampatch_00440302.bin,\
+        $(DEVICE_PATH)/prebuilt/firmware/qca/$(f):$(TARGET_COPY_OUT_RAMDISK)/lib/firmware/qca/$(f) \
+        $(DEVICE_PATH)/prebuilt/firmware/qca/$(f):$(TARGET_COPY_OUT_VENDOR)/firmware/qca/$(f))
+
+# Wi-Fi and Bluetooth addresses of this phone
+PRODUCT_PACKAGES += \
+    cityman_addresses
 
 # NFC: NXP's own service for the PN547, with the settings of the 3.10 build. No
 # firmware library is installed, so the service never writes the chip.
