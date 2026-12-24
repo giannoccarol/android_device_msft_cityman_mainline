@@ -24,8 +24,9 @@
             "VrThreshold": "NAN",
             "Multiplier": 0.001,
             "Monitor": true,
-            "PollingDelay": 2000,
-            "PassiveDelay": 1000
+            "PollingDelay": 10000,
+            "PassiveDelay": 2000,
+            "LogLevel": 1
         },
         {
             "Name": "battery",
@@ -51,8 +52,9 @@
             "VrThreshold": "NAN",
             "Multiplier": 0.001,
             "Monitor": true,
-            "PollingDelay": 2000,
-            "PassiveDelay": 1000
+            "PollingDelay": 10000,
+            "PassiveDelay": 2000,
+            "LogLevel": 1
         },
         {
             "Name": "emmc-therm",
@@ -78,8 +80,9 @@
             "VrThreshold": "NAN",
             "Multiplier": 0.001,
             "Monitor": false,
-            "PollingDelay": 2000,
-            "PassiveDelay": 1000
+            "PollingDelay": 10000,
+            "PassiveDelay": 2000,
+            "LogLevel": 1
         },
         {
             "Name": "pa-therm0",
@@ -105,8 +108,9 @@
             "VrThreshold": "NAN",
             "Multiplier": 0.001,
             "Monitor": false,
-            "PollingDelay": 2000,
-            "PassiveDelay": 1000
+            "PollingDelay": 10000,
+            "PassiveDelay": 2000,
+            "LogLevel": 1
         },
         {
             "Name": "popmem-thermal",
@@ -132,8 +136,9 @@
             "VrThreshold": "NAN",
             "Multiplier": 0.001,
             "Monitor": false,
-            "PollingDelay": 2000,
-            "PassiveDelay": 1000
+            "PollingDelay": 10000,
+            "PassiveDelay": 2000,
+            "LogLevel": 1
         },
         {
             "Name": "cpu0-thermal",
@@ -158,9 +163,10 @@
             ],
             "VrThreshold": "NAN",
             "Multiplier": 0.001,
-            "Monitor": true,
-            "PollingDelay": 2000,
-            "PassiveDelay": 1000
+            "Monitor": false,
+            "PollingDelay": 10000,
+            "PassiveDelay": 2000,
+            "LogLevel": 1
         },
         {
             "Name": "cpu1-thermal",
@@ -185,9 +191,10 @@
             ],
             "VrThreshold": "NAN",
             "Multiplier": 0.001,
-            "Monitor": true,
-            "PollingDelay": 2000,
-            "PassiveDelay": 1000
+            "Monitor": false,
+            "PollingDelay": 10000,
+            "PassiveDelay": 2000,
+            "LogLevel": 1
         },
         {
             "Name": "cpu2-thermal",
@@ -212,9 +219,10 @@
             ],
             "VrThreshold": "NAN",
             "Multiplier": 0.001,
-            "Monitor": true,
-            "PollingDelay": 2000,
-            "PassiveDelay": 1000
+            "Monitor": false,
+            "PollingDelay": 10000,
+            "PassiveDelay": 2000,
+            "LogLevel": 1
         },
         {
             "Name": "cpu3-thermal",
@@ -239,9 +247,10 @@
             ],
             "VrThreshold": "NAN",
             "Multiplier": 0.001,
-            "Monitor": true,
-            "PollingDelay": 2000,
-            "PassiveDelay": 1000
+            "Monitor": false,
+            "PollingDelay": 10000,
+            "PassiveDelay": 2000,
+            "LogLevel": 1
         },
         {
             "Name": "cpu4-thermal",
@@ -266,9 +275,10 @@
             ],
             "VrThreshold": "NAN",
             "Multiplier": 0.001,
-            "Monitor": true,
-            "PollingDelay": 2000,
-            "PassiveDelay": 1000
+            "Monitor": false,
+            "PollingDelay": 10000,
+            "PassiveDelay": 2000,
+            "LogLevel": 1
         },
         {
             "Name": "cpu5-thermal",
@@ -293,9 +303,10 @@
             ],
             "VrThreshold": "NAN",
             "Multiplier": 0.001,
-            "Monitor": true,
-            "PollingDelay": 2000,
-            "PassiveDelay": 1000
+            "Monitor": false,
+            "PollingDelay": 10000,
+            "PassiveDelay": 2000,
+            "LogLevel": 1
         },
         {
             "Name": "cpu6-thermal",
@@ -320,9 +331,10 @@
             ],
             "VrThreshold": "NAN",
             "Multiplier": 0.001,
-            "Monitor": true,
-            "PollingDelay": 2000,
-            "PassiveDelay": 1000
+            "Monitor": false,
+            "PollingDelay": 10000,
+            "PassiveDelay": 2000,
+            "LogLevel": 1
         },
         {
             "Name": "cpu7-thermal",
@@ -347,9 +359,10 @@
             ],
             "VrThreshold": "NAN",
             "Multiplier": 0.001,
-            "Monitor": true,
-            "PollingDelay": 2000,
-            "PassiveDelay": 1000
+            "Monitor": false,
+            "PollingDelay": 10000,
+            "PassiveDelay": 2000,
+            "LogLevel": 1
         },
         {
             "Name": "gpu-thermal",
@@ -374,9 +387,10 @@
             ],
             "VrThreshold": "NAN",
             "Multiplier": 0.001,
-            "Monitor": true,
-            "PollingDelay": 2000,
-            "PassiveDelay": 1000
+            "Monitor": false,
+            "PollingDelay": 10000,
+            "PassiveDelay": 2000,
+            "LogLevel": 1
         }
     ],
     "CoolingDevices": [
