@@ -8,7 +8,8 @@
  * until SIGTERM, then applies [off].
  *
  * The audio HAL says where the call plays (vendor.audio.call_device):
- * "handset" uses [on]/[off], "speaker" [speaker-on]/[speaker-off]. When it
+ * "handset" uses [on]/[off], another device, as "speaker", its own sections
+ * [speaker-on]/[speaker-off], or the handset's if it has none. When it
  * changes, the streams close, the old device's off section and the new
  * one's on section apply, and the streams open again: a back end added
  * under a running stream stays silent.
@@ -109,13 +110,15 @@ static int set_ctl(struct mixer* mixer, const char* name, const char* value) {
     return 0;
 }
 
-static void apply(struct mixer* mixer, const char* section) {
+/* Apply a section, or only look if it is there (no mixer) */
+static bool apply(struct mixer* mixer, const char* section) {
     char line[256], cur[32] = "";
     FILE* f = fopen(CONFIG, "r");
+    bool found = false;
 
     if (!f) {
         ALOGE("cannot open %s: %s", CONFIG, strerror(errno));
-        return;
+        return false;
     }
     while (fgets(line, sizeof(line), f)) {
         char* eq;
@@ -124,15 +127,24 @@ static void apply(struct mixer* mixer, const char* section) {
         if (!line[0] || line[0] == '#') continue;
         if (line[0] == '[') {
             snprintf(cur, sizeof(cur), "%.*s", (int)strcspn(line + 1, "]"), line + 1);
+            found |= !strcmp(cur, section);
             continue;
         }
-        if (strcmp(cur, section)) continue;
+        if (!mixer || strcmp(cur, section)) continue;
         eq = strrchr(line, '=');
         if (!eq) continue;
         *eq = 0;
         if (set_ctl(mixer, line, eq + 1)) ALOGE("[%s] %s=%s failed", section, line, eq + 1);
     }
     fclose(f);
+    return found;
+}
+
+static void apply_device(struct mixer* mixer, const char* device, const char* state) {
+    char section[32];
+
+    snprintf(section, sizeof(section), "%s-%s", device, state);
+    apply(mixer, apply(NULL, section) ? section : state);
 }
 
 static struct pcm* open_stream(unsigned int device, unsigned int flags) {
@@ -182,15 +194,13 @@ static void select_subscription(struct mixer* mixer) {
         ALOGI("call on the %s subscription (voice system id %s)", sub, vsid[0] ? vsid : "unset");
 }
 
-static bool is_speaker(void) {
-    char value[PROP_VALUE_MAX] = "";
-
-    __system_property_get(DEVICE_PROPERTY, value);
-    return !strcmp(value, "speaker");
+static void get_device(char device[PROP_VALUE_MAX]) {
+    if (__system_property_get(DEVICE_PROPERTY, device) <= 0) strcpy(device, "handset");
 }
 
 /* Wait for SIGTERM, the card going away, or the call moving to another device. */
-static enum wait_result wait_for_change(bool speaker) {
+static enum wait_result wait_for_change(const char* device) {
+    char now[PROP_VALUE_MAX];
     char path[32];
     int subscribe = 1;
     enum wait_result result = WAIT_STOP;
@@ -208,7 +218,8 @@ static enum wait_result wait_for_change(bool speaker) {
         struct pollfd pfd = {.fd = fd, .events = POLLIN};
         struct snd_ctl_event event;
 
-        if (is_speaker() != speaker) {
+        get_device(now);
+        if (strcmp(now, device)) {
             result = WAIT_DEVICE;
             break;
         }
@@ -231,8 +242,9 @@ static enum wait_result wait_for_change(bool speaker) {
 }
 
 int main(int argc, char** argv) {
-    unsigned int device = argc > 1 ? atoi(argv[1]) : 2;
+    unsigned int stream = argc > 1 ? atoi(argv[1]) : 2;
     struct pcm *rx = NULL, *tx = NULL;
+    char device[PROP_VALUE_MAX];
     struct mixer* mixer;
 
     signal(SIGTERM, on_signal);
@@ -248,17 +260,17 @@ int main(int argc, char** argv) {
     }
 
     for (;;) {
-        bool speaker = is_speaker();
         enum wait_result result;
 
+        get_device(device);
         select_subscription(mixer);
-        apply(mixer, speaker ? "speaker-on" : "on");
-        rx = open_stream(device, PCM_OUT);
-        tx = open_stream(device, PCM_IN);
-        ALOGI("call audio on the %s (rx %s, tx %s)", speaker ? "speaker" : "handset",
-              rx ? "up" : "failed", tx ? "up" : "failed");
+        apply_device(mixer, device, "on");
+        rx = open_stream(stream, PCM_OUT);
+        tx = open_stream(stream, PCM_IN);
+        ALOGI("call audio on: %s (rx %s, tx %s)", device, rx ? "up" : "failed",
+              tx ? "up" : "failed");
 
-        result = wait_for_change(speaker);
+        result = wait_for_change(device);
         if (tx) pcm_close(tx);
         if (rx) pcm_close(rx);
         tx = rx = NULL;
@@ -268,7 +280,7 @@ int main(int argc, char** argv) {
             mixer_close(mixer);
             return 1;
         }
-        apply(mixer, speaker ? "speaker-off" : "off");
+        apply_device(mixer, device, "off");
         if (result == WAIT_STOP) break;
     }
 

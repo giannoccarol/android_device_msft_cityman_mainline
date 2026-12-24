@@ -18,6 +18,9 @@ vendor.remoteproc.fc880000_remoteproc.ignore=1
 # Telephony: LTE/GSM/WCDMA
 ro.telephony.default_network=9
 
+# The amplifier and the ADSP rest soon after the last sound
+ro.audio.flinger_standbytime_ms=300
+
 # Dalvik heap for 3 GB of RAM and a 1440p screen; dex2oat on the Cortex-A53s
 dalvik.vm.heapstartsize=16m
 dalvik.vm.heaptargetutilization=0.75

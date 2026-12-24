@@ -8,7 +8,8 @@
     RX2, earpiece on RX1). MultiMedia2 (PCM 1) records from the WCD9330 through
     SLIMbus TX7: digital microphone 1 is the one of the handset, analog
     microphone 2 the headset's. The camcorder uses digital microphones 3 and 1,
-    on TX7 and TX8.
+    on TX7 and TX8. The voice of a Bluetooth headset goes over the second PCM
+    interface, straight to and from the QCA6174; HDMI plays through its own port.
     The gains are the ones of the 3.10 build. "ADM Calibration" and "ASM
     Calibration" are generated at boot from the phone's databases by acdbtool.
 -->
@@ -150,6 +151,63 @@
         </path>
         <path name="off"/>
     </device>
+    <!-- The voice of a Bluetooth headset in the calls of the apps -->
+    <device name="sco">
+        <path name="on">
+            <ctl name="ADM Calibration" file="/data/vendor/audio/acdb/bluetooth.bin"/>
+        </path>
+        <path name="off"/>
+        <path name="pcm_on">
+            <ctl name="SEC_PCM_RX Audio Mixer MultiMedia1" val="1"/>
+        </path>
+        <path name="pcm_off">
+            <ctl name="SEC_PCM_RX Audio Mixer MultiMedia1" val="0"/>
+        </path>
+    </device>
+    <device name="sco_in">
+        <path name="on">
+            <ctl name="ADM Calibration" file="/data/vendor/audio/acdb/bluetooth-mic.bin"/>
+            <ctl name="MultiMedia2 Mixer SLIMBUS_0_TX" val="0"/>
+            <ctl name="MultiMedia2 Mixer SEC_PCM_TX" val="1"/>
+        </path>
+        <path name="off">
+            <ctl name="MultiMedia2 Mixer SEC_PCM_TX" val="0"/>
+            <ctl name="MultiMedia2 Mixer SLIMBUS_0_TX" val="1"/>
+        </path>
+    </device>
+    <!-- A monitor: the kernel has it plugged while there is a picture -->
+    <device name="hdmi">
+        <path name="on">
+            <ctl name="ADM Calibration" file="/data/vendor/audio/acdb/hdmi.bin"/>
+        </path>
+        <path name="off"/>
+        <path name="pcm_on">
+            <ctl name="HDMI Mixer MultiMedia1" val="1"/>
+        </path>
+        <path name="pcm_off">
+            <ctl name="HDMI Mixer MultiMedia1" val="0"/>
+        </path>
+    </device>
+    <!--
+        Calls: Android's call volume as the ADSP's RX volume step, 0 the
+        loudest (the six steps of the databases' volume tables), and the mute
+        of the microphone
+    -->
+    <stream type="hw" name="global">
+        <set name="voice_volume_max_step" val="5"/>
+        <usecase name="voice_volume">
+            <case name="0"><ctl name="Voice Rx Volume Step" val="0"/></case>
+            <case name="1"><ctl name="Voice Rx Volume Step" val="1"/></case>
+            <case name="2"><ctl name="Voice Rx Volume Step" val="2"/></case>
+            <case name="3"><ctl name="Voice Rx Volume Step" val="3"/></case>
+            <case name="4"><ctl name="Voice Rx Volume Step" val="4"/></case>
+            <case name="5"><ctl name="Voice Rx Volume Step" val="5"/></case>
+        </usecase>
+        <usecase name="voice_mic_mute">
+            <case name="on"><ctl name="Voice Tx Mute" val="1"/></case>
+            <case name="off"><ctl name="Voice Tx Mute" val="0"/></case>
+        </usecase>
+    </stream>
     <stream type="pcm" dir="out" card="0" device="0" period_size="960" period_count="4">
         <enable path="pcm_on"/>
         <disable path="pcm_off"/>
