@@ -89,8 +89,14 @@ on boot
     write /dev/cpuset/restricted/cpus 0-1
     write /dev/cpuset/camera-daemon/cpus 0-7
 
-    # and does not raise its clock past the middle steps
+    # with less CPU time and a lower clock than what is on the screen (from the
+    # OnePlus 2 tree of davigamer987)
+    write /dev/cpuctl/background/cpu.shares 102
+    write /dev/cpuctl/system-background/cpu.shares 204
+    write /dev/cpuctl/dex2oat/cpu.shares 102
     write /dev/cpuctl/background/cpu.uclamp.max 40
+    write /dev/cpuctl/system-background/cpu.uclamp.max 50
+    write /dev/cpuctl/dex2oat/cpu.uclamp.max 60
 
     # Shorter writeback bursts on the eMMC: measured on the 3.10 kernel, an
     # fsync next to a 600 MB writer waited 91 ms with 15/5 and 64 ms with 15/1

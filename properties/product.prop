@@ -10,6 +10,11 @@ bluetooth.hfp.wbs.supported=false
 # Graphics
 ro.launcher.depth.overview=false
 ro.launcher.depth.widget=false
+# Two images of each window in the hands of the composer, not one: an app that
+# has to wait for its next one misses the refresh. 24 to 35 frames in 100 came
+# late in a scrolling list, 8 with this. Not among the vendor properties: the
+# platform has no label for it, and from there init may not set it
+ro.surface_flinger.min_acquired_buffers=2
 
 # Calls: the volume has seven steps
 ro.config.vc_call_vol_steps=7

@@ -1,0 +1,16 @@
+{
+  "Cgroups2": {
+    "Path": "/sys/fs/cgroup",
+    "Mode": "0775",
+    "UID": "system",
+    "GID": "system",
+    "Controllers": [
+      {
+        "Controller": "memory",
+        "Path": ".",
+        "NeedsActivation": false,
+        "Optional": true
+      }
+    ]
+  }
+}

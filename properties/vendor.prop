@@ -53,15 +53,22 @@ ro.vendor.hwc.drm.doze_mode_path=/sys/devices/platform/soc@0/fd900000.mdss/fd998
 # Low memory killer: the values of the 3.10 build
 ro.lmk.kill_heaviest_task=true
 ro.lmk.kill_timeout_ms=100
+ro.lmk.lowmem_min_oom_score=1001
 ro.lmk.psi_complete_stall_ms=400
 ro.lmk.psi_partial_stall_ms=70
 ro.lmk.swap_free_low_percentage=20
 ro.lmk.use_minfree_levels=false
 
 # Logs
+persist.log.tag.AnalyticsService=S
 persist.log.tag.CompatibilityChangeReporter=S
 persist.log.tag.ContrastColorUtil=S
 persist.log.tag.IntervalStats=S
+persist.log.tag.KernelCpuUidActiveTimeReader=S
+persist.log.tag.NearbySharing=S
+persist.log.tag.OpenGLRenderer=S
 persist.log.tag.SQLiteLog=S
+persist.log.tag.Tracer=S
 persist.log.tag.TrafficStats=S
+persist.log.tag.wificond=S
 ro.logd.size=1M

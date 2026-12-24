@@ -5,12 +5,6 @@
 
 DEVICE_PATH := device/msft/cityman_mainline
 
-# First bring-up on the mainline kernel: permissive, root console. Parts of the
-# OnePlus 2 tree this one starts from (camera, modem, sensors, trusted
-# apps) come back one at a time, with the Lumia's own hardware.
-TARGET_INITIAL_BRINGUP := true
-TARGET_ENABLE_FBKEYBOARD := false
-
 # Inherit options from mainline/qcom-common
 TARGET_QCOM_SOC := msm8994
 TARGET_SUPPORTS_32_BIT_APPS := true
@@ -144,8 +138,27 @@ $(call soong_config_set_bool,lineage_health,charging_control_supports_toggle,tru
 $(call soong_config_set_bool,lineage_health,charging_control_supports_deadline,false)
 $(call soong_config_set_bool,lineage_health,charging_control_supports_limit,false)
 
+# Control groups: no memory controller. The kernel starts without the accounting
+# of the memory of each app (lumia-octagon.bconf), as the 3.10 kernel, which
+# never had it: a quarter of the cost of a page fault
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/init/cgroups.json:$(TARGET_COPY_OUT_VENDOR)/etc/cgroups.json
+
+# The power HAL asks for the scheduler profiles of the Pixels on every hint
+# session. This kernel has nothing behind them: empty, so they are not errors
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/init/task_profiles.json:$(TARGET_COPY_OUT_VENDOR)/etc/task_profiles.json
+
+# The code of the apps that runs when they start and scroll, recorded on the
+# phone (profiles/collect.sh), is compiled with the build. Without it they are
+# interpreted until the first night of charging
+PRODUCT_DEX_PREOPT_PROFILE_DIR := $(DEVICE_PATH)/profiles
+
 # Dalvik heap
 $(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
+# The values of properties/vendor.prop, from the 3.10 ROM. Without this the init
+# library writes its own over them (512 KB free after a collection, not 2 MB)
+$(call soong_config_set_bool,mainline_common_libinit,set_dalvik_heap,false)
 
 # Firmware (prebuilt/firmware: linux-firmware, not kept in git). ath10k is built
 # in and asks for its files before /vendor is mounted, so they go in the
