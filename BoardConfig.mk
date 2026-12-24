@@ -19,24 +19,23 @@ AB_OTA_UPDATER := false
 TARGET_CPU_VARIANT := cortex-a53
 TARGET_2ND_CPU_VARIANT := cortex-a53
 
-# Boot parameters. The LK reads 512 characters: what the lines below replace in
-# the common tree is left out (this kernel is built without Rust). No UART on
-# the phone; the watchdog starts with the kernel and resets a phone that hangs.
-# The screen shows the boot logo in place of the kernel messages, which stay in
-# dmesg and pstore: no console on tty0, and the kernel skips the logo with a
-# loglevel of 4 or less.
+# Boot parameters. The LK reads 512 characters: the parameters that never change
+# are built into the kernel (lumia-octagon.bconf), and this kernel is built
+# without Rust. The screen shows the boot logo in place of the kernel messages,
+# which stay in dmesg and pstore: no console on tty0, and the kernel skips the
+# logo with a loglevel of 4 or less. rodata=noalias keeps the kernel's memory in
+# large blocks, as the 3.10 kernel does.
 BOARD_KERNEL_CMDLINE := \
-    $(filter-out androidboot.boot_devices=any,$(MAINLINE_COMMON_ANDROIDBOOT_PARAMS)) \
+    $(MAINLINE_COMMON_ANDROIDBOOT_PARAMS) \
     $(filter-out binder.impl=rust,$(MAINLINE_COMMON_KERNEL_PARAMS)) \
     $(MAINLINE_QCOM_SOC_ANDROIDBOOT_PARAMS) \
     androidboot.hardware=cityman_mainline \
     androidboot.verifiedbootstate=orange \
     binder.impl=c \
-    clk_ignore_unused \
-    pd_ignore_unused \
     fbcon=logo-pos:center,logo-count:1 \
     loglevel=5 \
-    qcom_wdt.start_at_probe=1
+    panic=-1 \
+    rodata=noalias
 
 # Filesystem
 TARGET_USERIMAGES_USE_EXT4 := true
