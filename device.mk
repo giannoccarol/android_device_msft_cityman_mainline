@@ -120,6 +120,10 @@ PRODUCT_PACKAGES += \
     CitymanKeyHandler \
     CitymanParts
 
+# Bluetooth: low energy accessories
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.bluetooth_le.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth_le.xml
+
 # Boot animation
 TARGET_SCREEN_HEIGHT := 2560
 TARGET_SCREEN_WIDTH := 1440
@@ -160,6 +164,10 @@ $(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
 # library writes its own over them (512 KB free after a collection, not 2 MB)
 $(call soong_config_set_bool,mainline_common_libinit,set_dalvik_heap,false)
 
+# Ethernet, with an adapter on the USB port
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.ethernet.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.ethernet.xml
+
 # Firmware (prebuilt/firmware: linux-firmware, not kept in git). ath10k is built
 # in and asks for its files before /vendor is mounted, so they go in the
 # ramdisk, and so does Venus; board.bin is the calibration of the Lumia's module.
@@ -192,7 +200,8 @@ PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/nfc/libnfc-nxp.conf:$(TARGET_COPY_OUT_VENDOR)/etc/libnfc-nxp.conf \
     frameworks/native/data/etc/android.hardware.nfc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.xml \
     frameworks/native/data/etc/android.hardware.nfc.hce.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.hce.xml \
-    frameworks/native/data/etc/android.hardware.nfc.hcef.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.hcef.xml
+    frameworks/native/data/etc/android.hardware.nfc.hcef.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.hcef.xml \
+    frameworks/native/data/etc/com.nxp.mifare.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/com.nxp.mifare.xml
 
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \
@@ -311,7 +320,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 
 # Screen density: 1440x2560 at 5.7"
 PRODUCT_VENDOR_PROPERTIES += \
-    ro.sf.lcd_density=560
+    ro.sf.lcd_density=564
 
 # Sensors: the HAL of the 3.10 build, with its thresholds and calibration, behind
 # the AIDL multihal
@@ -370,6 +379,10 @@ PRODUCT_SOONG_NAMESPACES += \
 
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/thermal/thermal_info_config.json:$(TARGET_COPY_OUT_VENDOR)/etc/thermal_info_config.json
+
+# USB accessory mode (Android Auto over the cable)
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.usb.accessory.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.accessory.xml
 
 # Vibrator
 PRODUCT_PACKAGES += \

@@ -24,3 +24,9 @@ persist.sys.disable_rescue=true
 
 # The name of the phone in the videos
 media.recorder.show_manufacturer_and_model=true
+
+# The Updater reads the list of the builds of this project
+lineage.updater.uri=https://raw.githubusercontent.com/giannoccarol/android_device_msft_cityman_mainline/ota/a17
+
+# Battery saver leaves the theme as it is
+ro.config.night_mode_on_battery_saver=false

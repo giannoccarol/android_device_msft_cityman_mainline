@@ -53,7 +53,8 @@ TARGET_KERNEL_MIXED_MODE := false
 TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/Image.gz-dtb
 
 # Partitions: the GPT of the 3.10 ROM, unchanged. The system partition holds
-# super: system and vendor are logical.
+# super: system and vendor are logical. The space left in super goes to system,
+# for what the user installs from the recovery (Google apps).
 BOARD_BOOTIMAGE_PARTITION_SIZE := 35651584
 BOARD_USERDATAIMAGE_PARTITION_SIZE := 11649679360
 BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := ext4
