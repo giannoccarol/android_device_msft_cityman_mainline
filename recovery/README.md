@@ -10,7 +10,7 @@ and it warns that no OS is installed.
 
 | File | In the ramdisk | What |
 |---|---|---|
-| `map-super.sh` | `/sbin/map-super.sh` | makes `/dev/block/mapper/system` and `vendor`: links to the partitions of the 3.10 build, or loop devices on the super partition of the mainline build |
+| `map-super.sh` | `/sbin/map-super.sh` | makes `/dev/block/mapper/system` and `vendor`: links to the partitions of the 3.10 build, or loop devices on the super partition of the mainline build. Also `/dev/block/by-name`, the path that Android uses today for the partitions: an update from the Updater app names them so |
 | `map-super.rc` | end of `/init.recovery.angler.rc` | runs it before TWRP starts |
 | `recovery.fstab` | `/etc/recovery.fstab` | mounts those two; System and Vendor cannot be wiped by hand, the installation zips write them whole |
 
@@ -27,7 +27,7 @@ The kernel of the build has fs-verity off: Android turns that feature on for the
 kernel offers it, and the 3.10 kernel of the recovery cannot mount the data after that.
 
 SHA-256 of `twrp-cityman.img`:
-`e20a6649519361c4830f6933a7861e18ac5ee4195f4759a2842b1e64942f9aa8`
+`35478e4f989acd0a9ca399b1834f21fc193f6b414936d97a2cc1a8ae0766ea04`
 
 ## Credits
 

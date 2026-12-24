@@ -39,6 +39,11 @@ offset_of() {
 	return 1
 }
 
+# The names of the partitions where Android has them today. The mainline build
+# writes them so in the block map of an update that comes from the Updater app
+NAMES=${CITYMAN_NAMES:-/dev/block/by-name}
+[ -e "$NAMES" ] || ln -s "$BLK" "$NAMES"
+
 mkdir -p "$MAP"
 magic=$(dd if="$SUPER" bs=1 skip=4096 count=4 2>/dev/null)
 n=6

@@ -10,6 +10,8 @@
 #   boot.img      kernel with its device tree, and ramdisk
 #   bootchain.sh, emmc_appsboot.mbn, twrp.img   LK and recovery
 #   map-super.sh  how the recovery finds system and vendor
+#   backuptool.sh, backuptool.functions   LineageOS: Google apps and other
+#                 add-ons (/system/addon.d) stay through an update
 #   install.conf  sizes, checksums and the oldest LK this kernel starts from
 
 FD=$2
@@ -29,8 +31,22 @@ size_of() {
 
 WRITTEN="Nothing was written."
 rm -rf "$T"; mkdir -p "$T" || exit 1
-unzip -o -q "$ZIP" install.conf bootchain.sh map-super.sh boot.img emmc_appsboot.mbn twrp.img -d "$T" ||
-	fail "the zip cannot be read"
+
+# From the Updater app the recovery hands over the map of the blocks of the zip
+# (@/cache/recovery/block.map). The data is not encrypted: read the file itself,
+# whose path the system leaves next to the map
+case "$ZIP" in
+@*)
+	map=${ZIP#@}
+	ZIP=$(cat "${map%/*}/uncrypt_file" 2>/dev/null)
+	grep -q ' /data ' /proc/mounts || mount -t ext4 -o ro "$BLK/userdata" /data 2>/dev/null
+	size=$(sed -n '2s/ .*//p' "$map" 2>/dev/null)
+	[ -f "$ZIP" ] && [ "$(wc -c < "$ZIP" | tr -d ' ')" = "$size" ] ||
+		fail "the zip of the Updater app is not in /data any more. Copy it to the phone and install it from here."
+	;;
+esac
+unzip -o -q "$ZIP" install.conf bootchain.sh map-super.sh backuptool.sh backuptool.functions \
+	boot.img emmc_appsboot.mbn twrp.img -d "$T" || fail "the zip cannot be read"
 . "$T/install.conf"
 
 ui "LineageOS $VERSION on the mainline kernel"
@@ -45,6 +61,10 @@ soc=$(cat "${CITYMAN_SOC:-/sys/devices/soc0/soc_id}" 2>/dev/null)
 	fail "the system partition is not $SYSTEM_SIZE bytes"
 [ "$(size_of "$BLK/boot")" -ge "$(size_of "$T/boot.img")" ] || fail "the boot partition is too small"
 [ "$(sha < "$T/boot.img")" = "$BOOT_SHA256" ] || fail "boot.img in the zip is damaged"
+# Android keeps /metadata in the cache partition and does not start without it.
+# Not formatted from here: a phone partitioned by hand may have something else there
+blkid "$BLK/cache" 2>/dev/null | grep -q 'TYPE="ext4"' ||
+	fail "the cache partition is not ext4. In TWRP: Wipe > Advanced Wipe > Cache > Repair or Change File System > Change File System > EXT4, then install this zip again."
 
 umount /system 2>/dev/null; umount /system_root 2>/dev/null; umount /mnt/system 2>/dev/null
 umount /vendor 2>/dev/null
@@ -69,15 +89,35 @@ has_data() {
 	return $found
 }
 
+# addons backup|restore <system>: the add-ons of the user, with the tool of the
+# LineageOS zips. It takes its functions from /tmp/install, and the version of
+# the ROM from /product, which the recovery does not have: here product is a
+# folder of system.
+ADDONS=${CITYMAN_ADDONS:-/tmp/backupdir}
+addons() {
+	[ -b "$2" ] || return 1
+	mkdir -p /tmp/install/bin
+	cp "$T/backuptool.functions" /tmp/install/bin/
+	root=/system
+	[ ! -d /system_root ] || root=/system_root
+	[ ! -d /mnt/system ] || root=/mnt/system
+	[ -e /product ] || [ -L /product ] || ln -s $root/system/product /product
+	sh "$T/backuptool.sh" "$1" "$2" ext4
+}
+
 # A super partition starts with its geometry ("gDla") at 4096
 magic=$(dd if="$BLK/system" bs=4096 skip=1 count=1 2>/dev/null | head -c 4)
+rm -rf "$ADDONS" /tmp/addon.d
 if [ "$magic" = gDla ]; then
 	ui "Updating the mainline build, the data stays."
+	sh "$T/map-super.sh"
+	addons backup /dev/block/mapper/system
 elif has_data; then
 	# The 3.10 build of the same Android has the same keys and data
 	old=$(old_prop ro.build.version.sdk)
 	[ "$old" = "$SDK" ] || fail "the phone has the data of another ROM (SDK ${old:-unknown}, this one is $SDK). Do Wipe > Format Data, then install this zip again."
 	ui "Updating from the build with the 3.10 kernel, the data stays."
+	addons backup "$BLK/system"
 else
 	ui "First installation of the mainline build."
 fi
@@ -151,12 +191,22 @@ echo 3 > /proc/sys/vm/drop_caches 2>/dev/null
 got=$(head -c "$(size_of "$T/boot.img")" "$BLK/boot" | sha)
 [ "$got" = "$BOOT_SHA256" ] || fail "the kernel was not written correctly"
 
+# --- The add-ons go back into the new system
+
+[ ! -b "$BLK/system" ] || sh "$T/map-super.sh"
+if ls /tmp/addon.d/*.sh >/dev/null 2>&1; then
+	ui "Putting the add-ons (Google apps) back..."
+	addons restore /dev/block/mapper/system
+	# The tool takes the folder away when it is done
+	[ ! -d "$ADDONS" ] ||
+		ui "They could not be put back: restart the recovery and install them again before you start the phone."
+fi
+
 # The recovery looks at the system partition when this ends. The older ones know
 # nothing of a super partition and would report errors: leave something mounted
 root=/system
 grep -q ' /system_root ' /etc/fstab 2>/dev/null && root=/system_root
 if [ -b "$BLK/system" ]; then
-	sh "$T/map-super.sh"
 	mount -t ext4 -o ro /dev/block/mapper/system $root 2>/dev/null ||
 		mount -t tmpfs -o ro,size=4k tmpfs $root 2>/dev/null
 fi

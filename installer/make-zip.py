@@ -8,9 +8,9 @@
 make-zip.py <product out> <bootchain of device/msft/cityman> <version> <zip>
 
 Takes super.img (sparse), boot.img and system/build.prop from the product
-directory, the LK from the 3.10 device tree, the TWRP from recovery/. Pieces of
-256 MiB, each compressed on its own: the busybox of the recovery cannot read
-zip files past 4 GiB.
+directory, the LK from the 3.10 device tree, the TWRP from recovery/ and the
+backup of the add-ons from vendor/lineage. Pieces of 256 MiB, each compressed on
+its own: the busybox of the recovery cannot read zip files past 4 GiB.
 
 The zip is signed with the test keys, like the builds, and says what it holds:
 the Updater application asks for both. With <product out> somewhere else, set
@@ -29,9 +29,11 @@ from concurrent.futures import ThreadPoolExecutor
 PIECE_MB = 256
 SYSTEM_SIZE = 3221225472
 # The recoveries that get replaced, <size>:<sha256>: twrp.img of the official
-# installer and twrp-cityman-a16.img of the 3.10 builds
+# installer, twrp-cityman-a16.img of the 3.10 builds and the older
+# recovery/twrp-cityman.img of this one
 TWRP_OLD = ("35651584:02a9c3105f50033dbb72b9948befe9be74299ee2ca1b09ea594e40ad168b9704",
-            "18530304:35f4cd822caec6b5cd8b981b86f6e78169c318bca470d2e1b6bb4c5b319d8233")
+            "18530304:35f4cd822caec6b5cd8b981b86f6e78169c318bca470d2e1b6bb4c5b319d8233",
+            "18501632:e20a6649519361c4830f6933a7861e18ac5ee4195f4759a2842b1e64942f9aa8")
 
 
 def chunks_of(path):
@@ -125,9 +127,13 @@ def metadata(props):
     return text, proto(1, 2) + proto(5, before) + proto(6, after)
 
 
+def build_top(out):
+    return os.environ.get("ANDROID_BUILD_TOP", os.path.join(out, "..", "..", "..", ".."))
+
+
 def sign(out, unsigned, target):
     """Signs the whole file, with the tool and the keys of the build tree."""
-    top = os.environ.get("ANDROID_BUILD_TOP", os.path.join(out, "..", "..", "..", ".."))
+    top = build_top(out)
     host = os.path.join(top, "out", "host", "linux-x86")
     key = os.path.join(top, "build", "make", "target", "product", "security", "testkey")
     subprocess.run([os.path.join(top, "prebuilts/jdk/jdk21/linux-x86/bin/java"),
@@ -174,6 +180,8 @@ def main():
         add("install.conf", "\n".join(conf) + "\n")
         add("bootchain.sh", read(here, "bootchain.sh"))
         add("map-super.sh", read(here, "..", "recovery", "map-super.sh"))
+        for name in "backuptool.sh", "backuptool.functions":
+            add(name, read(build_top(out), "vendor/lineage/prebuilt/common/bin", name))
         add("boot.img", boot)
         add("emmc_appsboot.mbn", lk)
         add("twrp.img", twrp)
