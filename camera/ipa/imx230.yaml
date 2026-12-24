@@ -33,6 +33,14 @@ algorithms:
         Normal:
           exposureTime: [ 33333, 66667 ]
           gain: [ 8.0, 8.0 ]
+      # The light: level 3 of 7 to measure the scene, the highest for the picture
+      flash:
+        metering: 3
+        picture: 7
+        ratio: 4.83
+        darkFrom: 300
+        unmeasured: 40
+        exposureTime: 33333
   - Awb:
       algorithm: grey
       # Digital gain past the analogue maximum, through the WB gains
