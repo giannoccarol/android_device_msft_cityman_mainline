@@ -11,5 +11,8 @@
 on fs
     mount tmpfs tmpfs /cache nosuid nodev noexec mode=0770,uid=1000,gid=2001
     mkdir /metadata/recovery 0770 system cache
+    # The files of the recovery come without labels. Forced: init skips a folder
+    # it has labelled once with the same policy
+    restorecon --recursive --force /metadata/recovery
     mkdir /cache/recovery 0770 system cache
     mount none /metadata/recovery /cache/recovery bind
