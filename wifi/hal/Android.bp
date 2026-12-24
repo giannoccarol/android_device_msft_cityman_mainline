@@ -1,0 +1,37 @@
+//
+// The Wi-Fi HAL library of the Android emulator (AOSP, device/generic/goldfish)
+// for a driver with plain nl80211. Here the country reaches the kernel, and the
+// packet filter, which this driver does not have, is no longer announced.
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+// "desktop" is one of the values that BOARD_WLAN_DEVICE can have, and nothing in
+// the tree provides its library
+cc_library_static {
+    name: "libwifi-hal-desktop",
+    vendor: true,
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+    ],
+    srcs: [
+        "halstate.cpp",
+        "info.cpp",
+        "interface.cpp",
+        "netlink.cpp",
+        "netlinkmessage.cpp",
+        "wifi_hal.cpp",
+    ],
+    shared_libs: [
+        "libcutils",
+        "liblog",
+        "libnl",
+        "wifi_legacy",
+    ],
+}

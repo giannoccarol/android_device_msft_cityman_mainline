@@ -18,6 +18,9 @@ vendor.remoteproc.fc880000_remoteproc.ignore=1
 # Telephony: LTE/GSM/WCDMA
 ro.telephony.default_network=9
 
+# Wi-Fi Direct on the P2P device of the controller
+wifi.direct.interface=p2p-dev-wlan0
+
 # The amplifier and the ADSP rest soon after the last sound
 ro.audio.flinger_standbytime_ms=300
 

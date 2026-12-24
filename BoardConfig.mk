@@ -92,9 +92,12 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/public
 
-# Wi-Fi: the HAL of AOSP on plain nl80211. One station with Wi-Fi Direct, or an
-# access point, as in the 3.10 build
-BOARD_WLAN_DEVICE := emulator
+# Wi-Fi: the HAL of AOSP on plain nl80211 (wifi/hal), and the driver commands that
+# wpa_supplicant and hostapd leave to the device (wifi/driver_cmd). One station
+# with Wi-Fi Direct, or an access point, as in the 3.10 build
+BOARD_WLAN_DEVICE := desktop
+BOARD_HOSTAPD_PRIVATE_LIB := lib_driver_cmd_nl80211
+BOARD_WPA_SUPPLICANT_PRIVATE_LIB := lib_driver_cmd_nl80211
 WIFI_HAL_INTERFACE_COMBINATIONS := {{{STA}, 1}, {{P2P}, 1}}, {{{AP}, 1}}
 
 # VINTF

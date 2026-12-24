@@ -1,0 +1,28 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+// Settings that wpa_supplicant reads on top of the ones of AOSP. They go inside
+// its APEX (see the Wi-Fi option in device.mk)
+prebuilt_etc {
+    name: "cityman_wpa_supplicant_overlay.conf",
+    src: "wpa_supplicant_overlay.conf",
+    filename: "wpa_supplicant_overlay.conf",
+    relative_install_path: "wifi",
+    installable: false,
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "cityman_p2p_supplicant_overlay.conf",
+    src: "p2p_supplicant_overlay.conf",
+    filename: "p2p_supplicant_overlay.conf",
+    relative_install_path: "wifi",
+    installable: false,
+    vendor: true,
+}

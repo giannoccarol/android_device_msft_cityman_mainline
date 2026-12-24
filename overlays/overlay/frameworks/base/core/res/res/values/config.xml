@@ -143,6 +143,9 @@
     <!-- SIM cards can be changed with the phone on -->
     <bool name="config_hotswapCapable">true</bool>
 
+    <!-- Screen casting over Wi-Fi Direct -->
+    <bool name="config_enableWifiDisplay">true</bool>
+
     <!-- The modem keeps the network the user has chosen -->
     <bool translatable="false" name="skip_restoring_network_selection">true</bool>
     <bool name="config_switch_phone_on_voice_reg_state_change">false</bool>

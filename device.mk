@@ -38,6 +38,14 @@ TARGET_POWER_HAL := perfmgr-lineage
 TARGET_CAMERA_PROVIDER_HAL := libcamera
 # Keystore: the software Keymaster of the 3.10 build (see Keystore below)
 TARGET_SECURITY_KEYMINT_HAL := none
+# Wi-Fi: wpa_supplicant with the settings of the 3.10 build (wifi/*.conf)
+TARGET_HOSTAPD_AND_WPA_SUPPLICANT_FORM := apex-mainline_common
+$(call soong_config_set_string_list,mainline_common_apex_wpa_supplicant,include_prebuilts,\
+    wpa_supplicant.conf.prebuilt \
+    cityman_wpa_supplicant_overlay.conf \
+    cityman_p2p_supplicant_overlay.conf)
+# No keyboard drawn on the framebuffer: it is there for the first starts of a port
+TARGET_ENABLE_FBKEYBOARD := false
 include device/mainline/qcom-common/optional/options.mk
 
 # Inherit from mainline/qcom-common
@@ -180,13 +188,13 @@ DEVICE_PACKAGE_OVERLAYS += \
 PRODUCT_PACKAGES += \
     CitymanWifiOverlay
 
-# Wi-Fi
+# Wi-Fi, with Wi-Fi Direct and Passpoint
 PRODUCT_PACKAGES += \
     android.hardware.wifi-service
 PRODUCT_COPY_FILES += \
-    $(DEVICE_PATH)/init/cityman_wifi_flags.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/cityman_wifi_flags.rc
-PRODUCT_SOONG_NAMESPACES += \
-    device/generic/goldfish
+    $(DEVICE_PATH)/init/cityman_wifi_flags.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/cityman_wifi_flags.rc \
+    frameworks/native/data/etc/android.hardware.wifi.direct.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.direct.xml \
+    frameworks/native/data/etc/android.hardware.wifi.passpoint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.passpoint.xml
 
 # IRQ balancing: device interrupts spread over the Cortex-A53 cores
 PRODUCT_PACKAGES += \

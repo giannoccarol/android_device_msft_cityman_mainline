@@ -1,0 +1,18 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: BSD-3-Clause
+//
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+cc_library_static {
+    name: "lib_driver_cmd_nl80211",
+    vendor: true,
+    srcs: ["driver_cmd_nl80211.c"],
+    header_libs: ["wpa_supplicant_headers"],
+    shared_libs: ["libnl"],
+    cflags: ["-Wno-unused-parameter"],
+    defaults: ["wpa_supplicant_cflags_default"],
+}
