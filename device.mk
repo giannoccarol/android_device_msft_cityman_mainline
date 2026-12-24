@@ -275,6 +275,18 @@ PRODUCT_PACKAGES += \
     android.hardware.keymaster@3.0-impl \
     android.hardware.keymaster@3.0-service
 
+# Protected video: the Widevine library of the 3.10 build (L3, in software),
+# behind the service that library was made for, with the two libraries it needs
+# (drm/). The service is a 32-bit one. ClearKey comes from its own APEX
+PRODUCT_PACKAGES += \
+    android.hardware.drm@1.0-impl \
+    android.hardware.drm@1.0-service \
+    libcrypto_shim.vendor \
+    libprotobuf-cpp-lite-cityman-drm
+
+PRODUCT_COPY_FILES += \
+    vendor/msft/cityman/proprietary/vendor/lib/mediadrm/libwvdrmengine.so:$(TARGET_COPY_OUT_VENDOR)/lib/mediadrm/libwvdrmengine.so
+
 # Modem: the firmware of the 3.10 build and the remote EFS storage, read only
 # (mainline/qcom-common installs none for msm8994)
 PRODUCT_PACKAGES += \

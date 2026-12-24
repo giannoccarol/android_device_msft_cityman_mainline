@@ -1,0 +1,10 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Widevine keeps the licences in /data/mediadrm, as in the 3.10 build: the library
+# is older than /data/vendor, and the attribute is there for those
+typeattribute hal_drm_default data_between_core_and_vendor_violators;
+allow hal_drm_default media_data_file:dir create_dir_perms;
+allow hal_drm_default media_data_file:file create_file_perms;

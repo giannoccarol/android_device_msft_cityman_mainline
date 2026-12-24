@@ -1,0 +1,22 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// protobuf as it was in Android 8.1 (build-protobuf.sh), for the Widevine library
+// of the 3.10 build. The file has the name that library asks for
+cc_prebuilt_library_shared {
+    name: "libprotobuf-cpp-lite-cityman-drm",
+    stem: "libprotobuf-cpp-lite-3.9.1-vendorcompat",
+    srcs: ["libprotobuf-cpp-lite.so"],
+    compile_multilib: "32",
+    ignore_max_page_size: true,
+    strip: {
+        none: true,
+    },
+    shared_libs: [
+        "libc++",
+        "liblog",
+    ],
+    vendor: true,
+}
