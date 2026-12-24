@@ -41,6 +41,11 @@ BOARD_KERNEL_CMDLINE := \
 TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
 
+# Graphics: OpenGL ES from freedreno, and Vulkan from its driver for the Adreno
+# 4xx (fd4vk), in place of turnip, which needs an Adreno 6xx or newer
+BOARD_MESA3D_VULKAN_DRIVERS += freedreno
+BOARD_MESA3D_MESON_ARGS += -Dfreedreno-vk-a4xx=true
+
 # Kernel: prebuilt Image.gz with the cityman DTB appended. lk2nd loads the
 # Image at 0 and the DTB at 0x2500000 and ignores the header addresses.
 TARGET_FORCE_PREBUILT_KERNEL := true
