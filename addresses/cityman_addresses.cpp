@@ -7,11 +7,15 @@
 // phone, kept in the DPP partition. Without them both come up with the
 // placeholder of their board data, the same on every phone. A phone with an
 // empty DPP gets local addresses made from its serial number.
+//
+// The DPP names the model too: the one with two SIM slots has its property set
+// here, and init.cityman_mainline.rc turns the second one on.
 
 #define LOG_TAG "cityman_addresses"
 
 #include <android-base/file.h>
 #include <android-base/logging.h>
+#include <android-base/properties.h>
 #include <android-base/stringprintf.h>
 #include <android-base/strings.h>
 #include <android-base/unique_fd.h>
@@ -27,6 +31,7 @@
 #include <thread>
 
 using android::base::ReadFileToString;
+using android::base::SetProperty;
 using android::base::StringPrintf;
 using android::base::Trim;
 using android::base::unique_fd;
@@ -38,6 +43,7 @@ namespace {
 using Address = std::array<uint8_t, 6>;
 
 constexpr char kDppPath[] = "/mnt/vendor/dpp/QCOM/";
+constexpr char kProductPath[] = "/mnt/vendor/dpp/Nokia/product.dat";
 constexpr char kDriverPath[] = "/sys/bus/pci/drivers/ath10k_pci/";
 constexpr char kParameterPath[] = "/sys/module/ath10k_core/parameters/mac_addr";
 
@@ -56,6 +62,19 @@ std::optional<Address> FromDpp(const std::string& name, size_t offset) {
     // Neither blank nor a group address, erased flash (all ones) included
     if (blank || (a[0] & 1)) return std::nullopt;
     return a;
+}
+
+// The line "TYPE: RM-1116" of the factory data: a Lumia 950 XL Dual SIM
+bool HasTwoSims() {
+    std::string content;
+    if (!ReadFileToString(kProductPath, &content)) {
+        PLOG(ERROR) << "Cannot read the model";
+        return false;
+    }
+    size_t type = content.find("TYPE:");
+    if (type == std::string::npos) return false;
+    return content.substr(type, content.find_first_of("\r\n", type) - type).find("RM-1116") !=
+           std::string::npos;
 }
 
 Address FromSerial(const std::string& serial, const std::string& salt) {
@@ -167,6 +186,11 @@ void SetBluetooth(const Address& address) {
 int main(int argc, char** argv) {
     android::base::InitLogging(argv, android::base::KernelLogger);
     const std::string serial = argc > 1 ? argv[1] : "";
+
+    if (HasTwoSims()) {
+        LOG(INFO) << "Two SIM slots";
+        SetProperty("ro.vendor.cityman.dual_sim", "true");
+    }
 
     auto wifi = FromDpp("WLAN.PROVISION", 3);
     auto bluetooth = FromDpp("BT.PROVISION", 2);

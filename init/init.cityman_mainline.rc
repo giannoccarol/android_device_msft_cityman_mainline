@@ -25,6 +25,14 @@ on post-fs-data
     # Magnetometer and gyroscope calibration, found by the sensors HAL itself
     mkdir /data/vendor/sensors 0770 system system
 
+# The model with two SIM slots (cityman_addresses reads it from the DPP). The
+# modem and the radio HAL always run both subscriptions
+on post-fs-data && property:ro.vendor.cityman.dual_sim=true
+    setprop persist.radio.multisim.config dsds
+
+on post-fs-data && property:ro.vendor.cityman.dual_sim=""
+    setprop persist.radio.multisim.config ""
+
 # The ADSP (audio): built in, it asks for its firmware before /vendor is mounted
 on post-fs
     trigger start_all_remoteproc

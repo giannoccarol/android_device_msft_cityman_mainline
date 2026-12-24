@@ -143,6 +143,11 @@
     <!-- SIM cards can be changed with the phone on -->
     <bool name="config_hotswapCapable">true</bool>
 
+    <!-- VoLTE: each operator says in its own settings whether it is there -->
+    <bool name="config_device_volte_available">true</bool>
+    <bool name="config_device_respects_hold_carrier_config">false</bool>
+    <bool name="config_use_voip_mode_for_ims">true</bool>
+
     <!-- Screen casting over Wi-Fi Direct -->
     <bool name="config_enableWifiDisplay">true</bool>
 
