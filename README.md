@@ -6,17 +6,25 @@ kernel, separate from the
 starts from davigamer987's OnePlus 2 tree, the same SoC (MSM8994), cut down to
 what a first boot needs.
 
-Work in progress: Android boots to the home screen with display, touch, GPU,
-Wi-Fi, CPU scaling, audio, sensors, vibration, charging at 1.5 A from USB-C, NFC,
-hardware video decoding and encoding, thermal limits, double tap to wake, the
-always-on display, system suspend and the microSD card. Both cameras take
-pictures and videos, with colours still to be judged in good light. The Wi-Fi
-stays connected while the phone sleeps, and works as a hotspot. The modem
-starts and the GPS gets a fix outdoors; calls, data and messages have not been
-tried yet, and neither has Bluetooth past turning it on. USB host is in, not
-tried with a device. No video out. There is nothing to install here.
+Work in progress: display, touch, GPU (OpenGL ES 3.1 and Vulkan), Wi-Fi, audio,
+sensors, vibration, charging at 1.5 A from USB-C, NFC, hardware video decoding and
+encoding, thermal limits, double tap to wake, the always-on display, system suspend
+and the microSD card work, with SELinux enforcing. The animations are as smooth as
+those of the 3.10 build on the same phone, and most apps open sooner. Both cameras
+take pictures and videos, with colours still to be judged in good light. The Wi-Fi
+stays connected while the phone sleeps, and works as a hotspot on 2.4 and 5 GHz.
+The USB port transfers files, shares the network and takes accessories. The modem
+starts and the GPS gets a fix outdoors.
 
-The remote storage of the modem (the EFS partitions) is opened read only.
+Written but not tried with the real thing yet: calls, data, messages and VoLTE
+(no SIM so far), the second SIM of the RM-1116, wired and Bluetooth headsets,
+USB devices, monitors and docks on the USB-C port, protected video (Widevine L3).
+The iris camera is missing. There is no build to download yet.
+
+An update from the 3.10 build of the same Android keeps the data, from the recovery
+or from the Updater app, and so does an update of this one. Going back to the 3.10
+build needs a Format Data. The remote storage of the modem (the EFS partitions) is
+opened read only.
 
 ## How it is built
 
@@ -31,6 +39,12 @@ The remote storage of the modem (the EFS partitions) is opened read only.
   firmware and the audio calibration databases.
 - `system` and `vendor` are logical partitions in a `super` written over the
   `system` partition. The partition table does not change.
+- `profiles`: the code each app uses when it starts, recorded on the phone with
+  `profiles/collect.sh` and compiled with the build.
+- `installer`: the zip for the recovery. It checks the phone, brings an old LK
+  and TWRP up to date, and keeps the Google apps through an update.
+- `drm`: protobuf as it was in Android 8.1, which the Widevine library of the
+  3.10 build needs, and the script that builds it.
 
 ## Credits
 
@@ -38,8 +52,9 @@ This tree is mostly the work of others:
 
 - **davigamer987** (`dvg987`), [msm8994-mainline](https://github.com/msm8994-mainline):
   the OnePlus 2 device tree this one is a fork of, the kernel base, and the
-  changes to Mesa for the Adreno 4xx (`gles-a4xx`), qcom-common, minigbm,
-  v4l2_codec2, tinyhal and the LineageOS interfaces used by the build. The
+  changes to Mesa for the Adreno 4xx (`gles-a4xx`, with the Vulkan driver
+  `fd4vk`), qcom-common, minigbm, v4l2_codec2, tinyhal and the LineageOS
+  interfaces used by the build. The
   audio of this tree is also theirs: the sound drivers of the WCD9330 and the
   MSM8994, `acdbtool` and the layout of the audio routes. So is the vibration:
   the PMI8994 haptics driver and the HAL in `vibrator`. The QMI radio HAL
@@ -47,7 +62,10 @@ This tree is mostly the work of others:
   of video codecs, the double tap setup and most of the SELinux rules are theirs
   as well. So are the cameras: the CAMSS drivers with the hardware image
   processor and the CPP, the libcamera pipeline and algorithms, and the tuning
-  ours starts from (see [camera](camera/README.md)).
+  ours starts from (see [camera](camera/README.md)), and the CPU shares of the
+  apps in the background.
+- **phhusson** (Pierre-Hugues Husson) and **krazey** for the IMS stack
+  ([PhhIms](https://github.com/krazey/ims)) that brings VoLTE.
 - The **libcamera** project (Laurent Pinchart, Jacopo Mondi, Kieran Bingham and
   contributors) and its Android camera HAL.
 - **hraj9258** for the IMX230 register tables and the lens protocol of the
@@ -60,11 +78,15 @@ This tree is mostly the work of others:
   [common](https://github.com/LineageOS/android_device_mainline_common),
   [qcom-common](https://github.com/LineageOS/android_device_mainline_qcom-common),
   the mainline HALs and the kernel configs.
+- The Wi-Fi HAL in `wifi/hal` is the one of the Android emulator (**AOSP**), with
+  the country passed on to the kernel.
 - **sonic011gamer**, **EpicLPer**, djokcho, j0sh1x and
   [Android4Lumia950](https://github.com/Android4Lumia950): the Lumia kernel
   bring-up, 3.10 and mainline, and the firmware package.
 - **NXP** for the NFC service of the PN547 and the interface of its kernel driver;
-  **Google** for the Pixel thermal HAL.
+  **Google** for the Pixel thermal HAL and for protobuf, in `drm` as it is in
+  [AOSP](https://android.googlesource.com/platform/external/protobuf) at
+  `android-8.1.0_r1` ([licence](drm/LICENSE.protobuf)).
 - **Mesa** and freedreno (Rob Clark, Ilia Mirkin and contributors),
   **drm_hwcomposer** (Roman Stratiienko, Robert Foss and contributors),
   **minigbm** (ChromiumOS), **tinyhal** (Richard Fitzgerald, Cirrus Logic),
