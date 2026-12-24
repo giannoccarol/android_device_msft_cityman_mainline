@@ -10,6 +10,7 @@
     microphone 2 the headset's. The camcorder uses digital microphones 3 and 1,
     on TX7 and TX8. The voice of a Bluetooth headset goes over the second PCM
     interface, straight to and from the QCA6174; HDMI plays through its own port.
+    MultiMedia3 (PCM 9) plays next to MultiMedia1, with short buffers.
     The gains are the ones of the 3.10 build. "ADM Calibration" and "ASM
     Calibration" are generated at boot from the phone's databases by acdbtool.
 -->
@@ -52,6 +53,12 @@
         <path name="pcm_off">
             <ctl name="QUAT_MI2S_RX Audio Mixer MultiMedia1" val="0"/>
         </path>
+        <path name="fast_on">
+            <ctl name="QUAT_MI2S_RX Audio Mixer MultiMedia3" val="1"/>
+        </path>
+        <path name="fast_off">
+            <ctl name="QUAT_MI2S_RX Audio Mixer MultiMedia3" val="0"/>
+        </path>
     </device>
     <device name="headphone">
         <path name="on">
@@ -72,6 +79,12 @@
         </path>
         <path name="pcm_off">
             <ctl name="SLIMBUS_0_RX Audio Mixer MultiMedia1" val="0"/>
+        </path>
+        <path name="fast_on">
+            <ctl name="SLIMBUS_0_RX Audio Mixer MultiMedia3" val="1"/>
+        </path>
+        <path name="fast_off">
+            <ctl name="SLIMBUS_0_RX Audio Mixer MultiMedia3" val="0"/>
         </path>
     </device>
     <device name="headset">
@@ -94,6 +107,12 @@
         <path name="pcm_off">
             <ctl name="SLIMBUS_0_RX Audio Mixer MultiMedia1" val="0"/>
         </path>
+        <path name="fast_on">
+            <ctl name="SLIMBUS_0_RX Audio Mixer MultiMedia3" val="1"/>
+        </path>
+        <path name="fast_off">
+            <ctl name="SLIMBUS_0_RX Audio Mixer MultiMedia3" val="0"/>
+        </path>
     </device>
     <!--
         Both channels go into RX1: the earpiece is mono, and a SLIMbus port
@@ -115,6 +134,12 @@
         </path>
         <path name="pcm_off">
             <ctl name="SLIMBUS_0_RX Audio Mixer MultiMedia1" val="0"/>
+        </path>
+        <path name="fast_on">
+            <ctl name="SLIMBUS_0_RX Audio Mixer MultiMedia3" val="1"/>
+        </path>
+        <path name="fast_off">
+            <ctl name="SLIMBUS_0_RX Audio Mixer MultiMedia3" val="0"/>
         </path>
     </device>
     <!--
@@ -163,6 +188,12 @@
         <path name="pcm_off">
             <ctl name="SEC_PCM_RX Audio Mixer MultiMedia1" val="0"/>
         </path>
+        <path name="fast_on">
+            <ctl name="SEC_PCM_RX Audio Mixer MultiMedia3" val="1"/>
+        </path>
+        <path name="fast_off">
+            <ctl name="SEC_PCM_RX Audio Mixer MultiMedia3" val="0"/>
+        </path>
     </device>
     <device name="sco_in">
         <path name="on">
@@ -187,6 +218,12 @@
         <path name="pcm_off">
             <ctl name="HDMI Mixer MultiMedia1" val="0"/>
         </path>
+        <path name="fast_on">
+            <ctl name="HDMI Mixer MultiMedia3" val="1"/>
+        </path>
+        <path name="fast_off">
+            <ctl name="HDMI Mixer MultiMedia3" val="0"/>
+        </path>
     </device>
     <!--
         Calls: Android's call volume as the ADSP's RX volume step, 0 the
@@ -208,9 +245,14 @@
             <case name="off"><ctl name="Voice Tx Mute" val="0"/></case>
         </usecase>
     </stream>
-    <stream type="pcm" dir="out" card="0" device="0" period_size="960" period_count="4">
+    <stream type="pcm" dir="out" card="0" device="0" rate="48000" period_size="960" period_count="4">
         <enable path="pcm_on"/>
         <disable path="pcm_off"/>
+    </stream>
+    <!-- The tracks that ask for a low latency: 20 ms of buffer instead of 80 -->
+    <stream name="low_latency" type="pcm" dir="out" card="0" device="9" rate="48000" period_size="480" period_count="2">
+        <enable path="fast_on"/>
+        <disable path="fast_off"/>
     </stream>
     <stream type="pcm" dir="in" card="0" device="1" rate="48000" period_size="512" period_count="4"/>
 </audiohal>
