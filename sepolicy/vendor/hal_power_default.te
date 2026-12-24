@@ -14,3 +14,6 @@ typeattribute hal_power_default mlstrustedsubject;
 get_prop(hal_power_default, cityman_power_profile_prop)
 allow hal_power_default cgroup:dir search;
 allow hal_power_default cgroup:file rw_file_perms;
+
+# what a real-time thread asks for while the screen is being used
+allow hal_power_default proc_sched:file rw_file_perms;

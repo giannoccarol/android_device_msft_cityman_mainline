@@ -130,6 +130,16 @@
             ],
             "DefaultIndex": 1,
             "ResetOnInit": false
+        },
+        {
+            "Name": "RealTimeClampMin",
+            "Path": "/proc/sys/kernel/sched_util_clamp_min_rt_default",
+            "Values": [
+                "1024",
+                "0"
+            ],
+            "DefaultIndex": 1,
+            "ResetOnInit": true
         }
     ],
     "Actions": [
@@ -138,6 +148,12 @@
             "Node": "CPULittleClusterMinFreq",
             "Duration": 0,
             "Value": "1248000"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "RealTimeClampMin",
+            "Duration": 0,
+            "Value": "1024"
         },
         {
             "PowerHint": "INTERACTION",
@@ -156,6 +172,12 @@
             "Node": "CPULittleClusterMinFreq",
             "Duration": 1500,
             "Value": "1344000"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "RealTimeClampMin",
+            "Duration": 1500,
+            "Value": "1024"
         },
         {
             "PowerHint": "LAUNCH",
@@ -300,6 +322,12 @@
             "Node": "TouchInteractive",
             "Duration": 0,
             "Value": "1"
+        },
+        {
+            "PowerHint": "INTERACTIVE",
+            "Node": "RealTimeClampMin",
+            "Duration": 800,
+            "Value": "1024"
         },
         {
             "PowerHint": "INTERACTIVE",
