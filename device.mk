@@ -217,6 +217,9 @@ PRODUCT_PACKAGES += \
     ueventd.cityman_mainline.rc \
     zram.rc
 
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/init/cityman_cache.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/cityman_cache.rc
+
 # Kernel: built apart (kernels/k6/build.sh, VARIANT=android), DTB appended
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 

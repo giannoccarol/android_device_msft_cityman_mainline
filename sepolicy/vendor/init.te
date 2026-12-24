@@ -4,6 +4,9 @@
 #
 
 allow init persist_vendor_file:dir mounton;
+# The cache partition as /metadata, and its recovery folder as /cache/recovery
+allow init cache_block_device:lnk_file relabelto;
+allow init cache_recovery_file:dir mounton;
 # The writable overlay on top of persist (mainline/qcom-common)
 allow init unlabeled:dir mounton;
 allow init mnt_vendor_file:file rename;

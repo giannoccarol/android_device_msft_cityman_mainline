@@ -1,0 +1,15 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# The Updater app leaves its command and the map of the zip in /cache/recovery,
+# and the recovery looks for them in the recovery folder of the cache partition,
+# which is /metadata here. As in the 3.10 build; init.rc then fixes owner, mode
+# and labels in post-fs. On the system side, because the folder is of a type that
+# the vendor's part of init may not create
+on fs
+    mount tmpfs tmpfs /cache nosuid nodev noexec mode=0770,uid=1000,gid=2001
+    mkdir /metadata/recovery 0770 system cache
+    mkdir /cache/recovery 0770 system cache
+    mount none /metadata/recovery /cache/recovery bind

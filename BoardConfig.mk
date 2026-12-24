@@ -67,8 +67,11 @@ BOARD_SUPER_PARTITION_GROUPS := cityman_dynpart
 BOARD_CITYMAN_DYNPART_SIZE := $(shell expr $(BOARD_SUPER_PARTITION_SIZE) - 4194304)
 BOARD_CITYMAN_DYNPART_PARTITION_LIST := system vendor
 
-# /metadata is a tmpfs mounted by init.cityman_mainline.rc
-BOARD_ROOT_EXTRA_FOLDERS += metadata
+# The cache partition is /metadata, as in the 3.10 build. /cache is a folder and
+# not a link into /data: the Updater app may not follow that
+BOARD_USES_METADATA_PARTITION := true
+BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_CACHEIMAGE_PARTITION_SIZE := 100663296
 
 # Platform
 TARGET_BOARD_PLATFORM := msm8994

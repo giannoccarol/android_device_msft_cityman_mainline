@@ -6,10 +6,6 @@
 import /vendor/etc/init/hw/init.mainline.qcom.rc
 
 on fs
-    # No metadata partition: aconfigd and apexd keep their state in a tmpfs
-    mount tmpfs tmpfs /metadata nosuid nodev noexec mode=0755,uid=0,gid=0
-    restorecon /metadata
-
     # Wi-Fi and Bluetooth addresses of this phone, read only
     mkdir /mnt/vendor/dpp 0500 root root
 
