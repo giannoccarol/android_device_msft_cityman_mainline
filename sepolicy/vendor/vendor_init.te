@@ -7,3 +7,4 @@ set_prop(vendor_init, vendor_minigbm_prop)
 allow vendor_init gpu_device:chr_file getattr;
 allow vendor_init vendor_sysfs_ath10k:file w_file_perms;
 allow vendor_init vendor_proc_swappiness:file w_file_perms;
+allow vendor_init vendor_proc_compaction:file w_file_perms;

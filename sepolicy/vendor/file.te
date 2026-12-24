@@ -18,6 +18,7 @@ type vendor_dpp_file, contextmount_type, fs_type;
 
 type vendor_sysfs_wwan, fs_type, sysfs_type;
 type vendor_sysfs_ath10k, fs_type, sysfs_type;
+type vendor_proc_compaction, fs_type, proc_type;
 type vendor_proc_swappiness, fs_type, proc_type;
 type sysfs_touchpanel, fs_type, sysfs_type;
 type sysfs_irq, fs_type, sysfs_type;
