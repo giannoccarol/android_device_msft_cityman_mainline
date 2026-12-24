@@ -269,6 +269,12 @@ PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 # which takes the first start 45 seconds
 PRODUCT_COMPRESSED_APEX := false
 
+# With no compressed module apexd would mount them all before /data, and leave
+# a mark of that in /metadata which outlives this ROM. A build with compressed
+# modules, as the 3.10 one, never starts from there: stay with the usual way
+PRODUCT_SYSTEM_PROPERTIES += \
+    apexd.config.use_fiemap=false
+
 # Keystore: the software Keymaster of the 3.10 build. After an update from that
 # build its keys can still be used, first of all the one behind the PIN
 PRODUCT_PACKAGES += \
