@@ -26,7 +26,7 @@ persist.sys.disable_rescue=true
 media.recorder.show_manufacturer_and_model=true
 
 # The Updater reads the list of the builds of this project
-lineage.updater.uri=https://raw.githubusercontent.com/giannoccarol/android_device_msft_cityman_mainline/ota/a17
+lineage.updater.uri=https://github.com/giannoccarol/android_device_msft_{device}/releases/latest/download/ota
 
 # Battery saver leaves the theme as it is
 ro.config.night_mode_on_battery_saver=false
