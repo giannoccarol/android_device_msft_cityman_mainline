@@ -733,6 +733,56 @@ aidl::IccIoResult RadioSim::doIccIo(const aidl::IccIo& io) {
             r[14] = recSize & 0xff;
             return {.sw1 = 0x90, .sw2 = 0x00, .simResponse = bytesToHex(r.data(), r.size())};
         }
+        case 0xDC: { /* UPDATE RECORD: contacts and the voice mail number on the card */
+            if ((io.p2 & 0x07) != 0x04) return ioError(0x6B, 0x00); /* only by record number */
+            g_autoptr(GArray) data = hexToGArray(io.data);
+            auto* in = qmi_message_uim_write_record_input_new();
+            qmi_message_uim_write_record_input_set_session(in, st, aid, nullptr);
+            qmi_message_uim_write_record_input_set_file(in, io.fileId, path, nullptr);
+            qmi_message_uim_write_record_input_set_write_record(in, io.p1, data, nullptr);
+            auto out = QMI_SYNC(uim, write_record, m.uim, in, &err);
+            qmi_message_uim_write_record_input_unref(in);
+            if (!out) {
+                LOG(ERROR) << "write record " << std::hex << io.fileId << ": "
+                           << (err ? err->message : "failed");
+                return ioError(0x69, 0x82);
+            }
+            qmi_message_uim_write_record_output_get_card_result(out.get(), &sw1, &sw2, nullptr);
+            return {.sw1 = sw1, .sw2 = sw2, .simResponse = ""};
+        }
+        case 0xD6: { /* UPDATE BINARY: WRITE TRANSPARENT, not in libqmi */
+            constexpr guint16 kUimWriteTransparent = 0x0022;
+            auto le16 = [](std::vector<uint8_t>& v, size_t n) {
+                v.push_back(n & 0xff);
+                v.push_back(n >> 8 & 0xff);
+            };
+            std::vector<uint8_t> session{static_cast<uint8_t>(st), static_cast<uint8_t>(aid->len)};
+            for (guint i = 0; i < aid->len; i++) session.push_back(g_array_index(aid, guint8, i));
+            std::vector<uint8_t> file;
+            le16(file, io.fileId);
+            file.push_back(path->len);
+            for (guint i = 0; i < path->len; i++) file.push_back(g_array_index(path, guint8, i));
+            auto data = hexToBytes(io.data);
+            std::vector<uint8_t> body;
+            le16(body, io.p1 << 8 | io.p2);
+            le16(body, data.size());
+            body.insert(body.end(), data.begin(), data.end());
+            QmiMessage* r = m.rawCommand(QMI_CLIENT(m.uim), kUimWriteTransparent,
+                                         {{0x01, session}, {0x02, file}, {0x03, body}}, &err);
+            if (!r) {
+                LOG(ERROR) << "write transparent " << std::hex << io.fileId << ": "
+                           << (err ? err->message : "failed");
+                return ioError(0x69, 0x82);
+            }
+            guint16 len = 0;
+            const guint8* card = qmi_message_get_raw_tlv(r, 0x10, &len);
+            if (card && len >= 2) {
+                sw1 = card[0];
+                sw2 = card[1];
+            }
+            qmi_message_unref(r);
+            return {.sw1 = sw1, .sw2 = sw2, .simResponse = ""};
+        }
         case 0xF2: /* STATUS */
             return {.sw1 = 0x90, .sw2 = 0x00, .simResponse = ""};
         default:
