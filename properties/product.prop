@@ -30,3 +30,6 @@ lineage.updater.uri=https://github.com/giannoccarol/android_device_msft_{device}
 
 # Battery saver leaves the theme as it is
 ro.config.night_mode_on_battery_saver=false
+
+# VoLTE offered with every operator, as in the 3.10 build
+persist.dbg.volte_avail_ovr=1
