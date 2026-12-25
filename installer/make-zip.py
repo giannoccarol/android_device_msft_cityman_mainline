@@ -18,6 +18,7 @@ ANDROID_BUILD_TOP to the build tree.
 """
 import gzip
 import hashlib
+import itertools
 import os
 import re
 import struct
@@ -78,6 +79,27 @@ def unsparse(path):
         held = [bytes(raw)]
     last = len(held[0].rstrip(b"\0"))
     yield held[0][:(last + 4095) // 4096 * 4096]
+
+
+def system_free_kb(data):
+    """What is left in the system partition, from the start of the raw super.img:
+    the metadata of the logical partitions, then the ext4 superblock."""
+    number = lambda kind, at: struct.unpack_from(kind, data, at)[0]
+    header = 12288
+    assert data[header:header + 4] == b"0PLA", "super.img has no metadata"
+    tables = header + number("<I", header + 8)
+    partitions, count, size, extents, _, extent = struct.unpack_from("<6I", data, header + 80)
+    for i in range(count):
+        entry = tables + partitions + i * size
+        if data[entry:entry + 36].rstrip(b"\0") != b"system":
+            continue
+        first = tables + extents + number("<I", entry + 40) * extent
+        superblock = number("<Q", first + 12) * 512 + 1024
+        assert number("<H", superblock + 56) == 0xEF53, "the system is not ext4"
+        # ext4 keeps up to 4096 blocks for itself
+        blocks, free = number("<I", superblock + 4), number("<I", superblock + 12)
+        return free - min(blocks // 50, 4096) << number("<I", superblock + 24)
+    raise ValueError("super.img has no system partition")
 
 
 def pack(data):
@@ -156,11 +178,15 @@ def main():
     date = re.search(rb"next-[0-9a-f]+-(20\d{6})\0", lk).group(1).decode()
     sha = lambda b: hashlib.sha256(b).hexdigest()
 
-    pieces = list(pack_all(unsparse(os.path.join(out, "super.img"))))
+    raw = unsparse(os.path.join(out, "super.img"))
+    first = next(raw)
+    free = system_free_kb(first)
+    pieces = list(pack_all(itertools.chain([first], raw)))
+    del first
     conf = [f"VERSION='{version}'", f"SYSTEM_SIZE={SYSTEM_SIZE}",
             f"SDK={props['ro.build.version.sdk']}", f"PIECE_MB={PIECE_MB}", f"PIECES={len(pieces)}",
             f"BOOT_SHA256={sha(boot)}", f"LK_SHA256={sha(lk)}", f"LK_DATE={date}",
-            f"TWRP_SHA256={sha(twrp)}", f"TWRP_OLD='{' '.join(TWRP_OLD)}'"]
+            f"SYSTEM_FREE_KB={free}", f"TWRP_SHA256={sha(twrp)}", f"TWRP_OLD='{' '.join(TWRP_OLD)}'"]
     for i, (digest, size, _) in enumerate(pieces):
         conf += [f"PIECE_{i}={digest}", f"BYTES_{i}={size}"]
 
@@ -191,7 +217,8 @@ def main():
         sign(out, unsigned, target)
     finally:
         os.remove(unsigned)
-    print(target, os.path.getsize(target), "LK", date, len(pieces), "pieces")
+    print(target, os.path.getsize(target), "LK", date, len(pieces), "pieces,",
+          free >> 10, "MB free in the system")
 
 
 if __name__ == "__main__":

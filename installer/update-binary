@@ -12,7 +12,8 @@
 #   map-super.sh  how the recovery finds system and vendor
 #   backuptool.sh, backuptool.functions   LineageOS: Google apps and other
 #                 add-ons (/system/addon.d) stay through an update
-#   install.conf  sizes, checksums and the oldest LK this kernel starts from
+#   install.conf  sizes, checksums, the room left in the system and the oldest
+#                 LK this kernel starts from
 
 FD=$2
 ZIP=$3
@@ -105,6 +106,24 @@ addons() {
 	sh "$T/backuptool.sh" "$1" "$2" ext4
 }
 
+# The add-ons have to fit in what this build leaves free, and to be all here:
+# better found out now than after the old system is gone
+check_room() {
+	[ -d "$ADDONS" ] || return 0
+	left=$(df -k "$ADDONS" | tail -n 1 | awk '{ print $(NF - 2) }')
+	need=$(du -sk "$ADDONS" | cut -f1)
+	# and the folders and maps that go with the files
+	need=$((need + need / 100 + 2048))
+	why=
+	[ "${left:-0}" -ge 8192 ] ||
+		why="there is not enough memory to keep the Google apps (or other add-ons) of this phone during the update."
+	[ "$need" -le "$SYSTEM_FREE_KB" ] ||
+		why="the Google apps (or other add-ons) of this phone take $((need / 1024)) MB and this ROM has room for $((SYSTEM_FREE_KB / 1024)) MB."
+	[ -n "$why" ] || return 0
+	rm -rf "$ADDONS" /tmp/addon.d
+	fail "$why To go on without them, delete the folder /system/addon.d from the recovery, install this zip again and then a smaller package, before you start the phone."
+}
+
 # A super partition starts with its geometry ("gDla") at 4096
 magic=$(dd if="$BLK/system" bs=4096 skip=1 count=1 2>/dev/null | head -c 4)
 rm -rf "$ADDONS" /tmp/addon.d
@@ -112,12 +131,14 @@ if [ "$magic" = gDla ]; then
 	ui "Updating the mainline build, the data stays."
 	sh "$T/map-super.sh"
 	addons backup /dev/block/mapper/system
+	check_room
 elif has_data; then
 	# The 3.10 build of the same Android has the same keys and data
 	old=$(old_prop ro.build.version.sdk)
 	[ "$old" = "$SDK" ] || fail "the phone has the data of another ROM (SDK ${old:-unknown}, this one is $SDK). Do Wipe > Format Data, then install this zip again."
 	ui "Updating from the build with the 3.10 kernel, the data stays."
 	addons backup "$BLK/system"
+	check_room
 else
 	ui "First installation of the mainline build."
 fi
