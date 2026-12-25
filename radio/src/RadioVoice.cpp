@@ -185,8 +185,28 @@ int RadioVoice::findCall(std::initializer_list<int32_t> states) {
     return -1;
 }
 
-bool RadioVoice::dialNumber(const std::string& number) {
+bool RadioVoice::dialNumber(const std::string& number, bool emergency) {
     g_autoptr(GError) err = nullptr;
+    if (emergency) {
+        /*
+         * TLV 0x10, the call type, is not in libqmi. Without it the modem goes
+         * by its own short list of numbers, and any other one does not leave
+         * the phone where the card cannot register.
+         */
+        constexpr guint16 kVoiceDialCall = 0x0020;
+        QmiMessage* r = QmiModem::get().rawCommand(
+                QMI_CLIENT(voice()), kVoiceDialCall,
+                {{0x01, {number.begin(), number.end()}}, {0x10, {QMI_VOICE_CALL_TYPE_EMERGENCY}}},
+                &err);
+        if (r) {
+            qmi_message_unref(r);
+            return true;
+        }
+        LOG(ERROR) << "emergency dial_call: " << err->message;
+        /* no answer: the call may well be on its way */
+        if (err->domain != QMI_PROTOCOL_ERROR) return false;
+        g_clear_error(&err);
+    }
     auto* in = qmi_message_voice_dial_call_input_new();
     qmi_message_voice_dial_call_input_set_calling_number(in, number.c_str(), nullptr);
     auto out = QMI_SYNC(voice, dial_call, voice(), in, &err);
@@ -254,9 +274,10 @@ Status RadioVoice::dial(int32_t serial, const aidlVoice::Dial& dialInfo) {
 }
 
 Status RadioVoice::emergencyDial(int32_t serial, const aidlVoice::Dial& dialInfo, int32_t, const std::vector<std::string>&,
-                                 aidlVoice::EmergencyCallRouting, bool, bool) {
-    LOG_CALL;
-    POST(respond()->emergencyDialResponse(RESULT(dialNumber(dialInfo.address))));
+                                 aidlVoice::EmergencyCallRouting routing, bool, bool isTesting) {
+    LOG_CALL << toString(routing) << (isTesting ? " test" : "");
+    const bool emergency = routing != aidlVoice::EmergencyCallRouting::NORMAL && !isTesting;
+    POST(respond()->emergencyDialResponse(RESULT(dialNumber(dialInfo.address, emergency))));
     return ok();
 }
 
