@@ -18,15 +18,15 @@ Wi-Fi stays connected while the phone sleeps, and works as a hotspot on 2.4 and 
 The USB port transfers files, shares the network and takes accessories. The GPS gets a
 fix outdoors.
 
-Written but not tried with the real thing yet: the second SIM of the RM-1116, wired and
-Bluetooth headsets, wall chargers, USB devices, monitors and docks on the
-USB-C port, streaming apps. The iris camera is missing.
+The ROM runs on the RM-1116 too, which shows both of its SIM slots. Written but not
+tried with the real thing yet: a card in the second slot, wired and Bluetooth headsets,
+wall chargers, USB devices, monitors and docks on the USB-C port, streaming apps. The
+iris camera is missing.
 
-An update from the 3.10 build of the same Android keeps the data, from the recovery
-or from the Updater app, and so does an update of this one. The Google apps stay if
-they fit: the zip measures them before it writes anything. From the Updater app it does
-not go on by itself on an RM-1116. Going back to the 3.10 build needs a Format Data. The
-remote storage of the modem (the EFS partitions) is opened read only.
+An update from the 3.10 build of the same Android keeps the data, from the recovery or
+from the Updater app, and so does an update of this one. The Google apps stay if they
+fit: the zip measures them before it writes anything. Going back to the 3.10 build needs
+a Format Data. The remote storage of the modem (the EFS partitions) is opened read only.
 
 ## How it is built
 
@@ -85,8 +85,9 @@ This tree is mostly the work of others:
 - **sonic011gamer**, **EpicLPer**, djokcho, j0sh1x and
   [Android4Lumia950](https://github.com/Android4Lumia950): the Lumia kernel
   bring-up, 3.10 and mainline, and the firmware package. EpicLPer also tried this
-  ROM on an RM-1116 and found that it did not declare the OpenGL ES Extension
-  Pack, which some games ask for.
+  ROM on an RM-1116, found that it did not declare the OpenGL ES Extension Pack,
+  which some games ask for, and with the measures on that phone showed where the
+  GPU stopped and which settings keep it going.
 - **NXP** for the NFC service of the PN547 and the interface of its kernel driver;
   **Google** for the Pixel thermal HAL and for protobuf, in `drm` as it is in
   [AOSP](https://android.googlesource.com/platform/external/protobuf) at
