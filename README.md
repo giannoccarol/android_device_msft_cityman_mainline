@@ -90,7 +90,7 @@ This tree is mostly the work of others:
 - **Mesa** and freedreno (Rob Clark, Ilia Mirkin and contributors),
   **drm_hwcomposer** (Roman Stratiienko, Robert Foss and contributors),
   **minigbm** (ChromiumOS), **tinyhal** (Richard Fitzgerald, Cirrus Logic),
-  **v4l2_codec2** (Google).
+  **v4l2_codec2** (Google), **timekeep** (Sony Mobile, kept by LineageOS).
 - **Qualcomm** and **linux-firmware** for the Wi-Fi, Bluetooth and GPU firmware.
 - **LineageOS** and the **Android Open Source Project**.
 
