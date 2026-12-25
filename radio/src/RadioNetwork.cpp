@@ -14,6 +14,7 @@
 #include <libminradio/debug.h>
 #include <libminradio/network/structs.h>
 #include <libminradio/response.h>
+#include <utils/SystemClock.h>
 
 #define RADIO_MODULE "Network"
 
@@ -57,6 +58,7 @@ void RadioNetwork::setupIndications() {
     qmi_message_nas_register_indications_input_set_serving_system_events(in, TRUE, nullptr);
     qmi_message_nas_register_indications_input_set_signal_info(in, TRUE, nullptr);
     qmi_message_nas_register_indications_input_set_system_info(in, TRUE, nullptr);
+    qmi_message_nas_register_indications_input_set_network_time(in, TRUE, nullptr);
     auto out = QMI_SYNC(nas, register_indications, nas(), in, &err);
     qmi_message_nas_register_indications_input_unref(in);
     if (!out) LOG(WARNING) << "nas register_indications: " << err->message;
@@ -89,6 +91,34 @@ void RadioNetwork::setupIndications() {
                     indicate()->currentSignalStrength(RadioIndicationType::UNSOLICITED,
                                                       querySignal());
                 });
+            });
+    /*
+     * The time of the network, sent when the phone registers: the only one a
+     * phone gets with mobile data and Wi-Fi off. "yy/mm/dd,hh:mm:ss" in UTC, then
+     * the offset of the local time and of the summer time in quarters of an hour.
+     */
+    m.onIndication<QmiIndicationNasNetworkTimeOutput>(
+            QMI_CLIENT(nas()), "network-time", [this](QmiIndicationNasNetworkTimeOutput* o) {
+                int64_t now = ::android::elapsedRealtime();
+                guint16 year;
+                guint8 month, day, hour, minute, second;
+                gint8 offset;
+                if (!qmi_indication_nas_network_time_output_get_universal_time(
+                            o, &year, &month, &day, &hour, &minute, &second, nullptr, nullptr) ||
+                    !qmi_indication_nas_network_time_output_get_timezone_offset(o, &offset,
+                                                                                nullptr)) {
+                    LOG(WARNING) << "network time without the time or its zone";
+                    return;
+                }
+                auto nitz = std::format("{:02}/{:02}/{:02},{:02}:{:02}:{:02}{:+03}", year % 100,
+                                        month, day, hour, minute, second, offset);
+                QmiNasDaylightSavingsAdjustment summer;
+                if (qmi_indication_nas_network_time_output_get_daylight_savings_adjustment(
+                            o, &summer, nullptr)) {
+                    nitz += std::format(",{}", 4 * static_cast<int>(summer));
+                }
+                LOG(INFO) << "network time " << nitz;
+                indicate()->nitzTimeReceived(RadioIndicationType::UNSOLICITED, nitz, now, 0);
             });
     indicate()->networkStateChanged(RadioIndicationType::UNSOLICITED);
 }
