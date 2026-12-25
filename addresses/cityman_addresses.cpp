@@ -43,7 +43,7 @@ namespace {
 using Address = std::array<uint8_t, 6>;
 
 constexpr char kDppPath[] = "/mnt/vendor/dpp/QCOM/";
-constexpr char kProductPath[] = "/mnt/vendor/dpp/Nokia/product.dat";
+constexpr char kProductPath[] = "/mnt/vendor/dpp/MMO/product.dat";
 constexpr char kDriverPath[] = "/sys/bus/pci/drivers/ath10k_pci/";
 constexpr char kParameterPath[] = "/sys/module/ath10k_core/parameters/mac_addr";
 
