@@ -9,7 +9,7 @@ OnePlus. The builds are in the
 [releases](https://github.com/giannoccarol/android_device_msft_cityman_mainline/releases).
 
 Display, touch, GPU (OpenGL ES 3.1 and Vulkan 1.3), Wi-Fi, mobile data, calls over
-VoLTE, messages, audio, sensors, vibration, charging at 1.5 A from USB-C, NFC, hardware
+VoLTE, messages, audio, sensors, vibration, charging at 1.5 A from USB-C and on a Qi pad, NFC, hardware
 video decoding and encoding, protected video with Widevine L3, thermal limits, double tap to wake, the always-on display,
 system suspend and the microSD card work, with SELinux enforcing. The animations are
 as smooth as those of the 3.10 build on the same phone, and most apps open sooner. Both
@@ -19,7 +19,7 @@ The USB port transfers files, shares the network and takes accessories. The GPS 
 fix outdoors.
 
 Written but not tried with the real thing yet: the second SIM of the RM-1116, wired and
-Bluetooth headsets, wall and wireless chargers, USB devices, monitors and docks on the
+Bluetooth headsets, wall chargers, USB devices, monitors and docks on the
 USB-C port, streaming apps. The iris camera is missing.
 
 An update from the 3.10 build of the same Android keeps the data, from the recovery
