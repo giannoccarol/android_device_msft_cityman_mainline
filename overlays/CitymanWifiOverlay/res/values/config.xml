@@ -11,4 +11,9 @@
     <!-- 5 GHz, for the hotspot too: the channels follow the country -->
     <bool translatable="false" name="config_wifi5ghzSupport">true</bool>
     <bool translatable="false" name="config_wifi_softap_ieee80211ac_supported">true</bool>
+
+    <!-- hostapd always takes the next channel as the second half: the ones that have
+         one, and then use 80 MHz. With 48 the hotspot does not even start, the next
+         one is kept for radars -->
+    <string translatable="false" name="config_wifiSoftap5gChannelList">36,44,149,157</string>
 </resources>
