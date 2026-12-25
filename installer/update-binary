@@ -90,6 +90,15 @@ has_data() {
 	return $found
 }
 
+# The model in the factory data, such as RM-1085
+model() {
+	d=${CITYMAN_DPP:-$T/dpp}
+	mkdir -p "$d"
+	[ -n "$CITYMAN_DPP" ] || mount -t vfat -o ro "$BLK/DPP" "$d" 2>/dev/null
+	sed -n 's/^TYPE: *//p' "$d/MMO/product.dat" 2>/dev/null | tr -d '\r' | head -n 1
+	[ -n "$CITYMAN_DPP" ] || umount "$d" 2>/dev/null
+}
+
 # addons backup|restore <system>: the add-ons of the user, with the tool of the
 # LineageOS zips. It takes its functions from /tmp/install, and the version of
 # the ROM from /product, which the recovery does not have: here product is a
@@ -136,6 +145,13 @@ elif has_data; then
 	# The 3.10 build of the same Android has the same keys and data
 	old=$(old_prop ro.build.version.sdk)
 	[ "$old" = "$SDK" ] || fail "the phone has the data of another ROM (SDK ${old:-unknown}, this one is $SDK). Do Wipe > Format Data, then install this zip again."
+	# Never started on the model with two SIM cards. Its owner has to choose that,
+	# an update offered by the phone is not enough
+	case "$3:$(model)" in
+	@*:*RM-1116*)
+		fail "this build was never tried on the Dual SIM model (RM-1116): calls and data may not work, and going back needs Format Data. Restart the phone to keep the build you have. To try this one all the same, choose Install and the zip in /data/lineageos_updates."
+		;;
+	esac
 	ui "Updating from the build with the 3.10 kernel, the data stays."
 	addons backup "$BLK/system"
 	check_room
