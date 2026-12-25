@@ -49,16 +49,6 @@ on property:vendor.qmiril.call_audio=1
 on property:vendor.qmiril.call_audio=0
     stop vendor.call_audio
 
-# Bring-up only: a boot that hangs without USB restarts by itself
-service vendor.cityman_bootguard /vendor/bin/cityman_bootguard.sh
-    user root
-    group root system
-    oneshot
-    disabled
-
-on fs && property:ro.debuggable=1
-    start vendor.cityman_bootguard
-
 on init
     # A clock goes up at once and down after 40 ms, as with the interactive
     # governor of the 3.10 build: each change costs 1 to 3 ms here
