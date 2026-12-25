@@ -84,7 +84,9 @@ This tree is mostly the work of others:
   the country passed on to the kernel.
 - **sonic011gamer**, **EpicLPer**, djokcho, j0sh1x and
   [Android4Lumia950](https://github.com/Android4Lumia950): the Lumia kernel
-  bring-up, 3.10 and mainline, and the firmware package.
+  bring-up, 3.10 and mainline, and the firmware package. EpicLPer also tried this
+  ROM on an RM-1116 and found that it did not declare the OpenGL ES Extension
+  Pack, which some games ask for.
 - **NXP** for the NFC service of the PN547 and the interface of its kernel driver;
   **Google** for the Pixel thermal HAL and for protobuf, in `drm` as it is in
   [AOSP](https://android.googlesource.com/platform/external/protobuf) at
