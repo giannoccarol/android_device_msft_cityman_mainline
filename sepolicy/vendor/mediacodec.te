@@ -5,3 +5,8 @@
 
 # Bitrate mode of the hardware encoder
 get_prop(mediacodec, vendor_v4l2_codec2_prop)
+
+# The GPU turns what is not NV12 into it for the encoder: what EGL and Mesa look up
+get_prop(mediacodec, graphics_config_writable_prop)
+get_prop(mediacodec, zygote_config_prop)
+dontaudit mediacodec default_prop:file read;
