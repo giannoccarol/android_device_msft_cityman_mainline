@@ -1,30 +1,32 @@
 # LineageOS 24 on the mainline kernel for the Lumia 950 XL (cityman)
 
-Device tree of `lineage_cityman_mainline`: Android 17 on a mainline-based
-kernel, separate from the
-[3.10 release](https://github.com/giannoccarol/android_device_msft_cityman). It
-starts from davigamer987's OnePlus 2 tree, the same SoC (MSM8994), cut down to
-what a first boot needs.
+Device tree of `lineage_cityman_mainline`: Android 17 on Linux 7.3. It takes the
+place of the
+[build with the 3.10 kernel](https://github.com/giannoccarol/android_device_msft_cityman),
+which it updates without losing the data. It starts from davigamer987's OnePlus 2
+tree, the same SoC (MSM8994), with the hardware of the Lumia in the place of the
+OnePlus. The builds are in the
+[releases](https://github.com/giannoccarol/android_device_msft_cityman_mainline/releases).
 
-Work in progress: display, touch, GPU (OpenGL ES 3.1 and Vulkan), Wi-Fi, audio,
-sensors, vibration, charging at 1.5 A from USB-C, NFC, hardware video decoding and
-encoding, thermal limits, double tap to wake, the always-on display, system suspend
-and the microSD card work, with SELinux enforcing. The animations are as smooth as
-those of the 3.10 build on the same phone, and most apps open sooner. Both cameras
-take pictures and videos, with colours still to be judged in good light. The Wi-Fi
-stays connected while the phone sleeps, and works as a hotspot on 2.4 and 5 GHz.
-The USB port transfers files, shares the network and takes accessories. The modem
-starts and the GPS gets a fix outdoors.
+Display, touch, GPU (OpenGL ES 3.1 and Vulkan 1.3), Wi-Fi, mobile data, calls over
+VoLTE, messages, audio, sensors, vibration, charging at 1.5 A from USB-C, NFC, hardware
+video decoding and encoding, thermal limits, double tap to wake, the always-on display,
+system suspend and the microSD card work, with SELinux enforcing. The animations are
+as smooth as those of the 3.10 build on the same phone, and most apps open sooner. Both
+cameras take pictures and videos, with colours still to be judged in good light. The
+Wi-Fi stays connected while the phone sleeps, and works as a hotspot on 2.4 and 5 GHz.
+The USB port transfers files, shares the network and takes accessories. The GPS gets a
+fix outdoors.
 
-Written but not tried with the real thing yet: calls, data, messages and VoLTE
-(no SIM so far), the second SIM of the RM-1116, wired and Bluetooth headsets,
-USB devices, monitors and docks on the USB-C port, protected video (Widevine L3).
-The iris camera is missing. There is no build to download yet.
+Written but not tried with the real thing yet: the second SIM of the RM-1116, wired and
+Bluetooth headsets, wall and wireless chargers, USB devices, monitors and docks on the
+USB-C port, protected video (Widevine L3). The iris camera is missing.
 
 An update from the 3.10 build of the same Android keeps the data, from the recovery
-or from the Updater app, and so does an update of this one. Going back to the 3.10
-build needs a Format Data. The remote storage of the modem (the EFS partitions) is
-opened read only.
+or from the Updater app, and so does an update of this one. The Google apps stay if
+they fit: the zip measures them before it writes anything. From the Updater app it does
+not go on by itself on an RM-1116. Going back to the 3.10 build needs a Format Data. The
+remote storage of the modem (the EFS partitions) is opened read only.
 
 ## How it is built
 
