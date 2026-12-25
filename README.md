@@ -10,7 +10,7 @@ OnePlus. The builds are in the
 
 Display, touch, GPU (OpenGL ES 3.1 and Vulkan 1.3), Wi-Fi, mobile data, calls over
 VoLTE, messages, audio, sensors, vibration, charging at 1.5 A from USB-C, NFC, hardware
-video decoding and encoding, thermal limits, double tap to wake, the always-on display,
+video decoding and encoding, protected video with Widevine L3, thermal limits, double tap to wake, the always-on display,
 system suspend and the microSD card work, with SELinux enforcing. The animations are
 as smooth as those of the 3.10 build on the same phone, and most apps open sooner. Both
 cameras take pictures and videos, with colours still to be judged in good light. The
@@ -20,7 +20,7 @@ fix outdoors.
 
 Written but not tried with the real thing yet: the second SIM of the RM-1116, wired and
 Bluetooth headsets, wall and wireless chargers, USB devices, monitors and docks on the
-USB-C port, protected video (Widevine L3). The iris camera is missing.
+USB-C port, streaming apps. The iris camera is missing.
 
 An update from the 3.10 build of the same Android keeps the data, from the recovery
 or from the Updater app, and so does an update of this one. The Google apps stay if
