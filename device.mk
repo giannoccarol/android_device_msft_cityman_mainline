@@ -264,14 +264,13 @@ PRODUCT_COPY_FILES += \
 # Kernel: built apart (kernels/k6/build.sh, VARIANT=android), DTB appended
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 
-# The modules of the system as they are: compressed they save 230 MB of the
-# system partition, but every update unpacks them to 380 MB of the user's data,
-# which takes the first start 45 seconds
-PRODUCT_COMPRESSED_APEX := false
+# The modules of the system are compressed, as in the 3.10 build: it makes the
+# first start of every update 45 seconds longer, but without those 240 MB the
+# Google apps of a 3.10 build may not fit
 
-# With no compressed module apexd would mount them all before /data, and leave
-# a mark of that in /metadata which outlives this ROM. A build with compressed
-# modules, as the 3.10 one, never starts from there: stay with the usual way
+# apexd mounts the modules after /data. The other way leaves a mark in /metadata
+# which outlives this ROM, and a build with compressed modules never starts from
+# there
 PRODUCT_SYSTEM_PROPERTIES += \
     apexd.config.use_fiemap=false
 

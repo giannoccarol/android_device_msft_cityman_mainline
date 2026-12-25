@@ -54,15 +54,15 @@ TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/Image.gz-dtb
 
 # Partitions: the GPT of the 3.10 ROM, unchanged. The system partition holds
 # super: system and vendor are logical. The space left in super goes to system,
-# for what the user installs from the recovery (Google apps).
+# for what the user installs from the recovery: the largest package of Google
+# apps in use, MindTheGapps, asks for 712 MB.
 BOARD_BOOTIMAGE_PARTITION_SIZE := 35651584
 BOARD_USERDATAIMAGE_PARTITION_SIZE := 11649679360
 BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_SYSTEMIMAGE_EXTFS_INODE_COUNT := -1
-BOARD_SYSTEMIMAGE_PARTITION_RESERVED_SIZE := 503316480
+BOARD_SYSTEMIMAGE_PARTITION_RESERVED_SIZE := 788529152
 BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
-BOARD_VENDORIMAGE_EXTFS_INODE_COUNT := -1
-BOARD_VENDORIMAGE_PARTITION_RESERVED_SIZE := 33554432
+BOARD_VENDORIMAGE_PARTITION_RESERVED_SIZE := 8388608
 TARGET_COPY_OUT_VENDOR := vendor
 
 BOARD_SUPER_PARTITION_BLOCK_DEVICES := system
