@@ -680,16 +680,24 @@ void QmiModem::setupSubscriptions() {
 bool QmiModem::setActiveSubscriptions(uint64_t mask) {
     std::lock_guard lk(mStandbyLock);
     if (mask == mActiveMask) return true;
-    std::vector<uint8_t> v(8);
-    for (int i = 0; i < 8; i++) v[i] = (mask >> (8 * i)) & 0xff;
-    g_autoptr(GError) err = nullptr;
-    QmiMessage* r = rawCommand(QMI_CLIENT(nas), kNasSetDualStandbyPref, {{0x14, v}}, &err);
-    if (!r) {
-        LOG(WARNING) << "active subscriptions " << mask << ": " << (err ? err->message : "failed");
-        return false;
-    }
-    qmi_message_unref(r);
-    LOG(INFO) << "active subscriptions mask " << mask;
+    auto send = [this](uint64_t m) {
+        std::vector<uint8_t> v(8);
+        for (int i = 0; i < 8; i++) v[i] = (m >> (8 * i)) & 0xff;
+        g_autoptr(GError) err = nullptr;
+        QmiMessage* r = rawCommand(QMI_CLIENT(nas), kNasSetDualStandbyPref, {{0x14, v}}, &err);
+        if (!r) {
+            LOG(WARNING) << "active subscriptions " << m << ": " << (err ? err->message : "failed");
+            return false;
+        }
+        qmi_message_unref(r);
+        LOG(INFO) << "active subscriptions mask " << m;
+        return true;
+    };
+    /*
+     * The modem of a phone with one SIM refuses two, and with none active it
+     * looks for no cell at all: no emergency calls without a card.
+     */
+    if (!send(mask) && (mask == 1 || !(mask & 1) || !send(1))) return false;
     mActiveMask = mask;
     return true;
 }
