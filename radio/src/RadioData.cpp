@@ -287,7 +287,11 @@ void RadioData::watchSlot(int slot) {
                                                                               nullptr);
                 LOG(INFO) << "packet service status " << status << " family " << family
                           << " slot " << slot << " sub " << sub();
-                if (status != QMI_WDS_CONNECTION_STATUS_DISCONNECTED) return;
+                const bool up = status == QMI_WDS_CONNECTION_STATUS_CONNECTED;
+                if (!up && status != QMI_WDS_CONNECTION_STATUS_DISCONNECTED) return;
+                if (family != QMI_WDS_IP_FAMILY_IPV6) mSlots[slot].up[0] = up;
+                if (family != QMI_WDS_IP_FAMILY_IPV4) mSlots[slot].up[1] = up;
+                if (up) return;
                 mExec.post([this, family, slot] {
                     std::vector<int32_t> cids;
                     {
@@ -296,12 +300,15 @@ void RadioData::watchSlot(int slot) {
                             if (c.slot != slot) continue;
                             if (family == QMI_WDS_IP_FAMILY_IPV4 && c.v6) continue;
                             if (family == QMI_WDS_IP_FAMILY_IPV6 && !c.v6) continue;
+                            /*
+                             * This job waits behind a setup that is running: the call that
+                             * ended can be the one before, and this one is up.
+                             */
+                            if (mSlots[slot].up[c.v6]) continue;
                             cids.push_back(cid);
                         }
                     }
                     for (int32_t cid : cids) dropCall(cid, false);
-                    indicate()->dataCallListChanged(RadioIndicationType::UNSOLICITED,
-                                                    getDataCallListBase());
                 });
             });
 }

@@ -4,6 +4,7 @@
 #pragma once
 
 #include <array>
+#include <atomic>
 #include <map>
 #include <mutex>
 
@@ -50,6 +51,7 @@ class RadioData : public ::android::hardware::radio::minimal::RadioData {
         QmiClientWds* wds = nullptr;
         bool bound = false;
         QmiClient* qos = nullptr; /* bound to the same mux, reports bearers */
+        std::array<std::atomic<bool>, 2> up{}; /* last status from the modem: IPv4, IPv6 */
         std::map<guint32, ::aidl::android::hardware::radio::data::QosSession> flows;
     };
     struct IfAddr {
