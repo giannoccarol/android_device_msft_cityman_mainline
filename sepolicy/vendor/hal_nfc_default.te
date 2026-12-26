@@ -9,3 +9,6 @@ dontaudit hal_nfc_default default_android_hwservice:hwservice_manager find;
 # The settings already in the chip, not to write them again at every start
 allow hal_nfc_default nfc_vendor_data_file:dir rw_dir_perms;
 allow hal_nfc_default nfc_vendor_data_file:file create_file_perms;
+
+# The NFC app looks for settings of its own in there: it has none
+dontaudit nfc nfc_vendor_data_file:dir search;
