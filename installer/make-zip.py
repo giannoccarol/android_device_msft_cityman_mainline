@@ -206,6 +206,7 @@ def main():
         add("install.conf", "\n".join(conf) + "\n")
         add("bootchain.sh", read(here, "bootchain.sh"))
         add("map-super.sh", read(here, "..", "recovery", "map-super.sh"))
+        add("dm-linear", read(here, "dm-linear"))
         for name in "backuptool.sh", "backuptool.functions":
             add(name, read(build_top(out), "vendor/lineage/prebuilt/common/bin", name))
         add("boot.img", boot)

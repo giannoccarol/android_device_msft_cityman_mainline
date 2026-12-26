@@ -9,7 +9,7 @@
 #   super.NN.gz   pieces of super.img (raw, without the empty end)
 #   boot.img      kernel with its device tree, and ramdisk
 #   bootchain.sh, emmc_appsboot.mbn, twrp.img   LK and recovery
-#   map-super.sh  how the recovery finds system and vendor
+#   map-super.sh, dm-linear   how the recovery finds system and vendor
 #   backuptool.sh, backuptool.functions   LineageOS: Google apps and other
 #                 add-ons (/system/addon.d) stay through an update
 #   install.conf  sizes, checksums, the room left in the system and the oldest
@@ -46,9 +46,10 @@ case "$ZIP" in
 		fail "the zip of the Updater app is not in /data any more. Copy it to the phone and install it from here."
 	;;
 esac
-unzip -o -q "$ZIP" install.conf bootchain.sh map-super.sh backuptool.sh backuptool.functions \
+unzip -o -q "$ZIP" install.conf bootchain.sh map-super.sh dm-linear backuptool.sh backuptool.functions \
 	boot.img emmc_appsboot.mbn twrp.img -d "$T" || fail "the zip cannot be read"
 . "$T/install.conf"
+chmod 755 "$T/dm-linear"
 
 ui "LineageOS $VERSION on the mainline kernel"
 ui "for the Lumia 950 XL"
