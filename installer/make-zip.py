@@ -12,9 +12,10 @@ directory, the LK from the 3.10 device tree, the TWRP from recovery/ and the
 backup of the add-ons from vendor/lineage. Pieces of 256 MiB, each compressed on
 its own: the busybox of the recovery cannot read zip files past 4 GiB.
 
-The zip is signed with the test keys, like the builds, and says what it holds:
-the Updater application asks for both. With <product out> somewhere else, set
-ANDROID_BUILD_TOP to the build tree.
+The zip is signed with the test keys and says what it holds: the Updater
+application asks for both. The builds after lineage-24.0-20261226 have keys of
+their own, but the ones up to there ask for the test key, and all of them take
+it. With <product out> somewhere else, set ANDROID_BUILD_TOP to the build tree.
 """
 import gzip
 import hashlib

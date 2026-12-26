@@ -19,6 +19,13 @@ $(call inherit-product, device/msft/cityman_mainline/device.mk)
 # with a value wins, and the generic products have one
 PRODUCT_ENABLE_UFFD_GC := false
 
+# Built with private keys the ROM still takes the updates signed with the AOSP
+# test key: installer/make-zip.py signs with it, because the builds up to
+# lineage-24.0-20261226, made with the test keys, ask for it
+ifneq ($(wildcard vendor/lineage-priv/keys/keys.mk),)
+PRODUCT_EXTRA_OTA_KEYS += build/make/target/product/security/testkey
+endif
+
 PRODUCT_NAME := lineage_cityman_mainline
 PRODUCT_DEVICE := cityman_mainline
 PRODUCT_BRAND := Microsoft

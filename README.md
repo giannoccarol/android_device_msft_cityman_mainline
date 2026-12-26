@@ -9,14 +9,16 @@ OnePlus. The builds are in the
 [releases](https://github.com/giannoccarol/android_device_msft_cityman_mainline/releases).
 
 Display, touch, GPU (OpenGL ES 3.1 and Vulkan 1.3), Wi-Fi, mobile data, calls over
-VoLTE, messages, audio, sensors, vibration, charging at 1.5 A from USB-C and on a Qi pad, NFC, hardware
-video decoding and encoding, protected video with Widevine L3, thermal limits, double tap to wake, the always-on display,
-system suspend and the microSD card work, with SELinux enforcing. The animations are
-as smooth as those of the 3.10 build on the same phone, and most apps open sooner. Both
-cameras take pictures and videos, with colours still to be judged in good light. The
-Wi-Fi stays connected while the phone sleeps, and works as a hotspot on 2.4 and 5 GHz.
-The USB port transfers files, shares the network and takes accessories. The GPS gets a
-fix outdoors.
+VoLTE, messages, audio, sensors, vibration, charging at 1.5 A from USB-C and on a Qi
+pad, NFC, hardware video decoding and encoding, protected video with Widevine L3,
+thermal limits, double tap to wake, the always-on display, system suspend and the
+microSD card work, with SELinux enforcing. The animations are as smooth as those of the
+3.10 build on the same phone, and most apps open sooner. Both cameras take pictures and
+videos, tuned by the calibration of their own modules, still to be judged by daylight.
+With the phone held sideways videos are turned by the display hardware and not by the
+GPU. The Wi-Fi stays connected while the phone sleeps, and works as a hotspot on 2.4 and
+5 GHz. The USB port transfers files, shares the network and takes accessories. The GPS
+gets a fix outdoors.
 
 The ROM runs on the RM-1116 too, which shows both of its SIM slots. Written but not
 tried with the real thing yet: a card in the second slot, wired and Bluetooth headsets,
@@ -50,6 +52,12 @@ Google Play without a Google account and without the Google apps.
   and TWRP up to date, and keeps the Google apps through an update.
 - `drm`: protobuf as it was in Android 8.1, which the Widevine library of the
   3.10 build needs, and the script that builds it.
+- Keys: a build tree with its own in `vendor/lineage-priv/keys`, made as in the
+  [guide of LineageOS](https://wiki.lineageos.org/signing_builds), signs the system
+  with them, and the published builds do since the second one of 2026-12-26. Without
+  them the public test keys of Android are used. An update from one to the other
+  keeps the data. The zip itself is always signed with the test key, the only one
+  that the Updater app of the earlier builds takes.
 
 ## Credits
 
