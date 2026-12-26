@@ -199,7 +199,7 @@ case "$(cat "$T/rec" 2>/dev/null)" in
 updated) ui "Recovery: TWRP written." ;;
 current) ui "Recovery: already up to date." ;;
 failed)  ui "Recovery: writing TWRP failed, flash it from fastboot." ;;
-*)       ui "Recovery: left as it is." ;;
+*)       ui "Recovery: not one that this zip knows, left as it is. If it stops at its logo from now on, write twrp.img of this zip with fastboot." ;;
 esac
 
 # --- Kernel last: a phone with a new kernel always has its system
@@ -223,13 +223,30 @@ if ls /tmp/addon.d/*.sh >/dev/null 2>&1; then
 		ui "They could not be put back: restart the recovery and install them again before you start the phone."
 fi
 
+# The next zip is often that of the Google apps. MindTheGapps looks for the system
+# in /dev/block/mapper only if the phone says that its partitions are dynamic, and
+# checks itself with unzip -t, which the busybox of the recovery does not know: it
+# takes that for a damaged package. Both last until the recovery is restarted
+if [ -b "$BLK/system" ]; then
+	setprop ro.boot.dynamic_partitions true 2>/dev/null
+	if unzip -t 2>&1 | grep -q "invalid option"; then
+		rm -f /sbin/unzip
+		cat > /sbin/unzip <<-'END'
+		#!/sbin/sh
+		if [ "$1" = -t ]; then shift; exec busybox unzip -p "$@" > /dev/null; fi
+		exec busybox unzip "$@"
+		END
+		chmod 755 /sbin/unzip
+	fi
+fi
+
 # The recovery looks at the system partition when this ends. The older ones know
 # nothing of a super partition and would report errors: leave something mounted
 root=/system
 grep -q ' /system_root ' /etc/fstab 2>/dev/null && root=/system_root
-if [ -b "$BLK/system" ]; then
-	mount -t ext4 -o ro /dev/block/mapper/system $root 2>/dev/null ||
-		mount -t tmpfs -o ro,size=4k tmpfs $root 2>/dev/null
+if [ -b "$BLK/system" ] && ! mount -t ext4 -o ro /dev/block/mapper/system $root 2>/dev/null; then
+	mount -t tmpfs -o ro,size=4k tmpfs $root 2>/dev/null
+	ui "This recovery is an older one and cannot open the new system. If you want to add the Google apps, choose Reboot > Recovery now and install their zip from there, before you start the phone."
 fi
 progress 1
 rm -rf "$T"
