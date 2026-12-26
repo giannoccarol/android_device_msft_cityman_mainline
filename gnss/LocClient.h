@@ -83,6 +83,7 @@ class LocClient {
     void connect();
     void connected();
     void reconnectLater();
+    void unlockEngine();
     void registerEvents();
     void doStart();
     void sendOrbitPart();

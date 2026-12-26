@@ -173,9 +173,30 @@ void LocClient::connected() {
     g_signal_connect(mClient, "inject-predicted-orbits-request", G_CALLBACK(onOrbitsRequestInd),
                      this);
     g_signal_connect(mClient, "inject-predicted-orbits-data", G_CALLBACK(onOrbitPartInd), this);
+    unlockEngine();
     registerEvents();
     if (mWantSession) doStart();
     if (!mOrbits.empty() && mOrbitNext == 0) sendOrbitPart();
+}
+
+/*
+ * The GNSS HAL of the older kernel locks the engine when the location is
+ * turned off, and the modem keeps the lock in its settings. While it is
+ * there, it refuses the sessions and the predicted orbits.
+ */
+void LocClient::unlockEngine() {
+    g_autoptr(QmiMessageLocSetEngineLockInput) in = qmi_message_loc_set_engine_lock_input_new();
+    qmi_message_loc_set_engine_lock_input_set_lock_type(in, QMI_LOC_LOCK_TYPE_NONE, nullptr);
+    qmi_client_loc_set_engine_lock(
+            mClient, in, 10, nullptr,
+            [](GObject* obj, GAsyncResult* res, gpointer) {
+                g_autoptr(GError) err = nullptr;
+                g_autoptr(QmiMessageLocSetEngineLockOutput) out =
+                        qmi_client_loc_set_engine_lock_finish(QMI_CLIENT_LOC(obj), res, &err);
+                if (!out || !qmi_message_loc_set_engine_lock_output_get_result(out, &err))
+                    LOG(ERROR) << "unlock the engine: " << err->message;
+            },
+            this);
 }
 
 void LocClient::registerEvents() {
