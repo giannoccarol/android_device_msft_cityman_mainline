@@ -857,6 +857,35 @@ bool RadioData::startNetwork(int slot, const aidl::DataProfileInfo& profile, Qmi
     return true;
 }
 
+/*
+ * Telephony takes a call that is missing from the list for one that has ended. It can read a
+ * list after the answer to a setup that was sent later (the list goes through one more queue):
+ * a list from just before a call came up ended that call in Android, while the modem kept it
+ * and refused every new attempt ("interface in use"), until something else took the network
+ * down. So the list of a new call waits for the setups that are still in the queue, and the
+ * answer to a setup keeps this distance from the last list, which did not have the new call.
+ */
+static constexpr auto kListDistance = std::chrono::milliseconds(500);
+
+void RadioData::notifyDataCallList(bool callGone) {
+    std::lock_guard lk(mListLock);
+    if (mSetups > 0 && !callGone) {
+        mListHeld = true;
+        return;
+    }
+    mListHeld = false;
+    mListSent = std::chrono::steady_clock::now();
+    indicate()->dataCallListChanged(RadioIndicationType::UNSOLICITED, getDataCallListBase());
+}
+
+void RadioData::setupDone() {
+    {
+        std::lock_guard lk(mListLock);
+        if (--mSetups > 0 || !mListHeld) return;
+    }
+    notifyDataCallList(false);
+}
+
 void RadioData::doSetup(int32_t serial, aidl::DataProfileInfo profile) {
     auto fail = [&](aidl::DataCallFailCause cause, const char* why) {
         LOG(ERROR) << "setupDataCall " << profile.apn << ": " << why;
@@ -869,6 +898,19 @@ void RadioData::doSetup(int32_t serial, aidl::DataProfileInfo profile) {
     };
     if (!subWds()) return fail(aidl::DataCallFailCause::ERROR_UNSPECIFIED, "no WDS");
     if (!prepareDataPath()) return fail(aidl::DataCallFailCause::ERROR_UNSPECIFIED, "data path");
+
+    /* Android sets a profile up again only when it has lost its call: the modem still has it */
+    std::vector<int32_t> lost;
+    {
+        std::lock_guard lk(mCallLock);
+        for (auto& [cid, c] : mCalls)
+            if (c.apn == profile.apn && c.apnTypes == profile.supportedApnTypesBitmap)
+                lost.push_back(cid);
+    }
+    for (int32_t cid : lost) {
+        LOG(WARNING) << "setupDataCall " << profile.apn << ": call " << cid << " still up, closing it";
+        dropCall(cid, true);
+    }
 
     int slot = -1;
     {
@@ -1015,9 +1057,16 @@ void RadioData::doSetup(int32_t serial, aidl::DataProfileInfo profile) {
         std::lock_guard lk(mCallLock);
         if (!mSlots[slot].flows.empty())
             for (const auto& [id, f] : mSlots[slot].flows) r.qosSessions.push_back(f);
-        mCalls[r.cid] = {slot, handle, v6, {ifname, v6 ? 0 : ip, prefix, v6, ip6Raw}, r};
+        mCalls[r.cid] = {slot, handle, v6, {ifname, v6 ? 0 : ip, prefix, v6, ip6Raw}, r,
+                         profile.apn, profile.supportedApnTypesBitmap};
     }
     setupDataCallBase(r);
+    std::chrono::steady_clock::time_point answer;
+    {
+        std::lock_guard lk(mListLock);
+        answer = mListSent + kListDistance;
+    }
+    std::this_thread::sleep_until(answer);
     respond()->setupDataCallResponse(noError(serial), r);
     setupQos(slot, v6);
 }
@@ -1030,7 +1079,14 @@ ScopedAStatus RadioData::setupDataCall(int32_t serial, AccessNetwork accessNetwo
                                        const std::optional<aidl::SliceInfo>&, bool) {
     LOG_CALL << static_cast<int>(accessNetwork) << " " << dataProfileInfo.apn << " "
              << roamingAllowed << " " << static_cast<int>(reason);
-    mExec.post([this, serial, dataProfileInfo] { doSetup(serial, dataProfileInfo); });
+    {
+        std::lock_guard lk(mListLock);
+        mSetups++;
+    }
+    mExec.post([this, serial, dataProfileInfo] {
+        doSetup(serial, dataProfileInfo);
+        setupDone();
+    });
     return ok();
 }
 

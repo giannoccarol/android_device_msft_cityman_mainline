@@ -34,6 +34,8 @@ class RadioData : public RadioSlotBase, public aidl::android::hardware::radio::d
     void deactivateDataCallBase(int32_t cid);
     std::vector<aidl::android::hardware::radio::data::SetupDataCallResult> getDataCallListBase()
             const;
+    /* sends the list; callGone: because a call is not in it any more */
+    virtual void notifyDataCallList(bool callGone);
 
     ::ndk::ScopedAStatus allocatePduSessionId(int32_t serial) override;
     ::ndk::ScopedAStatus cancelHandover(int32_t serial, int32_t callId) override;

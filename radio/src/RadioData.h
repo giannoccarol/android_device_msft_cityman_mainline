@@ -5,6 +5,7 @@
 
 #include <array>
 #include <atomic>
+#include <chrono>
 #include <map>
 #include <mutex>
 
@@ -67,6 +68,8 @@ class RadioData : public ::android::hardware::radio::minimal::RadioData {
         bool v6 = false;
         IfAddr addr;
         ::aidl::android::hardware::radio::data::SetupDataCallResult result;
+        std::string apn;
+        int32_t apnTypes = 0;
     };
 
     void doSetup(int32_t serial, ::aidl::android::hardware::radio::data::DataProfileInfo profile);
@@ -85,12 +88,18 @@ class RadioData : public ::android::hardware::radio::minimal::RadioData {
                       QmiWdsIpFamily family, int profileIndex, guint32* handle);
     int mLastEndVerbose = 0;
     void dropCall(int32_t cid, bool notify);
+    void notifyDataCallList(bool callGone) override;
+    void setupDone();
 
     SerialExecutor mExec{"qmiril-data"};
     std::array<Slot, kSlots> mSlots;
     std::mutex mCallLock;
     std::map<int32_t, Call> mCalls; /* cid -> call */
     uint16_t mPduSessionIds = 0;    /* bit n: id n+1 handed out */
+    std::mutex mListLock;
+    int mSetups = 0;        /* setups that wait or run */
+    bool mListHeld = false; /* a list to send when they are done */
+    std::chrono::steady_clock::time_point mListSent;
 };
 
 }  // namespace msm8994::radio

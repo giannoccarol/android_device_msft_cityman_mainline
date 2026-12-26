@@ -40,7 +40,7 @@ void RadioData::setupDataCallBase(aidl::SetupDataCallResult dataCall) {
         const std::lock_guard<std::mutex> lock(mDataCallListGuard);
         mDataCallList[dataCall.cid] = dataCall;
     }
-    indicate()->dataCallListChanged(RadioIndicationType::UNSOLICITED, getDataCallListBase());
+    notifyDataCallList(false);
 }
 
 void RadioData::deactivateDataCallBase(int32_t cid) {
@@ -51,6 +51,10 @@ void RadioData::deactivateDataCallBase(int32_t cid) {
 
         mDataCallList.erase(it);
     }
+    notifyDataCallList(true);
+}
+
+void RadioData::notifyDataCallList(bool) {
     indicate()->dataCallListChanged(RadioIndicationType::UNSOLICITED, getDataCallListBase());
 }
 
