@@ -13,8 +13,8 @@ The geometry is the one of libcamera's Base::writeGeometry().
 
   gen-isp-records.py BASE.bin OUT.bin WIDTHxHEIGHT ORDER BLACK WB MESH.txt [CROP]
 
-ORDER: colours of the first two lines, as RGGB. BLACK: R,Gr,Gb,B at 14 bits. WB: the R,B gains of daylight, where the white
-balance starts from. MESH.txt: 4 x 221 gains (R, Gr, Gb, B; 13 rows of
+ORDER: colours of the first two lines, as RGGB. BLACK: R,Gb,Gr,B at 14 bits, Gb being the
+green next to blue. WB: the R,B gains of daylight, where the white balance starts from. MESH.txt: 4 x 221 gains (R, Gr, Gb, B; 13 rows of
 17). CROP: X,Y,W,H, the part of the mesh the mode reads, in fractions of it.
 """
 import struct
@@ -109,34 +109,30 @@ def white_balance(regs, red, blue):
                        int(round(128 / blue)) << 15 | int(round(128 / red))])
 
 
-# Tone curve: linear light in, output of 255. Above the middle as the 3.10 build;
-# the one of the base falls to black below 4 % and hides whatever is in the shade.
-TONE = [(0, 0), (.005, 6), (.01, 13), (.02, 26), (.04, 47), (.08, 78), (.18, 122),
-        (.35, 171), (.5, 199), (.7, 227), (.85, 243), (1, 255)]
+# Tone curve: light to this power, straight between 255 levels
+GAMMA = 0.45
+
+
+def tone_table(steps, bits):
+    """Steps of value | (next - value) << bits"""
+    def shown(light):
+        at = min(light * 256, 255)
+        level = min(int(at), 254)
+        a, b = (level / 255) ** GAMMA, ((level + 1) / 255) ** GAMMA
+        return a + (b - a) * (at - level)
+
+    out = [round(shown(step / steps) * ((1 << bits) - 1)) for step in range(steps + 1)]
+    return [a | (b - a) << bits for a, b in zip(out, out[1:])]
 
 
 def tone_curve(regs):
-    """512 steps of value | (next - value) << 14, the same for the three colours
-    and both banks. Monotone cubic (Fritsch-Carlson) through the points."""
-    x, y = zip(*TONE)
-    n = len(x)
-    h = [b - a for a, b in zip(x, x[1:])]
-    d = [(b - a) / w for a, b, w in zip(y, y[1:], h)]
-    m = [d[0]] + [3 * (h[i - 1] + h[i]) / ((2 * h[i] + h[i - 1]) / d[i - 1] + (h[i] + 2 * h[i - 1]) / d[i])
-                  for i in range(1, n - 1)] + [d[-1]]
-    out = []
-    for step in range(513):
-        v = step / 512
-        i = next(k for k in range(n - 1) if v <= x[k + 1])
-        t = (v - x[i]) / h[i]
-        out.append(round(((2 * t**3 - 3 * t * t + 1) * y[i] + (t**3 - 2 * t * t + t) * h[i] * m[i] +
-                          (3 * t * t - 2 * t**3) * y[i + 1] + (t**3 - t * t) * h[i] * m[i + 1]) / 255 * 16383))
-    assert all(b >= a for a, b in zip(out, out[1:]))
+    """The same for the three colours and both banks"""
     for bank in range(0x2f, 0x35):
-        regs.table(bank, [a | (b - a) << 14 for a, b in zip(out, out[1:])])
+        regs.table(bank, tone_table(512, 14))
 
 
-def shading(regs, mesh, crop):
+def shading_tables(mesh, crop):
+    """Gains at Q10, the green one high: the tables with red and with blue"""
     def at(ch, x, y):
         x, y = min(max(x, 0), 16), min(max(y, 0), 12)
         i, j = min(int(x), 15), min(int(y), 11)
@@ -149,8 +145,19 @@ def shading(regs, mesh, crop):
           for j in range(13) for i in range(17)] for c in range(4)]
     red = [g << 13 | r for r, g in zip(t[0], t[1])]
     blue = [g << 13 | b for b, g in zip(t[3], t[2])]
+    return red, blue
+
+
+def shading(regs, mesh, crop):
+    red, blue = shading_tables(mesh, crop)
     for bank, words in ((0x1d, red), (0x21, red), (0x1e, blue), (0x22, blue)):
         regs.table(bank, words)
+
+
+def load_mesh(path):
+    v = [float(x) for x in open(path).read().split()]
+    assert len(v) == 4 * 221
+    return [v[221 * c:221 * (c + 1)] for c in range(4)]
 
 
 def ceildiv(a, b):
@@ -220,11 +227,13 @@ def main():
     colour_order(regs, order)
     linearisation(regs, [int(x) for x in black.split(",")])
     tone_curve(regs)
+    # Noise is for the post-processor to take away: the filter of the raw picture is
+    # off, and the one that takes the colours from the darks
+    regs.mask(0x40, 1 << 7, 0)
+    regs.mask(0x48, 1 << 6, 0)
     white_balance(regs, *[float(x) for x in wb.split(",")])
-    v = [float(x) for x in open(mesh).read().split()]
-    assert len(v) == 4 * 221
     crop = [float(x) for x in sys.argv[8].split(",")] if len(sys.argv) > 8 else (0, 0, 1, 1)
-    shading(regs, [v[221 * c:221 * (c + 1)] for c in range(4)], crop)
+    shading(regs, load_mesh(mesh), crop)
     save(out, version, recs)
 
 

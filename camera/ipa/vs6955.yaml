@@ -15,21 +15,29 @@ algorithms:
   - Agc:
       # 50 Hz mains: lamps flicker at 100 Hz
       flickerPeriod: 10000
-      # The targets of the 3.10 build: 58 of 255
+      # The mean of a picture with the light; without it the metering says how far from
+      # its own target a scene is
       relativeLuminanceTarget: [ 0, 0.227, 100000, 0.227 ]
-      # Against a window or a lamp, expose for the darker part of the picture
+      # For the bright parts of the picture, with the mean between limits
+      metering:
+        highlight: 204
+        highlightWeight: 185
+        minimum: 40
+        darkArea: 16
+        windowWeight: 0.6
+        aperture: 2.4
+        sensitivity: 80
+      # It has limits of its own
       AeConstraintMode:
         Normal:
           lower:
             qLo: 0.0
-            qHi: 0.6
-            yTarget: [ 0, 0.07, 100000, 0.07 ]
-      # The exposure grows to 1/30 s, the gain to 8x, then the exposure to 1/15 s
-      # when the frame rate range allows it
+            qHi: 1.0
+            yTarget: [ 0, 0.0, 100000, 0.0 ]
       AeExposureMode:
         Normal:
-          exposureTime: [ 33333, 66667 ]
-          gain: [ 8.0, 8.0 ]
+          exposureTime: [ 30000, 40000, 66667 ]
+          gain: [ 4.0, 8.0, 8.0 ]
   - Awb:
       algorithm: grey
       # Digital gain past the analogue maximum, through the WB gains
@@ -130,29 +138,158 @@ algorithms:
         - ct: 7500   # D75
           ccm: [ 1.896896, -0.578598, -0.318298, -0.412994, 1.591995, -0.179001, -0.016098, -0.692902, 1.709000 ]
           offsets: [ 0, 0, 0 ]
+      # Which of the matrices of the module a white takes, from its calibration file:
+      # gen-calibration.py colours
+      lights:
+        - group: 1   # D50
+          ccm: [ 2.1334, -0.6978, -0.4356, -0.5639, 1.6519, -0.0880, -0.1401, -1.1684, 2.3085 ]
+        - group: 1   # D65
+          ccm: [ 1.9525, -0.5952, -0.3573, -0.4543, 1.5861, -0.1318, -0.0311, -0.8202, 1.8513 ]
+        - group: 1   # D75
+          ccm: [ 1.8969, -0.5786, -0.3183, -0.4130, 1.5920, -0.1790, -0.0161, -0.6929, 1.7090 ]
+        - group: 1   # CWF
+          ccm: [ 2.0624, -0.9376, -0.1248, -0.4594, 1.6248, -0.1654, -0.0429, -0.9282, 1.9711 ]
+        - group: 1   # TL84
+          ccm: [ 2.2527, -1.0921, -0.1606, -0.5358, 1.6794, -0.1436, -0.0877, -1.2449, 2.3326 ]
+        - group: 1   # A
+          ccm: [ 1.8946, -0.4203, -0.4743, -0.5220, 1.5488, -0.0268, -0.3237, -1.3558, 2.6795 ]
+      whites:
+        - ct: 1887
+          ratios: [ 1.9609, 0.3164, 1.9492, 0.2617 ]
+          lights: [ 5, 1, 5, 1 ]
+          width: 0.15
+        - ct: 2000
+          ratios: [ 1.8281, 0.3750, 1.8047, 0.2812 ]
+          lights: [ 5, 1, 5, 1 ]
+          width: 0.15
+        - ct: 2167
+          ratios: [ 1.7188, 0.4141, 1.6797, 0.2734 ]
+          lights: [ 5, 1, 5, 1 ]
+          width: 0.15
+        - ct: 2333
+          ratios: [ 1.6250, 0.4336, 1.5625, 0.2344 ]
+          lights: [ 5, 2, 5, 1 ]
+          width: 0.15
+        - ct: 2500
+          ratios: [ 1.5312, 0.4570, 1.4531, 0.2344 ]
+          lights: [ 0, 1, 4, 2 ]
+          width: 0.15
+        - ct: 2667
+          ratios: [ 1.4258, 0.4883, 1.3359, 0.2695 ]
+          lights: [ 0, 1, 4, 2 ]
+          width: 0.15
+        - ct: 2833
+          ratios: [ 1.3398, 0.5195, 1.2383, 0.3047 ]
+          lights: [ 0, 1, 4, 2 ]
+          width: 0.15
+        - ct: 3000
+          ratios: [ 1.2344, 0.5781, 1.1211, 0.3906 ]
+          lights: [ 0, 1, 4, 2 ]
+          width: 0.31
+        - ct: 3167
+          ratios: [ 1.1797, 0.6055, 1.0625, 0.4375 ]
+          lights: [ 0, 1, 4, 2 ]
+          width: 0.52
+        - ct: 3333
+          ratios: [ 1.1445, 0.6289, 1.0195, 0.4688 ]
+          lights: [ 1, 2, 3, 3 ]
+          width: 0.40
+        - ct: 3500
+          ratios: [ 1.1016, 0.6602, 0.9648, 0.5078 ]
+          lights: [ 1, 2, 3, 3 ]
+          width: 0.30
+        - ct: 3750
+          ratios: [ 1.0703, 0.7188, 0.8867, 0.5391 ]
+          lights: [ 1, 2, 3, 3 ]
+          width: 0.48
+        - ct: 4000
+          ratios: [ 1.0664, 0.7695, 0.8008, 0.5391 ]
+          lights: [ 1, 2, 3, 3 ]
+          width: 0.70
+        - ct: 4250
+          ratios: [ 1.0586, 0.7930, 0.7734, 0.5586 ]
+          lights: [ 1, 2, 1, 3 ]
+          width: 0.67
+        - ct: 4500
+          ratios: [ 1.0547, 0.8164, 0.7891, 0.6133 ]
+          lights: [ 1, 2, 1, 3 ]
+          width: 0.60
+        - ct: 5000
+          ratios: [ 1.0352, 0.8398, 0.7969, 0.6680 ]
+          lights: [ 1, 2, 1, 1 ]
+          width: 0.15
+        - ct: 5500
+          ratios: [ 0.9766, 0.9102, 0.7734, 0.7930 ]
+          lights: [ 1, 2, 1, 1 ]
+          width: 0.15
+        - ct: 6000
+          ratios: [ 0.9258, 0.9688, 0.7500, 0.8867 ]
+          lights: [ 1, 1, 1, 1 ]
+          width: 0.24
+        - ct: 6500
+          ratios: [ 0.8828, 1.0312, 0.7383, 0.9688 ]
+          lights: [ 1, 1, 1, 1 ]
+          width: 0.52
+        - ct: 7000
+          ratios: [ 0.8555, 1.0625, 0.7422, 1.0156 ]
+          lights: [ 1, 1, 1, 1 ]
+          width: 0.49
+        - ct: 7500
+          ratios: [ 0.8281, 1.1016, 0.7305, 1.0625 ]
+          lights: [ 2, 1, 2, 1 ]
+          width: 0.60
+        - ct: 8000
+          ratios: [ 0.8086, 1.1250, 0.7266, 1.0977 ]
+          lights: [ 2, 1, 2, 1 ]
+          width: 0.57
+        - ct: 9000
+          ratios: [ 0.7852, 1.1562, 0.7305, 1.1367 ]
+          lights: [ 2, 1, 2, 1 ]
+          width: 0.45
+        - ct: 10000
+          ratios: [ 0.7656, 1.2031, 0.7305, 1.1914 ]
+          lights: [ 2, 1, 2, 1 ]
+          width: 0.64
+        - ct: 11500
+          ratios: [ 0.7578, 1.2305, 0.7266, 1.2188 ]
+          lights: [ 2, 1, 2, 1 ]
+          width: 0.64
+        - ct: 13500
+          ratios: [ 0.7461, 1.2578, 0.7188, 1.2461 ]
+          lights: [ 2, 1, 2, 1 ]
+          width: 0.64
+        - ct: 17500
+          ratios: [ 0.7383, 1.2852, 0.7109, 1.2773 ]
+          lights: [ 2, 1, 2, 1 ]
+          width: 0.64
+        - ct: 25000
+          ratios: [ 0.7305, 1.3125, 0.7031, 1.3047 ]
+          lights: [ 2, 1, 2, 1 ]
+          width: 0.64
+      desaturation:
+        still:
+          analogue: [ 6, 8, 0 ]
+          digital: [ 6, 8, 0 ]
+          lux: [ 10, 100, 0 ]
+        video:
+          analogue: [ 1, 2, 0.3 ]
+          digital: [ 1, 2, 0 ]
+          lux: [ 10, 100, 0 ]
   # The falloff of the lens and its colour, by colour temperature. The tables
   # of the warm lights are those of the fluorescent and LED lamps of today's
   # homes: under a filament bulb the corners come out a little red.
   - Lsc:
       tables: vs6955.lsc
-  # The curve of gen-isp-records.py, for when an application stops using its own:
-  # light and output, from black to white
+  # Videos and exposures by hand show light to this power. A picture has a curve for
+  # its scene on top (mapping), with tables by gain from the calibration of the module
   - Tone:
-      curve: [ 0, 0, 0.005, 0.02353, 0.01, 0.05098, 0.02, 0.102, 0.04, 0.1843, 0.08, 0.3059,
-               0.18, 0.4784, 0.35, 0.6706, 0.5, 0.7804, 0.7, 0.8902, 0.85, 0.9529, 1, 1 ]
-  # Adaptive Bayer filter and chroma suppression per gain region: the ones of the
-  # rear camera of the OnePlus 2, to start from
-  - Denoise:
-      regions:
-        - gain: [ 0.0, 1.22 ]
-          records: ov13860-dn-0.bin
-        - gain: [ 1.22, 2.6 ]
-          records: ov13860-dn-1.bin
-        - gain: [ 2.6, 6.69 ]
-          records: ov13860-dn-2.bin
-        - gain: [ 6.69, 11.65 ]
-          records: ov13860-dn-3.bin
-        - gain: [ 11.65, 19.25 ]
-          records: ov13860-dn-4.bin
-        - gain: [ 19.25, 64.0 ]
-          records: ov13860-dn-5.bin
+      gamma: 0.45
+      mapping:
+        shadows: [ 2.0, 45, 4.0, 25, 8.0, 25, 16.0, 20, 32.0, 15 ]
+        midtones: [ 8.0, 140, 16.0, 130, 32.0, 110 ]
+        highlights: [ 32.0, 40 ]
+        gainLimit: [ 8.0, 255, 16.0, 200, 32.0, 180 ]
+        blackClip: [ 1.0, 143, 2.0, 148, 4.0, 168, 8.0, 168, 16.0, 153, 32.0, 128 ]
+        freedom: [ 2.0, 128, 4.0, 100, 8.0, 90, 16.0, 64, 32.0, 32 ]
+        analogueGamma: [ 8.0, 45 ]
+        digitalGamma: [ 1.0, 45, 2.0, 50, 4.0, 55, 8.0, 60 ]
