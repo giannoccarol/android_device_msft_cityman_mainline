@@ -121,6 +121,10 @@ PRODUCT_PACKAGES += \
     CitymanKeyHandler \
     CitymanParts
 
+# Aurora Store: apps from Google Play without a Google account
+PRODUCT_PACKAGES += \
+    AuroraStore
+
 # Bluetooth: low energy accessories
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.bluetooth_le.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth_le.xml
