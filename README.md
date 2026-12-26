@@ -28,6 +28,9 @@ from the Updater app, and so does an update of this one. The Google apps stay if
 fit: the zip measures them before it writes anything. Going back to the 3.10 build needs
 a Format Data. The remote storage of the modem (the EFS partitions) is opened read only.
 
+[Aurora Store](prebuilts/AuroraStore/README.md) comes with the build: it installs the apps of
+Google Play without a Google account and without the Google apps.
+
 ## How it is built
 
 - Kernel: [giannoccarol/linux](https://github.com/giannoccarol/linux/tree/lineage-24-cityman),
@@ -70,6 +73,8 @@ This tree is mostly the work of others:
   ([PhhIms](https://github.com/krazey/ims)) that brings VoLTE.
 - The **libcamera** project (Laurent Pinchart, Jacopo Mondi, Kieran Bingham and
   contributors) and its Android camera HAL.
+- **AuroraOSS** (Rahul Patel, `whyorean`, and contributors) for Aurora Store, GPL-3.0-or-later,
+  which comes with the build ([prebuilts/AuroraStore](prebuilts/AuroraStore/README.md)).
 - **hraj9258** for the IMX230 register tables and the lens protocol of the
   3.10 work, which the mainline sensor and lens drivers start from.
 - **Yumi Yukimura** (me-cafebabe) for the Android builds of `glib`, `libqmi` and
