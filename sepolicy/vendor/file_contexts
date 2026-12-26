@@ -30,6 +30,7 @@
 /data/vendor/audio/hal(/.*)?                                u:object_r:audio_hal_data_file:s0
 /data/vendor/audio/acdb(/.*)?                               u:object_r:audio_acdb_data_file:s0
 /data/vendor/sensors(/.*)?                                  u:object_r:sensors_cal_data_file:s0
+/data/vendor/nfc(/.*)?                                      u:object_r:nfc_vendor_data_file:s0
 /mnt/vendor/persist(/.*)?                                   u:object_r:persist_vendor_file:s0
 /metadata/recovery(/.*)?                                    u:object_r:cache_recovery_file:s0
 
