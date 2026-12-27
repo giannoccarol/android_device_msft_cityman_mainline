@@ -6,11 +6,16 @@
 #pragma once
 
 #include <aidl/android/hardware/vibrator/BnVibrator.h>
+#include <android-base/thread_annotations.h>
 #include <android-base/unique_fd.h>
 
 #include <chrono>
+#include <condition_variable>
 #include <cstdint>
+#include <memory>
 #include <mutex>
+#include <thread>
+#include <vector>
 
 namespace aidl {
 namespace android {
@@ -19,6 +24,8 @@ namespace vibrator {
 
 class Vibrator : public BnVibrator {
   public:
+    Vibrator();
+
     ndk::ScopedAStatus getCapabilities(int32_t* _aidl_return) override;
     ndk::ScopedAStatus off() override;
     ndk::ScopedAStatus on(int32_t timeoutMs,
@@ -50,17 +57,46 @@ class Vibrator : public BnVibrator {
     ndk::ScopedAStatus composePwle(const std::vector<PrimitivePwle>& composite,
                                    const std::shared_ptr<IVibratorCallback>& callback) override;
 
+    /* One thing to do with the motor: start it, or change it while it turns */
+    struct Step {
+        int32_t atMs;
+        uint16_t magnitude;
+        int32_t driveMs; /* from the start of the drive, not from here */
+        bool start;
+    };
+
   private:
-    bool openLocked();
-    bool playLocked(bool play);
-    bool uploadLocked(int32_t lengthMs);
+    using Clock = std::chrono::steady_clock;
+
+    struct Vibration {
+        std::vector<Step> steps;
+        size_t next = 0;
+        int32_t totalMs = 0;
+        Clock::time_point start;
+        std::shared_ptr<IVibratorCallback> callback;
+        bool running = false;
+    };
+
+    bool openLocked() REQUIRES(mLock);
+    bool stepLocked(const Step& step) REQUIRES(mLock);
+    bool stopLocked() REQUIRES(mLock);
+    void finishLocked() REQUIRES(mLock);
+    static Step onStep(int32_t timeoutMs, float amplitude);
+    ndk::ScopedAStatus startLocked(std::vector<Step> steps, int32_t totalMs,
+                                   const std::shared_ptr<IVibratorCallback>& callback)
+            REQUIRES(mLock);
+    void loop();
 
     std::mutex mLock;
-    ::android::base::unique_fd mFd;
-    int16_t mEffectId = -1;
-    std::chrono::steady_clock::time_point mStretchedUntil;
-    std::chrono::steady_clock::time_point mDriveEnd;
-    float mAmplitude = 1.0f;
+    std::condition_variable mChanged;
+    ::android::base::unique_fd mFd GUARDED_BY(mLock);
+    int16_t mEffectId GUARDED_BY(mLock) = -1;
+    Vibration mVibration GUARDED_BY(mLock);
+    std::vector<std::shared_ptr<IVibratorCallback>> mCompleted GUARDED_BY(mLock);
+    int32_t mOnMs GUARDED_BY(mLock) = 0;
+    float mAmplitude GUARDED_BY(mLock) = 1.0f;
+    Clock::time_point mPulseEnd GUARDED_BY(mLock);
+    std::thread mThread;
 };
 
 }  // namespace vibrator

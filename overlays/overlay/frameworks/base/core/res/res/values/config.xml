@@ -34,12 +34,13 @@
         <item>30</item>
     </integer-array>
 
-    <!-- Keyboard taps as stock (see the file for the effects) -->
+    <!-- Keyboard taps as short as those of the PIN pad (see the file for the effects) -->
     <string name="config_hapticFeedbackCustomizationFile" translatable="false">/vendor/etc/haptic_feedback_customization.xml</string>
 
-    <!-- Vibration strength: stock strength by default, lowered from the settings -->
+    <!-- Vibration strength: rings and alarms start from the strongest, the taps under
+         the finger from the middle. All of them can be changed in the settings -->
     <integer name="config_defaultAlarmVibrationIntensity">3</integer>
-    <integer name="config_defaultHapticFeedbackIntensity">3</integer>
+    <integer name="config_defaultHapticFeedbackIntensity">2</integer>
     <integer name="config_defaultMediaVibrationIntensity">3</integer>
     <integer name="config_defaultNotificationVibrationIntensity">3</integer>
     <integer name="config_defaultRingVibrationIntensity">3</integer>

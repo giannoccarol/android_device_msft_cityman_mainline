@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- The vibration motor is an input device for the kernel. Only the vibrator HAL
+     uses it: the input reader would wake up for every command it gets. -->
+<devices>
+    <device name="pmi8994_haptics" />
+</devices>

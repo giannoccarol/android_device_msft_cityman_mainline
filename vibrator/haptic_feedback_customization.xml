@@ -4,12 +4,10 @@
     SPDX-License-Identifier: Apache-2.0
 -->
 <haptic-feedback-constants>
-    <!-- KEYBOARD_TAP: one 40 ms pulse, the stock config_keyboardTapVibePattern, at half strength -->
+    <!-- KEYBOARD_TAP: the same tap as the keys of the PIN pad, lighter than a click -->
     <constant id="3">
         <vibration-effect>
-            <waveform-effect>
-                <waveform-entry amplitude="128" durationMs="40" />
-            </waveform-effect>
+            <primitive-effect name="click" scale="0.5" />
         </vibration-effect>
     </constant>
 </haptic-feedback-constants>

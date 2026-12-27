@@ -413,6 +413,7 @@ PRODUCT_PACKAGES += \
     android.hardware.vibrator-service.pmi8994
 
 PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/vibrator/excluded-input-devices.xml:$(TARGET_COPY_OUT_VENDOR)/etc/excluded-input-devices.xml \
     $(DEVICE_PATH)/vibrator/haptic_feedback_customization.xml:$(TARGET_COPY_OUT_VENDOR)/etc/haptic_feedback_customization.xml
 
 # Video

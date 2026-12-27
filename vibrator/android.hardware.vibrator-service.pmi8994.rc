@@ -2,3 +2,4 @@ service vendor.vibrator-pmi8994 /vendor/bin/hw/android.hardware.vibrator-service
     class hal
     user system
     group system input
+    priority -8
