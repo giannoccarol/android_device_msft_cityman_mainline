@@ -5,6 +5,8 @@
 
 #include "Vibrator.h"
 
+#include "Motor.h"
+
 #include <android-base/logging.h>
 #include <dirent.h>
 #include <fcntl.h>
@@ -32,35 +34,13 @@ constexpr char kInputName[] = "pmi8994_haptics";
 
 /*
  * The motor is a weight that turns, with no frequency of its own: a short pulse
- * is stronger only because it is longer. Strengths are the peak acceleration in
- * g, up to the 1 g of the motor at its full speed, taken with the motion sensor
- * and the phone on a table.
+ * is stronger only because it is longer. Motor.h has what it does on this phone.
  */
-struct Point {
-    float strength;
-    float value;
-};
-
-/* How long the motor is driven for a pulse, in ms */
-constexpr Point kPulseMs[] = {
-        {0.00f, 0},  {0.06f, 12}, {0.09f, 16}, {0.14f, 20}, {0.21f, 23},
-        {0.31f, 26}, {0.57f, 30}, {0.78f, 35}, {1.00f, 40},
-};
-/* The magnitude the driver wants for a steady vibration */
-constexpr Point kMagnitude[] = {
-        {0.13f, 0.0f}, {0.38f, 0.2f}, {0.62f, 0.4f}, {0.80f, 0.6f}, {0.92f, 0.8f}, {1.00f, 1.0f},
-};
 
 /* The least that can be felt */
 constexpr float kMinStrength = 0.06f;
 /* Weaker than this is silence */
 constexpr float kNoStrength = 0.02f;
-/* The driver brakes the motor for as long after each pulse */
-constexpr int32_t kBrakeMs = 15;
-/* Vibrations shorter than this never reach the speed they ask for: they are pulses */
-constexpr int32_t kShortMs = 40;
-/* What the motor needs before it is felt at all, added to the pulses asked by length */
-constexpr int32_t kLeadMs = 8;
 /* An amplitude that comes within this time from on() is that of the whole vibration */
 constexpr int32_t kFirstAmplitudeMs = 5;
 /* One vibration lasts at most 15 s, like in the stock kernel */
@@ -112,23 +92,23 @@ void addRamp(Steps* steps, int32_t atMs, int32_t ms, std::initializer_list<float
     }
 }
 
-/* Strength at full scale, and the time from the start to the end of the brake */
+/* Strength at full scale. The ones that rise or fall have a length of their own, in ms */
 struct Primitive {
     CompositePrimitive id;
     float strength;
-    int32_t ms;
+    int32_t rampMs;
 };
 
 constexpr Primitive kPrimitives[] = {
         {CompositePrimitive::NOOP, 0.0f, 0},
-        {CompositePrimitive::CLICK, 0.80f, 36 + kBrakeMs},
-        {CompositePrimitive::THUD, 1.00f, 40 + kBrakeMs},
-        {CompositePrimitive::SPIN, 0.80f, 150 + kBrakeMs},
-        {CompositePrimitive::QUICK_RISE, 1.00f, 150 + kBrakeMs},
-        {CompositePrimitive::SLOW_RISE, 1.00f, 500 + kBrakeMs},
-        {CompositePrimitive::QUICK_FALL, 1.00f, 100 + kBrakeMs},
-        {CompositePrimitive::LIGHT_TICK, 0.35f, 27 + kBrakeMs},
-        {CompositePrimitive::LOW_TICK, 0.22f, 24 + kBrakeMs},
+        {CompositePrimitive::CLICK, 0.80f, 0},
+        {CompositePrimitive::THUD, 1.00f, 0},
+        {CompositePrimitive::SPIN, 0.80f, 150},
+        {CompositePrimitive::QUICK_RISE, 1.00f, 150},
+        {CompositePrimitive::SLOW_RISE, 1.00f, 500},
+        {CompositePrimitive::QUICK_FALL, 1.00f, 100},
+        {CompositePrimitive::LIGHT_TICK, 0.35f, 0},
+        {CompositePrimitive::LOW_TICK, 0.22f, 0},
 };
 
 const Primitive* findPrimitive(CompositePrimitive id) {
@@ -137,10 +117,16 @@ const Primitive* findPrimitive(CompositePrimitive id) {
     return it == std::end(kPrimitives) ? nullptr : it;
 }
 
+/* From the start to the end of the brake */
+int32_t primitiveMs(const Primitive& primitive) {
+    if (primitive.id == CompositePrimitive::NOOP) return 0;
+    return (primitive.rampMs ?: pulseMs(primitive.strength)) + kBrakeMs;
+}
+
 void addPrimitive(Steps* steps, int32_t atMs, const Primitive& primitive, float scale) {
     /* The scale starts from the least that can be felt */
     const float strength = kMinStrength + (primitive.strength - kMinStrength) * scale;
-    const int32_t ms = primitive.ms - kBrakeMs;
+    const int32_t ms = primitive.rampMs;
 
     switch (primitive.id) {
         case CompositePrimitive::NOOP:
@@ -460,7 +446,7 @@ ndk::ScopedAStatus Vibrator::getSupportedPrimitives(std::vector<CompositePrimiti
 ndk::ScopedAStatus Vibrator::getPrimitiveDuration(CompositePrimitive id, int32_t* _aidl_return) {
     const Primitive* primitive = findPrimitive(id);
     if (!primitive) return unsupported();
-    *_aidl_return = primitive->ms;
+    *_aidl_return = primitiveMs(*primitive);
     return ndk::ScopedAStatus::ok();
 }
 
@@ -480,7 +466,7 @@ ndk::ScopedAStatus Vibrator::compose(const std::vector<CompositeEffect>& composi
 
         atMs += effect.delayMs;
         addPrimitive(&steps, atMs, *primitive, effect.scale);
-        atMs += primitive->ms;
+        atMs += primitiveMs(*primitive);
     }
 
     std::lock_guard<std::mutex> lock(mLock);
