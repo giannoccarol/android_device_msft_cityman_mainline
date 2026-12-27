@@ -14,4 +14,6 @@ LOCAL_REPLACE_PREBUILT_APK_INSTALLED := $(LOCAL_PATH)/AuroraStore.apk
 LOCAL_CERTIFICATE := PRESIGNED
 LOCAL_DEX_PREOPT := false
 LOCAL_OPTIONAL_USES_LIBRARIES := androidx.window.extensions androidx.window.sidecar
+# The browser of the ROM is the one in browser/, not the one of LineageOS
+LOCAL_OVERRIDES_PACKAGES := Jelly
 include $(BUILD_PREBUILT)

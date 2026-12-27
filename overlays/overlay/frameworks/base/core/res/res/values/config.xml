@@ -149,6 +149,9 @@
     <bool name="config_device_respects_hold_carrier_config">false</bool>
     <bool name="config_use_voip_mode_for_ims">true</bool>
 
+    <!-- The browser that comes with the ROM (browser/README.md) -->
+    <string name="config_defaultBrowser" translatable="false">org.mozilla.firefox</string>
+
     <!-- Screen casting over Wi-Fi Direct -->
     <bool name="config_enableWifiDisplay">true</bool>
 

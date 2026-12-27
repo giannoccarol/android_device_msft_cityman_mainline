@@ -8,9 +8,10 @@
 make-zip.py <product out> <bootchain of device/msft/cityman> <version> <zip>
 
 Takes super.img (sparse), boot.img and system/build.prop from the product
-directory, the LK from the 3.10 device tree, the TWRP from recovery/ and the
-backup of the add-ons from vendor/lineage. Pieces of 256 MiB, each compressed on
-its own: the busybox of the recovery cannot read zip files past 4 GiB.
+directory, the LK from the 3.10 device tree, the TWRP from recovery/, the browser
+from browser/ (fetch.sh first) and the backup of the add-ons from vendor/lineage.
+Pieces of 256 MiB, each compressed on its own: the busybox of the recovery cannot
+read zip files past 4 GiB.
 
 The zip is signed with the test keys and says what it holds: the Updater
 application asks for both. The builds after lineage-24.0-20261226 have keys of
@@ -25,11 +26,14 @@ import re
 import struct
 import subprocess
 import sys
+import tempfile
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 
 PIECE_MB = 256
 SYSTEM_SIZE = 3221225472
+# The vendor partition of the 3.10 builds
+OEM_SIZE = 260 << 20
 # The recoveries that get replaced, <size>:<sha256>: twrp.img of the official
 # installer, twrp-cityman-a16.img of the 3.10 builds and the older
 # recovery/twrp-cityman.img of this one
@@ -101,6 +105,40 @@ def system_free_kb(data):
         blocks, free = number("<I", superblock + 4), number("<I", superblock + 12)
         return free - min(blocks // 50, 4096) << number("<I", superblock + 24)
     raise ValueError("super.img has no system partition")
+
+
+def browser_image(out, folder):
+    """The image of /oem: the browser with its libraries out of the APK, where the
+    system looks for those of an app that comes with the ROM."""
+    conf = dict(line.split("=", 1) for line in
+                open(os.path.join(folder, "browser.conf")).read().splitlines()
+                if "=" in line and not line.startswith("#"))
+    apk = os.path.join(folder, conf["APK"])
+    assert os.path.exists(apk), "no browser: run browser/fetch.sh"
+    data = open(apk, "rb").read()
+    assert hashlib.sha256(data).hexdigest() == conf["SHA256"], apk + " is not the right one"
+    with tempfile.TemporaryDirectory(dir=os.path.dirname(os.path.abspath(out))) as tmp:
+        app = os.path.join(tmp, "oem", "app", "Browser")
+        os.makedirs(os.path.join(app, "lib", "arm64"))
+        with open(os.path.join(app, "Browser.apk"), "wb") as f:
+            f.write(data)
+        with zipfile.ZipFile(apk) as z:
+            for name in z.namelist():
+                if name.startswith("lib/arm64-v8a/") and name.endswith(".so"):
+                    with open(os.path.join(app, "lib", "arm64", os.path.basename(name)), "wb") as f:
+                        f.write(z.read(name))
+        for top, folders, files in os.walk(os.path.join(tmp, "oem")):
+            os.chmod(top, 0o755)
+            for name in files:
+                os.chmod(os.path.join(top, name), 0o644)
+        image = os.path.join(tmp, "oem.img")
+        subprocess.run([os.path.join(build_top(out), "out", "host", "linux-x86", "bin", "mkfs.erofs"),
+                        "--quiet", "-zlz4hc,9", "-C65536", "--all-root", "-T0",
+                        "-U00000000-0000-0000-0000-000000000000", image, os.path.join(tmp, "oem")],
+                       check=True)
+        image = open(image, "rb").read()
+    assert len(image) <= OEM_SIZE, "the browser is too big for its partition"
+    return image
 
 
 def pack(data):
@@ -179,6 +217,7 @@ def main():
     date = re.search(rb"next-[0-9a-f]+-(20\d{6})\0", lk).group(1).decode()
     sha = lambda b: hashlib.sha256(b).hexdigest()
 
+    oem = browser_image(out, os.path.join(here, "..", "browser"))
     raw = unsparse(os.path.join(out, "super.img"))
     first = next(raw)
     free = system_free_kb(first)
@@ -187,6 +226,7 @@ def main():
     conf = [f"VERSION='{version}'", f"SYSTEM_SIZE={SYSTEM_SIZE}",
             f"SDK={props['ro.build.version.sdk']}", f"PIECE_MB={PIECE_MB}", f"PIECES={len(pieces)}",
             f"BOOT_SHA256={sha(boot)}", f"LK_SHA256={sha(lk)}", f"LK_DATE={date}",
+            f"OEM_SHA256={sha(oem)}", f"OEM_SIZE={len(oem)}",
             f"SYSTEM_FREE_KB={free}", f"TWRP_SHA256={sha(twrp)}", f"TWRP_OLD='{' '.join(TWRP_OLD)}'"]
     for i, (digest, size, _) in enumerate(pieces):
         conf += [f"PIECE_{i}={digest}", f"BYTES_{i}={size}"]
@@ -213,6 +253,7 @@ def main():
         add("boot.img", boot)
         add("emmc_appsboot.mbn", lk)
         add("twrp.img", twrp)
+        add("oem.img", oem)
         for i, (_, _, data) in enumerate(pieces):
             add(f"super.{i:02d}.gz", data)
     try:

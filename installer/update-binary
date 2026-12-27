@@ -8,6 +8,7 @@
 #
 #   super.NN.gz   pieces of super.img (raw, without the empty end)
 #   boot.img      kernel with its device tree, and ramdisk
+#   oem.img       the browser, for the vendor partition of the 3.10 builds
 #   bootchain.sh, emmc_appsboot.mbn, twrp.img   LK and recovery
 #   map-super.sh, dm-linear   how the recovery finds system and vendor
 #   backuptool.sh, backuptool.functions   LineageOS: Google apps and other
@@ -180,6 +181,23 @@ while [ $i -lt "$PIECES" ]; do
 	[ -e "$T/good.$i" ] || fail "piece $i of the system does not match"
 	i=$((i + 1))
 done
+
+# --- The browser, where the 3.10 builds had their vendor. The phone starts without
+# it too: not a reason to stop here
+
+if [ -e "$BLK/vendor" ] && [ "$(size_of "$BLK/vendor")" -ge "$OEM_SIZE" ]; then
+	ui "Writing the browser..."
+	unzip -p "$ZIP" oem.img | dd of="$BLK/vendor" bs=1048576 conv=notrunc 2>/dev/null
+	sync
+	[ -b "$BLK/vendor" ] && blockdev --flushbufs "$BLK/vendor" 2>/dev/null
+	echo 3 > /proc/sys/vm/drop_caches 2>/dev/null
+	if [ "$(head -c "$OEM_SIZE" "$BLK/vendor" | sha)" != "$OEM_SHA256" ]; then
+		dd if=/dev/zero of="$BLK/vendor" bs=4096 count=1 conv=notrunc 2>/dev/null
+		ui "The browser could not be written: get one from Aurora Store."
+	fi
+else
+	ui "No partition for the browser: get one from Aurora Store."
+fi
 
 # --- LK and recovery: brought up to date only when they are older
 

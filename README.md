@@ -31,7 +31,8 @@ fit: the zip measures them before it writes anything. Going back to the 3.10 bui
 a Format Data. The remote storage of the modem (the EFS partitions) is opened read only.
 
 [Aurora Store](prebuilts/AuroraStore/README.md) comes with the build: it installs the apps of
-Google Play without a Google account and without the Google apps.
+Google Play without a Google account and without the Google apps. The browser is
+[Firefox](browser/README.md), in a partition of its own.
 
 ## How it is built
 
@@ -50,6 +51,8 @@ Google Play without a Google account and without the Google apps.
   `profiles/collect.sh` and compiled with the build.
 - `installer`: the zip for the recovery. It checks the phone, brings an old LK
   and TWRP up to date, and keeps the Google apps through an update.
+- `browser`: the browser, downloaded from Mozilla with `browser/fetch.sh` and put in
+  the zip apart from the system.
 - `drm`: protobuf as it was in Android 8.1, which the Widevine library of the
   3.10 build needs, and the script that builds it.
 - Keys: a build tree with its own in `vendor/lineage-priv/keys`, made as in the
@@ -83,6 +86,8 @@ This tree is mostly the work of others:
   contributors) and its Android camera HAL.
 - **AuroraOSS** (Rahul Patel, `whyorean`, and contributors) for Aurora Store, GPL-3.0-or-later,
   which comes with the build ([prebuilts/AuroraStore](prebuilts/AuroraStore/README.md)).
+- **Mozilla** and the contributors of [Firefox](https://github.com/mozilla-firefox/firefox),
+  MPL-2.0, which comes with the build as they publish it ([browser](browser/README.md)).
 - **hraj9258** for the IMX230 register tables and the lens protocol of the
   3.10 work, which the mainline sensor and lens drivers start from.
 - **Yumi Yukimura** (me-cafebabe) for the Android builds of `glib`, `libqmi` and
