@@ -27,8 +27,8 @@ struct Point {
  * for each strength: a click that ends at once feels better than one a bit stronger.
  */
 constexpr Point kPulseMs[] = {
-        {0.00f, 0},  {0.06f, 12}, {0.09f, 16}, {0.14f, 20}, {0.21f, 23},
-        {0.31f, 25}, {0.57f, 29}, {0.80f, 35}, {1.00f, 38},
+        {0.00f, 0},  {0.06f, 10}, {0.09f, 13}, {0.14f, 17}, {0.21f, 20},
+        {0.31f, 22}, {0.57f, 26}, {0.80f, 32}, {1.00f, 34},
 };
 /* The magnitude the driver wants for a steady vibration */
 constexpr Point kMagnitude[] = {
@@ -38,9 +38,9 @@ constexpr Point kMagnitude[] = {
 /* The driver brakes the motor for as long after each pulse */
 constexpr int32_t kBrakeMs = 13;
 /* Vibrations shorter than this never reach the speed they ask for: they are pulses */
-constexpr int32_t kShortMs = 38;
+constexpr int32_t kShortMs = 34;
 /* What the motor needs before it is felt at all, added to the pulses asked by length */
-constexpr int32_t kLeadMs = 7;
+constexpr int32_t kLeadMs = 5;
 
 }  // namespace vibrator
 }  // namespace hardware
