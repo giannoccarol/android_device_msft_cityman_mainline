@@ -18,12 +18,14 @@ videos, tuned by the calibration of their own modules, still to be judged by day
 With the phone held sideways videos are turned by the display hardware and not by the
 GPU. The Wi-Fi stays connected while the phone sleeps, and works as a hotspot on 2.4 and
 5 GHz. The USB port transfers files, shares the network and takes accessories. The GPS
-gets a fix outdoors.
+gets a fix outdoors. Settings tells how much charge the battery still holds, once the
+phone has seen a charge from half or less up to the top.
 
-The ROM runs on the RM-1116 too, which shows both of its SIM slots. Written but not
-tried with the real thing yet: a card in the second slot, wired and Bluetooth headsets,
-wall chargers, USB devices, monitors and docks on the USB-C port, streaming apps. The
-iris camera is missing.
+The ROM runs on the RM-1116 too, which shows both of its SIM slots. Calls on the second
+one had no sound until the build of 28 December 2026, and nobody with two cards has tried
+the correction yet. Written but not tried with the real thing: wired and Bluetooth
+headsets, wall chargers, USB devices, monitors and docks on the USB-C port, streaming
+apps. The iris camera is missing.
 
 An update from the 3.10 build of the same Android keeps the data, from the recovery or
 from the Updater app, and so does an update of this one. The Google apps stay if they
