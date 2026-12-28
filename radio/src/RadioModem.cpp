@@ -8,7 +8,9 @@
 #include "RadioModem.h"
 
 #include <atomic>
+#include <chrono>
 #include <mutex>
+#include <thread>
 
 #include <libminradio/debug.h>
 #include <libminradio/response.h>
@@ -45,8 +47,8 @@ RadioModem::RadioModem(std::shared_ptr<::android::hardware::radio::minimal::Slot
 static std::mutex gRadioLock;
 static std::atomic<int> gRadioState[QmiModem::kSubs] = {-1, -1};
 
-aidl::RadioState RadioModem::currentRadioState() {
-    if (int st = gRadioState[sub()].load(); st >= 0) return static_cast<aidl::RadioState>(st);
+/* What the modem says, the old mode until it is done with the change. */
+static aidl::RadioState modemRadioState() {
     g_autoptr(GError) err = nullptr;
     auto out = QMI_SYNC(dms, get_operating_mode, QmiModem::get().dms, nullptr, &err);
     QmiDmsOperatingMode mode = QMI_DMS_OPERATING_MODE_UNKNOWN;
@@ -55,6 +57,11 @@ aidl::RadioState RadioModem::currentRadioState() {
         return aidl::RadioState::UNAVAILABLE;
     }
     return mode == QMI_DMS_OPERATING_MODE_ONLINE ? aidl::RadioState::ON : aidl::RadioState::OFF;
+}
+
+aidl::RadioState RadioModem::currentRadioState() {
+    if (int st = gRadioState[sub()].load(); st >= 0) return static_cast<aidl::RadioState>(st);
+    return modemRadioState();
 }
 
 void RadioModem::onUpdatedResponseFunctions() {
@@ -150,6 +157,26 @@ ScopedAStatus RadioModem::setRadioPower(int32_t serial, bool powerOn, bool forEm
          */
         indicate()->radioStateChanged(RadioIndicationType::UNSOLICITED,
                                       powerOn ? aidl::RadioState::ON : aidl::RadioState::OFF);
+    });
+    return ok();
+}
+
+/*
+ * The phone turns off or restarts. Telephony has already asked for the radio to
+ * go off, now it waits for it to be unavailable, and for twelve seconds if
+ * nobody tells it. First the modem gets the time to leave the network.
+ */
+ScopedAStatus RadioModem::requestShutdown(int32_t serial) {
+    LOG_CALL;
+    mExec.post([this, serial] {
+        const int me = sub();
+        for (int i = 0; i < 30 && modemRadioState() == aidl::RadioState::ON; i++)
+            std::this_thread::sleep_for(std::chrono::milliseconds(100));
+        gRadioState[me] = static_cast<int>(aidl::RadioState::UNAVAILABLE);
+        LOG(INFO) << "slot " << me + 1 << " radio gone, the phone turns off";
+        respond()->requestShutdownResponse(noError(serial));
+        indicate()->radioStateChanged(RadioIndicationType::UNSOLICITED,
+                                      aidl::RadioState::UNAVAILABLE);
     });
     return ok();
 }
