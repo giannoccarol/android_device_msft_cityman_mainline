@@ -10,7 +10,8 @@ allow hal_power_default { appdomain system_server surfaceflinger hal_graphics_co
 # boosts reach app threads of every category
 typeattribute hal_power_default mlstrustedsubject;
 
-# performance profiles: the CPUs of the apps in front
+# performance profiles: the CPUs of the apps in front, and two cores off once Android has started
+get_prop(hal_power_default, boot_status_prop)
 get_prop(hal_power_default, cityman_power_profile_prop)
 allow hal_power_default cgroup:dir search;
 allow hal_power_default cgroup:file rw_file_perms;

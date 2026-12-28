@@ -59,6 +59,26 @@
             "ResetOnInit": true
         },
         {
+            "Name": "CPU6Online",
+            "Path": "/sys/devices/system/cpu/cpu6/online",
+            "Values": [
+                "0",
+                "1"
+            ],
+            "DefaultIndex": 1,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPU7Online",
+            "Path": "/sys/devices/system/cpu/cpu7/online",
+            "Values": [
+                "0",
+                "1"
+            ],
+            "DefaultIndex": 1,
+            "ResetOnInit": true
+        },
+        {
             "Name": "TopAppCpus",
             "Path": "/dev/cpuset/top-app/cpus",
             "Values": [
@@ -304,6 +324,18 @@
             "Node": "GPUMinFreq",
             "Duration": 0,
             "Value": "305000000"
+        },
+        {
+            "PowerHint": "PROFILE_SPARE_CORES_OFF",
+            "Node": "CPU7Online",
+            "Duration": 0,
+            "Value": "0"
+        },
+        {
+            "PowerHint": "PROFILE_SPARE_CORES_OFF",
+            "Node": "CPU6Online",
+            "Duration": 0,
+            "Value": "0"
         },
         {
             "PowerHint": "EXPENSIVE_RENDERING",
