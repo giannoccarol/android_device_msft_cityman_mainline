@@ -23,8 +23,9 @@ TARGET_2ND_CPU_VARIANT := cortex-a53
 # are built into the kernel (lumia-octagon.bconf), and this kernel is built
 # without Rust. The screen shows the boot logo in place of the kernel messages,
 # which stay in dmesg and pstore: no console on tty0, and the kernel skips the
-# logo with a loglevel of 4 or less. rodata=noalias keeps the kernel's memory in
-# large blocks, as the 3.10 kernel does.
+# logo with a loglevel of 4 or less. With 7 pstore gets them all, and the next
+# start has the whole log of one that failed. rodata=noalias keeps the kernel's
+# memory in large blocks, as the 3.10 kernel does.
 BOARD_KERNEL_CMDLINE := \
     $(MAINLINE_COMMON_ANDROIDBOOT_PARAMS) \
     $(filter-out binder.impl=rust,$(MAINLINE_COMMON_KERNEL_PARAMS)) \
@@ -33,7 +34,7 @@ BOARD_KERNEL_CMDLINE := \
     androidboot.verifiedbootstate=orange \
     binder.impl=c \
     fbcon=logo-pos:center,logo-count:1 \
-    loglevel=5 \
+    loglevel=7 \
     panic=-1 \
     rodata=noalias
 
