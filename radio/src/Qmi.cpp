@@ -656,7 +656,9 @@ void QmiModem::setupSubscriptions() {
         }
         guint16 len = 0;
         const guint8* v = qmi_message_get_raw_tlv(r, 0x13, &len);
-        if (v && len >= 4) mSubs[i].vsid = v[0] | v[1] << 8 | v[2] << 16 | uint32_t(v[3]) << 24;
+        /* zero at this point, before the subscriptions are active: keep the default then */
+        const uint32_t vsid = v && len >= 4 ? v[0] | v[1] << 8 | v[2] << 16 | uint32_t(v[3]) << 24 : 0;
+        if (vsid) mSubs[i].vsid = vsid;
         logTlvs(("subscription " + std::to_string(i) + " info").c_str(), r);
         qmi_message_unref(r);
     }
