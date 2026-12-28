@@ -11,3 +11,6 @@ get_prop(hal_thermal_default, vendor_default_prop)
 # thermal zone trip events, and the power HAL for thermal hints
 allow hal_thermal_default self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
 hal_client_domain(hal_thermal_default, hal_power)
+
+# Apps and the shell can read the temperatures, as on the 3.10 build
+r_dir_file({ domain -isolated_app_all }, sysfs_thermal)
