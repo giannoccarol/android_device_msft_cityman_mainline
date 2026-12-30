@@ -98,6 +98,7 @@ TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/fstab/fstab.cityman_mainline
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/public
+include vendor/cityman-iris/BoardConfigIris.mk
 
 # Wi-Fi: the HAL of AOSP on plain nl80211 (wifi/hal), and the driver commands that
 # wpa_supplicant and hostapd leave to the device (wifi/driver_cmd). One station

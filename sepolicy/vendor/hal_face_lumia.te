@@ -1,0 +1,3 @@
+# Iris service: the picture it shows while registering is written in a window
+# buffer, and the in-process minigbm mapper reads its vendor property
+get_prop(hal_face_lumia, vendor_minigbm_prop)

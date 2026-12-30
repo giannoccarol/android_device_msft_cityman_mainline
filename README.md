@@ -21,11 +21,18 @@ GPU. The Wi-Fi stays connected while the phone sleeps, and works as a hotspot on
 gets a fix outdoors. Settings tells how much charge the battery still holds, once the
 phone has seen a charge from half or less up to the top.
 
+The infrared camera unlocks the phone by the iris of the eyes, with
+[cityman-iris](https://github.com/giannoccarol/cityman-iris): a guided registration that
+shows what the camera sees, a page to try it, the lock screen, and the apps that accept a
+biometric of the weak class. Banks and payments do not. From the request to the answer it
+takes about a tenth of a second when the first picture is good. So far it has been tried
+with the eyes of one person, indoors. Nothing checks that the eye is a living one.
+
 The ROM runs on the RM-1116 too, which shows both of its SIM slots. Calls on the second
 one had no sound until the build of 28 December 2026, and nobody with two cards has tried
 the correction yet. Written but not tried with the real thing: wired and Bluetooth
 headsets, wall chargers, USB devices, monitors and docks on the USB-C port, streaming
-apps. The iris camera is missing.
+apps.
 
 An update from the 3.10 build of the same Android keeps the data, from the recovery or
 from the Updater app, and so does an update of this one. The Google apps stay if they
@@ -53,6 +60,8 @@ Google Play without a Google account and without the Google apps. The browser is
   `profiles/collect.sh` and compiled with the build.
 - `installer`: the zip for the recovery. It checks the phone, brings an old LK
   and TWRP up to date, and keeps the Google apps through an update.
+- `vendor/cityman-iris`: the iris unlock, that is the service that runs the infrared
+  camera and its light, the pages in Settings and the recognition engine.
 - `browser`: the browser, downloaded from Mozilla with `browser/fetch.sh` and put in
   the zip apart from the system.
 - `drm`: protobuf as it was in Android 8.1, which the Widevine library of the
