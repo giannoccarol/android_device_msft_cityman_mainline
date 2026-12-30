@@ -8,11 +8,12 @@ android_vendor_msft_cityman).
 
   gen-calibration.py lsc OUT.lsc CALIBRATION.dcc BASE STRENGTH CT=ID[:TABLE] ...
 
-Lens shading tables for the Lsc algorithm of libcamera's camss IPA. The file has a table
-of R, Gr, Gb and B responses over the picture for each illuminant, 200 being 1.0. BASE is
-what they are relative to, as text: either tables of 9 rows of 11 R,G,B responses (the
-falloff the factory measured, kept in the memory of the module), of which TABLE picks one,
-or a mesh of 13 rows of 17 gains of which the green ones are the falloff of the luminance.
+Lens shading tables for the Lsc algorithm of libcamera's camss IPA. BASE is what a white
+picture looks like, as text: tables of 9 rows of 11 R,G,B responses, one for each light it
+was measured under, of which TABLE picks one. The calibration file has, for each illuminant,
+the gains of R, Gr, Gb and B to have on top of the correction of that, 200 being 1.0. Their
+colours only are used: the greens have the light of the measurement in them, from one
+illuminant to the next they differ by more than a lens can do.
 STRENGTH: the share of the luminance falloff to correct; the colour always is in full.
 
   gen-calibration.py whites CALIBRATION.dcc
@@ -93,9 +94,6 @@ def shading_tables(path):
 
 def load_base(path):
     v = np.array([float(x) for line in open(path) for x in line.split("#")[0].split()])
-    if v.size == 4 * ROWS * COLS:
-        green = 1 / v.reshape(4, ROWS, COLS)[1]
-        return [np.stack([green] * 3)]
     return [np.stack([resample(smooth(t[:, :, c])) for c in range(3)])
             for t in v.reshape(-1, 9, 11, 3)]
 
@@ -107,13 +105,12 @@ def lsc(out, dcc, base, strength, *sets):
     for spec in sets:
         ct, ident = spec.split("=")
         ident, _, which = ident.partition(":")
-        t, b = tables[int(ident)], bases[int(which or 0)]
-        # Responses of R, Gr, Gb and B
-        r = [resample(smooth(t[:, :, c])) * b[(0, 1, 1, 2)[c]] for c in range(4)]
-        r = [x / x[centre] for x in r]
-        green = (r[1] + r[2]) / 2
+        t = tables[int(ident)]
+        red, green, blue = (x / x[centre] for x in bases[int(which or 0)])
         level = 1 + (1 / green - 1) * strength
-        gains = [level * green / x for x in r]
+        t = [resample(smooth(t[:, :, c] / t[:, :, 1:3].mean(2))) for c in (0, 3)]
+        t = [x / x[centre] for x in t]
+        gains = [level * green / red * t[0], level, level, level * green / blue * t[1]]
         low = min(g.min() for g in gains)
         gains = [np.clip(np.rint(g / min(low, 1) * 1024), 0, 8191).astype("<u2") for g in gains]
         data += struct.pack("<I", int(ct)) + b"".join(g.tobytes() for g in gains)

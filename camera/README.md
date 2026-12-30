@@ -9,10 +9,11 @@ OnePlus 2 (https://github.com/msm8994-mainline). The Lumia parts are the two sen
 | `ipa/imx230-*x*.bin`, `ipa/vs6955-*x*.bin` | state of the image processor for each sensor mode | made by `generate.sh` from `ov13860-4224x3120.bin` of davigamer987, with the black level, lens shading, colour order and size of our sensors, the tone curve of the calibration, and the noise filters of the raw picture off |
 | `ipa/imx230-cpp.yaml`, `ipa/vs6955-cpp.yaml` | noise reduction and sharpening of the finished pictures, in the post-processor (CPP) | made by `generate.sh`: the noise from the two `.noise` files, the strength of the sharpening from the calibration |
 | `imx230.noise`, `vs6955.noise` | noise of the two cameras by gain, on four scales of the picture | measured on the phone, on pairs of pictures without a filter |
-| `ipa/imx230.lsc`, `ipa/vs6955.lsc` | lens shading for each colour temperature | made by `generate.sh` from the calibration of the camera modules (`camera-dcc/` in `android_vendor_msft_cityman`) |
+| `ipa/imx230.lsc`, `ipa/vs6955.lsc` | lens shading for each colour temperature | made by `generate.sh` from the falloff of the camera and the calibration of its module (`camera-dcc/` in `android_vendor_msft_cityman`), whose tables are the gains to have on top of that falloff under each light. The one of the rear camera is still made the way before, when they were taken for responses: `imx230-new.lsc` waits for a comparison with pictures |
 | `camera_hal.yaml` | what the Android side can't learn from the driver: orientation, lens, flash, and the colours and black level that raw converters need | matrices made by `gen-colours.py` from the two tuning files |
 | `imx230.falloff` | falloff of the rear module, measured at the factory | read from the memory of one module |
-| `imx230.mesh`, `vs6955.mesh` | lens shading gains the image processor starts from, 13 rows of 17 for R, Gr, Gb, B; the green ones of the front camera are also the falloff `vs6955.lsc` starts from | tuning files of the 3.10 build |
+| `vs6955.falloff` | falloff of the front camera by daylight | the green from `vs6955.mesh`, the colours measured on the phone, on pictures of a white ceiling: this module has nothing from the factory in its memory |
+| `imx230.mesh`, `vs6955.mesh` | lens shading gains the image processor starts from, 13 rows of 17 for R, Gr, Gb, B | tuning files of the 3.10 build |
 
 `gen-calibration.py` reads the calibration files: the shading tables, the colours of white that the white balance goes
 by and the colour matrices by light (the `whites` and `lights` lists of the two tuning files), the sharpening.

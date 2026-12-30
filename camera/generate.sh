@@ -31,13 +31,17 @@ gen ipa/vs6955-2600x1944.bin 2600x1944 GRBG $BLACK $WB vs6955.mesh
 gen ipa/vs6955-1304x972.bin 1304x972 GRBG $BLACK $WB vs6955.mesh
 
 # Lens shading: colour temperature = illuminant of the calibration file, and for
-# the rear camera the light of the factory's measurement. 18 and 19 are lamps
-# with a narrow spectrum, 0, 3 and 6 daylight from warm to cold.
+# the rear camera the light of the factory's measurement. 0, 3 and 6 are daylight
+# from warm to cold. The warm lights are taken for white LEDs: 22, the flash, on
+# the rear camera, while on the front one it is 6 that comes nearest to a lamp.
+# The new one of the rear camera waits here for a comparison with pictures: until
+# then ipa/imx230.lsc stays as it was, made when the script took the gains of the
+# calibration for responses, with less red in the corners by daylight.
 lsc() { python3 -I gen-calibration.py lsc "$@"; }
-lsc ipa/imx230.lsc "$2/0AEACA05.dcc" imx230.falloff 0.75 \
-	2300=18 3000=18 4100=19 5000=0:1 6500=3:1 7500=6:1
-lsc ipa/vs6955.lsc "$2/0A214000.dcc" vs6955.mesh 0.85 \
-	2300=18 3000=18 4100=19 5000=0 6500=3 7500=6
+lsc imx230-new.lsc "$2/0AEACA05.dcc" imx230.falloff 0.75 \
+	2300=22 3000=22 4100=22:1 5000=0:1 6500=3:1 7500=6:1
+lsc ipa/vs6955.lsc "$2/0A214000.dcc" vs6955.falloff 0.85 \
+	2300=6 3000=6 4100=6 5000=0 6500=3 7500=6
 
 # Noise reduction and sharpening of the finished pictures
 cpp() { python3 -I gen-calibration.py cpp "$@"; }
